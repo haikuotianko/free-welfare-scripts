@@ -1,0 +1,32 @@
+{
+  "key": "hlzj",
+  "name": "海澜之家",
+  "appId": "wx315431cc3b5e930f",
+  "pointsName": "电力",
+  "description": "海澜之家种树游戏小程序每日签到，领取电力。接口不返回电力余额。",
+  "rootUrls": [
+    "https://gmdevpro.hlzjppgl.cn",
+    "https://wxa-tp.ezrpro.com"
+  ],
+  "env": [
+    {
+      "key": "HLZJ_INVITE_ID",
+      "description": "authorized-login 的 invite_user_id（邀请人），可留空",
+      "secret": false
+    }
+  ],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "20 8 * * *",
+      "capabilities": [
+        "sign_in"
+      ],
+      "description": "code 换 unionId、授权登录、查询签到状态、每日签到并领取今日电力；未注册会员时提示人工注册，当前暂停启用",
+      "enabled": false
+    }
+  ],
+  "registrationMode": "manual",
+  "registrationNote": "当前微信账号仍被识别为游客；需在海澜之家小程序绑定手机号并激活会员（已尝试注册）"
+}

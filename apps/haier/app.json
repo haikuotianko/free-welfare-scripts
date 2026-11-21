@@ -1,0 +1,24 @@
+{
+  "key": "haier",
+  "name": "海尔智家",
+  "appId": "wxe24b2f1f4e378891",
+  "pointsName": "海贝",
+  "description": "海尔智家小程序静默登录与每日签到",
+  "rootUrls": [
+    "https://zj.haier.net"
+  ],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "55 8 * * *",
+      "capabilities": [
+        "sign_in"
+      ],
+      "description": "微信取码静默登录、查询签到状态、每日签到；需先在小程序注册会员",
+      "enabled": true
+    }
+  ],
+  "registrationMode": "manual",
+  "registrationNote": "需短信注册；当前微信账号已注册并签到验证成功"
+}

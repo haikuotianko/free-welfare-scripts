@@ -1,0 +1,26 @@
+{
+  "key": "wph",
+  "name": "唯品会",
+  "appId": "wxe9714e742209d35f",
+  "pointsName": "唯品币",
+  "description": "唯品会小程序每日签到领唯品币",
+  "rootUrls": [
+    "https://mapi.vip.com",
+    "https://weixin-api.vip.com",
+    "https://act-ug.vip.com"
+  ],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "40 7,19 * * *",
+      "capabilities": [
+        "sign_in"
+      ],
+      "description": "code 登录唯品会小程序，查询签到状态并每日签到；未绑定唯品会账户，当前暂停",
+      "enabled": true
+    }
+  ],
+  "registrationMode": "manual",
+  "registrationNote": "需绑定账户；当前微信账号已绑定并签到验证成功"
+}

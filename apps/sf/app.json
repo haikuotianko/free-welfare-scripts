@@ -1,0 +1,25 @@
+{
+  "key": "sf",
+  "name": "顺丰速运",
+  "appId": "wxd4185d00bf7e08ac",
+  "pointsName": "积分",
+  "description": "顺丰速运小程序每日签到领礼包",
+  "rootUrls": [
+    "https://ucmp.sf-express.com",
+    "https://mcs-mimp-web.sf-express.com"
+  ],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "20 8 * * *",
+      "capabilities": [
+        "sign_in"
+      ],
+      "description": "UCMP 静默登录、补齐会员 Cookie、每日签到领礼包；未绑定顺丰会员，当前暂停",
+      "enabled": true
+    }
+  ],
+  "registrationMode": "manual",
+  "registrationNote": "需绑定顺丰会员；当前账号已绑定，最新签到接口已对齐并签到成功"
+}

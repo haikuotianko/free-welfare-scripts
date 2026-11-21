@@ -1,0 +1,25 @@
+{
+  "key": "thyc",
+  "name": "途虎养车",
+  "appId": "wx27d20205249c56a3",
+  "pointsName": "积分",
+  "description": "途虎养车小程序静默登录与每日签到",
+  "rootUrls": [
+    "https://cl-gateway.tuhu.cn"
+  ],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "24 8 * * *",
+      "capabilities": [
+        "sign_in",
+        "points"
+      ],
+      "description": "微信取码静默登录、查询签到状态、每日签到并同步积分；账号需先在小程序绑定手机号，当前暂停",
+      "enabled": true
+    }
+  ],
+  "registrationMode": "manual",
+  "registrationNote": "需绑定手机号；当前微信账号已绑定并签到验证成功"
+}

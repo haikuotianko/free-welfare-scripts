@@ -1,0 +1,18 @@
+{
+  "key": "kekoukele",
+  "name": "可口可乐",
+  "appId": "wxa5811e0426a94686",
+  "pointsName": "快乐瓶",
+  "description": "可口可乐小程序每日签到与快乐瓶同步",
+  "rootUrls": ["https://member-api.icoke.cn"],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "30 9 * * 1",
+      "capabilities": ["sign_in", "points"],
+      "description": "微信 code 换取 JWT、查询快乐瓶、每日签到并同步",
+      "enabled": true
+    }
+  ]
+}

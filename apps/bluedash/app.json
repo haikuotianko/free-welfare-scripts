@@ -1,0 +1,18 @@
+{
+  "key": "bluedash",
+  "name": "BLUE DASH 布鲁大师",
+  "appId": "wx73555499305578f8",
+  "pointsName": "积分",
+  "description": "BLUE DASH 布鲁大师小程序签到",
+  "rootUrls": ["https://wxsc.blue-dash.com"],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "30 8 * * *",
+      "capabilities": ["sign_in", "points"],
+      "description": "登录、查询签到记录、每日签到并同步积分",
+      "enabled": true
+    }
+  ]
+}

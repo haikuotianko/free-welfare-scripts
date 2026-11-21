@@ -1,0 +1,25 @@
+{
+  "key": "gujiajiaju",
+  "name": "顾家家居",
+  "appId": "wx0770280d160f09fe",
+  "pointsName": "积分",
+  "description": "顾家家居会员小程序签到",
+  "rootUrls": [
+    "https://mc.kukahome.com"
+  ],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "41 8 * * *",
+      "capabilities": [
+        "sign_in",
+        "points"
+      ],
+      "description": "微信取码静默登录、查询签到日历、每日签到并同步积分",
+      "enabled": true
+    }
+  ],
+  "registrationMode": "auto",
+  "registrationNote": "首次运行使用 YYB 手机号授权自动注册"
+}

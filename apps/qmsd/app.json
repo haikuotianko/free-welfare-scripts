@@ -1,0 +1,23 @@
+{
+  "key": "qmsd",
+  "name": "全棉时代",
+  "appId": "wxdfcaa44b1aa891a7",
+  "pointsName": "积分",
+  "description": "全棉时代小程序每日签到与积分同步",
+  "rootUrls": [
+    "https://nmp.pureh2b.com"
+  ],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "51 11 * * *",
+      "capabilities": [
+        "sign_in",
+        "points"
+      ],
+      "description": "code 静默登录、首页解析签到 ID、判断签到状态、每日签到并同步积分。；当前暂停，待注册/授权/接口修复",
+      "enabled": false
+    }
+  ]
+}

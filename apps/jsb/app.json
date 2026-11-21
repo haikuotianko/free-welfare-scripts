@@ -1,0 +1,26 @@
+{
+  "key": "jsb",
+  "name": "杰士邦会员中心",
+  "appId": "wxacda8953c4c431bc",
+  "pointsName": "积分",
+  "description": "杰士邦会员中心小程序静默登录 + 每日签到",
+  "rootUrls": [
+    "https://h5.youzan.com",
+    "https://shop255245.youzan.com"
+  ],
+  "networkNotes": "所有接口 POST https://api.vshop.hchiv.cn/jfmb，公共 body 由 buildData 合成，query 固定带 sideType/mob/appId/shopNick/timestamp；登录用 wxInfo code，clientToken 从响应捕获并放入 Authorization: Bearer。",
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "49 8 * * *",
+      "capabilities": [
+        "sign_in"
+      ],
+      "description": "新版有赞店铺：code 登录、查询签到活动、每日签到；当前账号已登录并签到成功",
+      "enabled": true
+    }
+  ],
+  "registrationMode": "manual",
+  "registrationNote": "新版有赞店铺（wxacda8953c4c431bc）；登录后直接签到，当前账号已登录并签到成功"
+}

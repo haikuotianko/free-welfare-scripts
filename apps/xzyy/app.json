@@ -1,0 +1,18 @@
+{
+  "key": "xzyy",
+  "name": "小紫有约",
+  "appId": "wx3db193ecdebd3fea",
+  "pointsName": "积分",
+  "description": "小紫有约小程序每日签到",
+  "rootUrls": ["https://sxkyziqidonglai.cn"],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "35 8 * * *",
+      "capabilities": ["sign_in", "points"],
+      "description": "微信 code 换 SESSION，查询会员信息，按月探测 actCode 后签到并同步 balance；YYB 取码连续 HTTP 502，当前暂停",
+      "enabled": false
+    }
+  ]
+}

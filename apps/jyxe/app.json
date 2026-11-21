@@ -1,0 +1,18 @@
+{
+  "key": "jyxe",
+  "name": "旧衣小二",
+  "appId": "wx426d52c8130b8559",
+  "pointsName": "积分",
+  "description": "旧衣小二小程序手机号授权登录与每日签到",
+  "rootUrls": ["https://jiuyixiaoer.fzjingzhou.com"],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "38 8 * * *",
+      "capabilities": ["sign_in", "points"],
+      "description": "手机号授权 code 登录、每日签到并同步积分",
+      "enabled": true
+    }
+  ]
+}

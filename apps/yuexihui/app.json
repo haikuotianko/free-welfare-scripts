@@ -1,0 +1,18 @@
+{
+  "key": "yuexihui",
+  "name": "中粮悦喜会",
+  "appId": "wx4a9b92a0680e7b29",
+  "pointsName": "积分",
+  "description": "中粮悦喜会小程序每日签到",
+  "rootUrls": ["https://yxh.cofco.com"],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "30 8 * * *",
+      "capabilities": ["sign_in"],
+      "description": "微信 code 静默登录、读取会员资料并每日签到；登录接口连续返回 HTTP 503，当前暂停",
+      "enabled": false
+    }
+  ]
+}

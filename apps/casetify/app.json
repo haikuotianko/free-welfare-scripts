@@ -1,0 +1,18 @@
+{
+  "key": "casetify",
+  "name": "CASETiFY",
+  "appId": "wxd0c71d6bf928a416",
+  "pointsName": "积分",
+  "description": "CASETiFY 小程序签到",
+  "rootUrls": ["https://mini-app-api.casetify.cn"],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "46 8 * * *",
+      "capabilities": ["sign_in"],
+      "description": "登录、查询积分商城签到状态并签到",
+      "enabled": true
+    }
+  ]
+}

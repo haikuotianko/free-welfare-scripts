@@ -1,0 +1,18 @@
+{
+  "key": "ddyx",
+  "name": "铛铛一下",
+  "appId": "wxe378d2d7636c180e",
+  "pointsName": "红包",
+  "description": "铛铛一下（旧衣回收）小程序每日签到",
+  "rootUrls": ["https://vues.dd1x.cn"],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "32 8 * * *",
+      "capabilities": ["sign_in"],
+      "description": "code 换 token、查询签到进度并完成每日签到（签到奖励为红包/券，不同步积分）",
+      "enabled": true
+    }
+  ]
+}

@@ -1,0 +1,3750 @@
+{
+  "schema_version": 2,
+  "generated_at": "2026-11-21T03:09:28.841Z",
+  "scripts": [],
+  "apps": [
+    {
+      "key": "aierxinxuan",
+      "name": "爱儿心选",
+      "appId": "wx1fb666a33da7ac88",
+      "platform": "wechat_miniprogram",
+      "description": "爱儿心选小程序每日签到",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-9f54e1f7df8c",
+      "root_urls": [
+        "https://msmarket.msx.digitalyili.com"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "微信 code 登录，查询每日签到状态并签到；只接入签到接口",
+          "cron": "36 8 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in"
+          ],
+          "enabled": true
+        }
+      ],
+      "bundle_url": "bundles/aierxinxuan.json"
+    },
+    {
+      "key": "aiguo",
+      "name": "爱裹旧衣回收",
+      "appId": "wx4ff260333d3c5ddd",
+      "platform": "wechat_miniprogram",
+      "description": "爱裹旧衣回收每日签到，签到得积分。",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-3a0ac5f321dc",
+      "root_urls": [
+        "alipay.haliaeetus.cn"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "取服务端时间戳签名登录 → 查签到状态 → 签到 → 查询积分账户。",
+          "cron": "46 8 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in",
+            "points"
+          ],
+          "enabled": false
+        }
+      ],
+      "bundle_url": "bundles/aiguo.json"
+    },
+    {
+      "key": "aima",
+      "name": "爱玛会员俱乐部",
+      "appId": "wx2dcfb409fd5ddfb4",
+      "platform": "wechat_miniprogram",
+      "description": "",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-d30d94712118",
+      "root_urls": [
+        "scrm.aimatech.com"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "登录并完成每日签到。",
+          "cron": "33 8 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in"
+          ],
+          "enabled": true
+        },
+        {
+          "name": "积分",
+          "file_path": "points.js",
+          "description": "读取会员积分余额。",
+          "cron": "10 9 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "points"
+          ],
+          "enabled": true
+        },
+        {
+          "name": "积分商品",
+          "file_path": "products.js",
+          "description": "同步积分商城商品/库存（接口来自解包）。",
+          "cron": "20 9 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "products"
+          ],
+          "enabled": true
+        },
+        {
+          "name": "会员任务",
+          "file_path": "activities.js",
+          "description": "同步会员积分任务状态（接口来自解包）。",
+          "cron": "30 9 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "activities"
+          ],
+          "enabled": true
+        }
+      ],
+      "bundle_url": "bundles/aima.json"
+    },
+    {
+      "key": "ajier",
+      "name": "安吉尔会员",
+      "appId": "wxc4a1f99a6c90c1a4",
+      "platform": "wechat_miniprogram",
+      "description": "安吉尔净水器会员每月签到",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-ec9e05e79231",
+      "root_urls": [
+        "https://userone.angelgroup.com.cn"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "code 登录、查询会员、每月签到",
+          "cron": "25 8 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in"
+          ],
+          "enabled": true
+        }
+      ],
+      "bundle_url": "bundles/ajier.json"
+    },
+    {
+      "key": "babycare",
+      "name": "Babycare",
+      "appId": "wxab5642d7bced2dcc",
+      "platform": "wechat_miniprogram",
+      "description": "Babycare 官方旗舰店每日签到，签到得积分/权益。",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-63e6cfb988dc",
+      "root_urls": [
+        "api.bckid.com.cn"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "微信 code 登录 → 查询签到状态 → 签到；会话失效时重登重试一次。",
+          "cron": "41 8 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in"
+          ],
+          "enabled": false
+        }
+      ],
+      "bundle_url": "bundles/babycare.json"
+    },
+    {
+      "key": "baimazhixuan",
+      "name": "白马智选",
+      "appId": "wx51f8cb2a7578f42f",
+      "platform": "wechat_miniprogram",
+      "description": "白马智选小程序每日签到",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-d21340bc8521",
+      "root_urls": [
+        "https://min.51afa.com"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "code 登录、每日签到",
+          "cron": "42 8 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in"
+          ],
+          "enabled": true
+        }
+      ],
+      "bundle_url": "bundles/baimazhixuan.json"
+    },
+    {
+      "key": "bluedash",
+      "name": "BLUE DASH 布鲁大师",
+      "appId": "wx73555499305578f8",
+      "platform": "wechat_miniprogram",
+      "description": "BLUE DASH 布鲁大师小程序签到",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-af92dc9315e5",
+      "root_urls": [
+        "https://wxsc.blue-dash.com"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "登录、查询签到记录、每日签到并同步积分",
+          "cron": "30 8 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in",
+            "points"
+          ],
+          "enabled": true
+        }
+      ],
+      "bundle_url": "bundles/bluedash.json"
+    },
+    {
+      "key": "bqs",
+      "name": "倍轻松 BREO",
+      "appId": "wx61457400e4212cec",
+      "platform": "wechat_miniprogram",
+      "description": "倍轻松 BREO 小程序每日签到（打卡）与商城浏览任务",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-6afaae666497",
+      "root_urls": [
+        "https://breoplus.breo.cn"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "code 两步登录、每日打卡、浏览商城任务；接口不返回积分余额；当前暂停，待注册/授权/接口修复",
+          "cron": "12 9 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in"
+          ],
+          "enabled": false
+        }
+      ],
+      "bundle_url": "bundles/bqs.json"
+    },
+    {
+      "key": "bydhy",
+      "name": "比亚迪海洋",
+      "appId": "wxf62054ec313d6f53",
+      "platform": "wechat_miniprogram",
+      "description": "比亚迪海洋微信小程序每日签到，签到得积分（20 积分 = 1 元，可在商城抵扣，以页面为准）。",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-e3676fd77183",
+      "root_urls": [
+        "mina.bydoceanauto.com"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "YYB 取码 → AES 加密登录换 session → 每日签到；session 失效或 50010 时清缓存重登重试一次。",
+          "cron": "51 8 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in"
+          ],
+          "enabled": true
+        }
+      ],
+      "bundle_url": "bundles/bydhy.json"
+    },
+    {
+      "key": "camel",
+      "name": "骆驼 CAMEL",
+      "appId": "wxa82836302320ca29",
+      "platform": "wechat_miniprogram",
+      "description": "骆驼 CAMEL（有赞微商城）每日签到",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-62682330ec2a",
+      "root_urls": [
+        "https://h5.youzan.com"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "微信 code 静默登录、查询签到活动、每日签到并同步积分",
+          "cron": "18 8 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in",
+            "points"
+          ],
+          "enabled": true
+        }
+      ],
+      "bundle_url": "bundles/camel.json"
+    },
+    {
+      "key": "campari",
+      "name": "金巴厘杯中空间",
+      "appId": "wx059d0e2508ab7045",
+      "platform": "wechat_miniprogram",
+      "description": "",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-98c17f3fa8d3",
+      "root_urls": [
+        {
+          "id": "camparicrm",
+          "url": "https://camparicrm.81680.cn",
+          "purpose": "登录/签到/积分流水接口",
+          "pathPrefix": "",
+          "usedBy": [
+            "auth",
+            "sign_in",
+            "points"
+          ],
+          "required": true
+        }
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "登录并完成签到，同步签到后积分。",
+          "cron": "31 8 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in",
+            "points"
+          ],
+          "enabled": true
+        },
+        {
+          "name": "积分",
+          "file_path": "points.js",
+          "description": "读取会员积分余额（解包接口）。",
+          "cron": "10 9 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "points"
+          ],
+          "enabled": true
+        },
+        {
+          "name": "积分商品",
+          "file_path": "products.js",
+          "description": "同步积分商城商品/库存（解包接口）。",
+          "cron": "20 9 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "products"
+          ],
+          "enabled": true
+        },
+        {
+          "name": "会员任务",
+          "file_path": "activities.js",
+          "description": "同步会员任务状态（解包接口）。",
+          "cron": "32 9 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "activities"
+          ],
+          "enabled": true
+        }
+      ],
+      "bundle_url": "bundles/campari.json"
+    },
+    {
+      "key": "casetify",
+      "name": "CASETiFY",
+      "appId": "wxd0c71d6bf928a416",
+      "platform": "wechat_miniprogram",
+      "description": "CASETiFY 小程序签到",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-1d5d19362164",
+      "root_urls": [
+        "https://mini-app-api.casetify.cn"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "登录、查询积分商城签到状态并签到",
+          "cron": "46 8 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in"
+          ],
+          "enabled": true
+        }
+      ],
+      "bundle_url": "bundles/casetify.json"
+    },
+    {
+      "key": "choubao",
+      "name": "臭宝乐园",
+      "appId": "wx2206cca563f6f937",
+      "platform": "wechat_miniprogram",
+      "description": "臭宝乐园小程序每日签到、积分查询与积分商城商品同步",
+      "icon_url": "",
+      "points_name": "嗦粉币",
+      "category": "",
+      "version": "local-c284469d5f91",
+      "root_urls": [
+        "https://cb-bags-slb.weinian.com.cn"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "code 换 apiToken，校验注册状态，查询签到状态并签到，同步嗦粉币；未注册时提示一键注册（手机号授权）。",
+          "cron": "30 9 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in",
+            "points"
+          ],
+          "enabled": true
+        },
+        {
+          "name": "积分商品",
+          "file_path": "products.js",
+          "description": "只读同步积分商城商品与库存（/goods/v1/goodsProduct/list）。",
+          "cron": "20 9 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "products"
+          ],
+          "enabled": true
+        }
+      ],
+      "bundle_url": "bundles/choubao.json"
+    },
+    {
+      "key": "colorful",
+      "name": "colorful 七彩虹",
+      "appId": "wx49018277e65fc3e1",
+      "platform": "wechat_miniprogram",
+      "description": "七彩虹小程序每日签到与积分查询",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-56dfb4347180",
+      "root_urls": [
+        "https://interface.skycolorful.com"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "固定头签名请求，code 换 OpenId，手机号授权换业务 Token，查询签到状态并签到，同步积分。",
+          "cron": "30 10 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in",
+            "points"
+          ],
+          "enabled": true
+        }
+      ],
+      "bundle_url": "bundles/colorful.json"
+    },
+    {
+      "key": "dasenlin",
+      "name": "大参林会员",
+      "appId": "wx16ed9a8bbb188228",
+      "platform": "wechat_miniprogram",
+      "description": "",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-83168fab2997",
+      "root_urls": [
+        {
+          "id": "crmweixin",
+          "url": "https://crmweixin.dslbuy.com",
+          "purpose": "登录/签到状态/签到/积分商城",
+          "pathPrefix": "",
+          "usedBy": [
+            "auth",
+            "sign_in"
+          ],
+          "required": true
+        },
+        {
+          "id": "dcapi-activity",
+          "url": "https://dcapi.dslbuy.com",
+          "purpose": "种人参活动状态只读查询",
+          "pathPrefix": "/dc-biz-activity",
+          "usedBy": [
+            "sign_in"
+          ],
+          "required": false
+        }
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "大参林会员每日签到，并查询种人参活动状态",
+          "cron": "35 8 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in"
+          ],
+          "enabled": true
+        },
+        {
+          "name": "积分",
+          "file_path": "points.js",
+          "description": "读取大参林积分余额（解包接口）。",
+          "cron": "16 9 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "points"
+          ],
+          "enabled": true
+        }
+      ],
+      "bundle_url": "bundles/dasenlin.json"
+    },
+    {
+      "key": "ddyx",
+      "name": "铛铛一下",
+      "appId": "wxe378d2d7636c180e",
+      "platform": "wechat_miniprogram",
+      "description": "铛铛一下（旧衣回收）小程序每日签到",
+      "icon_url": "",
+      "points_name": "红包",
+      "category": "",
+      "version": "local-34d0e8a73969",
+      "root_urls": [
+        "https://vues.dd1x.cn"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "code 换 token、查询签到进度并完成每日签到（签到奖励为红包/券，不同步积分）",
+          "cron": "32 8 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in"
+          ],
+          "enabled": true
+        }
+      ],
+      "bundle_url": "bundles/ddyx.json"
+    },
+    {
+      "key": "dks",
+      "name": "戴可思",
+      "appId": "wx9d46d96c4c35a53a",
+      "platform": "wechat_miniprogram",
+      "description": "戴可思小程序签到",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-0b4968faf508",
+      "root_urls": [
+        "https://h5.youzan.com",
+        "https://uic.youzan.com"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "有赞登录、签到活动、签到并同步积分；待解决手机号授权",
+          "cron": "25 8 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in",
+            "points"
+          ],
+          "enabled": true
+        }
+      ],
+      "bundle_url": "bundles/dks.json"
+    },
+    {
+      "key": "fafa",
+      "name": "发发藏宝洞",
+      "appId": "wxd15ddc3916302f35",
+      "platform": "wechat_miniprogram",
+      "description": "发发藏宝洞小程序签到",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-b818c6bba069",
+      "root_urls": [
+        "https://smp-api.iyouke.com"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "登录、会员信息、积分、签到状态和每日签到；待手机号注册",
+          "cron": "38 8 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in",
+            "points"
+          ],
+          "enabled": true
+        }
+      ],
+      "bundle_url": "bundles/fafa.json"
+    },
+    {
+      "key": "feihe",
+      "name": "飞鹤会员",
+      "appId": "wx4205ec55b793245e",
+      "platform": "wechat_miniprogram",
+      "description": "",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-c62b05960ca9",
+      "root_urls": [
+        {
+          "id": "feihevip",
+          "url": "https://www.feihevip.com",
+          "purpose": "登录/首页/签到接口",
+          "pathPrefix": "",
+          "usedBy": [
+            "auth",
+            "sign_in"
+          ],
+          "required": true
+        }
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "登录并完成每日签到（新版 sign/getSignInfo 接口）。",
+          "cron": "30 8 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in"
+          ],
+          "enabled": true
+        }
+      ],
+      "bundle_url": "bundles/feihe.json"
+    },
+    {
+      "key": "fej",
+      "name": "敷尔佳",
+      "appId": "wx7ff0b3a99cb13b43",
+      "platform": "wechat_miniprogram",
+      "description": "敷尔佳小程序每日签到与积分查询（有赞）",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-1559c924f37f",
+      "root_urls": [
+        "https://h5.youzan.com"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "有赞 authorize 登录，查询签到活动并签到，同步积分；token 缓存失效自动重登。",
+          "cron": "20 8 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in",
+            "points"
+          ],
+          "enabled": true
+        }
+      ],
+      "bundle_url": "bundles/fej.json"
+    },
+    {
+      "key": "fsdlb",
+      "name": "逢三得利吧",
+      "appId": "wxb33ed03c6c715482",
+      "platform": "wechat_miniprogram",
+      "description": "逢三得利吧小程序每日签到与积分同步",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-72055b970117",
+      "root_urls": [
+        "https://xiaodian.miyatech.com"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "微信 code 登录、查询积分、每日签到并同步积分",
+          "cron": "30 9 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in",
+            "points"
+          ],
+          "enabled": true
+        }
+      ],
+      "bundle_url": "bundles/fsdlb.json"
+    },
+    {
+      "key": "fyzq",
+      "name": "风云再起北京",
+      "appId": "wxbc00cc79a68e2305",
+      "platform": "wechat_miniprogram",
+      "description": "风云再起北京每日签到，签到得奇豆/奖励。",
+      "icon_url": "",
+      "points_name": "奇豆",
+      "category": "",
+      "version": "local-ca8a2878b7c0",
+      "root_urls": [
+        "applet.njqsmx.com"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "AES 签名表单登录 → 信封接口查签到状态 → 签到 → 回查奇豆。",
+          "cron": "20 8 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in",
+            "points"
+          ],
+          "enabled": true
+        },
+        {
+          "name": "积分商品",
+          "file_path": "products.js",
+          "description": "同步奇豆商城商品（解包接口）。",
+          "cron": "20 9 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "products"
+          ],
+          "enabled": true
+        },
+        {
+          "name": "奇豆",
+          "file_path": "points.js",
+          "description": "读取奇豆余额（解包接口）。",
+          "cron": "16 9 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "points"
+          ],
+          "enabled": true
+        }
+      ],
+      "bundle_url": "bundles/fyzq.json"
+    },
+    {
+      "key": "gujiajiaju",
+      "name": "顾家家居",
+      "appId": "wx0770280d160f09fe",
+      "platform": "wechat_miniprogram",
+      "description": "顾家家居会员小程序签到",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-7ba910bec6c0",
+      "root_urls": [
+        "https://mc.kukahome.com"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "微信取码静默登录、查询签到日历、每日签到并同步积分",
+          "cron": "41 8 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in",
+            "points"
+          ],
+          "enabled": true
+        }
+      ],
+      "bundle_url": "bundles/gujiajiaju.json"
+    },
+    {
+      "key": "guyu",
+      "name": "谷雨",
+      "appId": "wxda948f3be0afc375",
+      "platform": "wechat_miniprogram",
+      "description": "谷雨小程序签到得积分",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-1f9c18389746",
+      "root_urls": [
+        "https://mall-mobile-v6.vecrp.com"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "登录、查询签到活动、签到并同步积分（sha1 签名）",
+          "cron": "30 9 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in",
+            "points"
+          ],
+          "enabled": true
+        }
+      ],
+      "bundle_url": "bundles/guyu.json"
+    },
+    {
+      "key": "gyjj",
+      "name": "国乐酱酒",
+      "appId": "wxeff120e4d11594c0",
+      "platform": "wechat_miniprogram",
+      "description": "国乐酱酒（国乐荟）小程序签到与积分商品",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-d02cb6b45e7f",
+      "root_urls": [
+        "https://member.guoyuejiu.com"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "CODE 登录、查询签到状态、每日签到并同步积分",
+          "cron": "30 9 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in",
+            "points"
+          ],
+          "enabled": true
+        },
+        {
+          "name": "积分商品",
+          "file_path": "products.js",
+          "description": "同步积分商城商品（type=2，只读，不兑换）",
+          "cron": "20 9 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "products"
+          ],
+          "enabled": true
+        }
+      ],
+      "bundle_url": "bundles/gyjj.json"
+    },
+    {
+      "key": "haier",
+      "name": "海尔智家",
+      "appId": "wxe24b2f1f4e378891",
+      "platform": "wechat_miniprogram",
+      "description": "海尔智家小程序静默登录与每日签到",
+      "icon_url": "",
+      "points_name": "海贝",
+      "category": "",
+      "version": "local-1cad7277acb9",
+      "root_urls": [
+        "https://zj.haier.net"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "微信取码静默登录、查询签到状态、每日签到；需先在小程序注册会员",
+          "cron": "55 8 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in"
+          ],
+          "enabled": true
+        }
+      ],
+      "bundle_url": "bundles/haier.json"
+    },
+    {
+      "key": "haitian",
+      "name": "海天美味馆",
+      "appId": "wx7a890ea13f50d7b6",
+      "platform": "wechat_miniprogram",
+      "description": "海天美味馆小程序手机号授权登录、每日签到与积分同步",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-2420f82a05ca",
+      "root_urls": [
+        "https://cmallapi.xkmm.cn",
+        "https://cmallwap.xkmm.cn"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "手机号授权登录（或缓存 token/refresh_token）→ 会员积分 → 浏览任务 → 签到活动与每日签到。",
+          "cron": "30 11 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in",
+            "points"
+          ],
+          "enabled": true
+        },
+        {
+          "name": "积分商品",
+          "file_path": "products.js",
+          "description": "只读同步积分商城商品/库存（/point/goods/list，公开接口）。",
+          "cron": "20 9 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "products"
+          ],
+          "enabled": true
+        }
+      ],
+      "bundle_url": "bundles/haitian.json"
+    },
+    {
+      "key": "hisense_aijia",
+      "name": "海信爱家",
+      "appId": "wxf488d623a17cd7b5",
+      "platform": "wechat_miniprogram",
+      "description": "海信爱家小程序手机号授权登录与每日签到",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-4ab26ce2c5cc",
+      "root_urls": [
+        "https://mobile-aiot.hismarttv.com",
+        "https://public-wxtv.hismarttv.com",
+        "https://mini-mobi.hismarttv.com",
+        "https://portal-account.hismarttv.com"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "YYB 手机号授权登录、查询积分与签到状态、每日签到并同步积分",
+          "cron": "30 8 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in",
+            "points"
+          ],
+          "enabled": true
+        }
+      ],
+      "bundle_url": "bundles/hisense_aijia.json"
+    },
+    {
+      "key": "hlyili",
+      "name": "活力伊利",
+      "appId": "wx06af0ef532292cd3",
+      "platform": "wechat_miniprogram",
+      "description": "活力伊利小程序每日签到",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-5c9664a12239",
+      "root_urls": [
+        "https://msmarket.msx.digitalyili.com"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "登录、查询积分、每日签到并同步积分",
+          "cron": "48 8 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in",
+            "points"
+          ],
+          "enabled": true
+        }
+      ],
+      "bundle_url": "bundles/hlyili.json"
+    },
+    {
+      "key": "hlzj",
+      "name": "海澜之家",
+      "appId": "wx315431cc3b5e930f",
+      "platform": "wechat_miniprogram",
+      "description": "海澜之家种树游戏小程序每日签到，领取电力。接口不返回电力余额。",
+      "icon_url": "",
+      "points_name": "电力",
+      "category": "",
+      "version": "local-131b07e2cc55",
+      "root_urls": [
+        "https://gmdevpro.hlzjppgl.cn",
+        "https://wxa-tp.ezrpro.com"
+      ],
+      "network_notes": "",
+      "env": [
+        {
+          "key": "HLZJ_INVITE_ID",
+          "description": "authorized-login 的 invite_user_id（邀请人），可留空",
+          "secret": false
+        }
+      ],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "code 换 unionId、授权登录、查询签到状态、每日签到并领取今日电力；未注册会员时提示人工注册，当前暂停启用",
+          "cron": "20 8 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in"
+          ],
+          "enabled": false
+        }
+      ],
+      "bundle_url": "bundles/hlzj.json"
+    },
+    {
+      "key": "hrj",
+      "name": "好人家",
+      "appId": "wx160c589739c6f8b0",
+      "platform": "wechat_miniprogram",
+      "description": "",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-0c4ae1eb2612",
+      "root_urls": [
+        {
+          "id": "weimob",
+          "url": "https://xapi.weimob.com",
+          "purpose": "微盟登录/签到活动接口",
+          "pathPrefix": "",
+          "usedBy": [
+            "auth",
+            "sign_in"
+          ],
+          "required": true
+        }
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "好人家每日签到，领取签到奖励",
+          "cron": "36 8 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in"
+          ],
+          "enabled": false
+        },
+        {
+          "name": "积分",
+          "file_path": "points.js",
+          "description": "读取会员积分余额（解包接口）。",
+          "cron": "20 9 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "points"
+          ],
+          "enabled": true
+        }
+      ],
+      "bundle_url": "bundles/hrj.json"
+    },
+    {
+      "key": "huazhu",
+      "name": "华住会",
+      "appId": "wx286efc12868f2559",
+      "platform": "wechat_miniprogram",
+      "description": "",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-31deab5b1f68",
+      "root_urls": [
+        "hweb-minilogin.huazhu.com",
+        "hweb-personalcenter.huazhu.com",
+        "appgw.huazhu.com"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "华住会每日签到，签到得会员积分并同步积分余额",
+          "cron": "35 8 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in",
+            "points"
+          ],
+          "enabled": true
+        },
+        {
+          "name": "积分",
+          "file_path": "points.js",
+          "description": "读取华住会积分余额（解包接口）。",
+          "cron": "14 9 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "points"
+          ],
+          "enabled": true
+        }
+      ],
+      "bundle_url": "bundles/huazhu.json"
+    },
+    {
+      "key": "iqoo",
+      "name": "iQOO 社区",
+      "appId": "wxcf4266fbc9463132",
+      "platform": "wechat_miniprogram",
+      "description": "iQOO 社区小程序签到、抽奖与酷币同步",
+      "icon_url": "",
+      "points_name": "酷币",
+      "category": "",
+      "version": "local-84225ba7fa89",
+      "root_urls": [
+        "https://bbs-api.iqoo.com",
+        "https://bbs.iqoo.com"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "用户资料密文登录，签到、抽奖和酷币同步；按 263 版接口验证",
+          "cron": "30 8 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in",
+            "points"
+          ],
+          "enabled": true
+        },
+        {
+          "name": "酷币商品",
+          "file_path": "products.js",
+          "description": "只读同步酷币商城商品（v3/goods.list，不兑换）",
+          "cron": "20 9 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "products"
+          ],
+          "enabled": true
+        }
+      ],
+      "bundle_url": "bundles/iqoo.json"
+    },
+    {
+      "key": "jdbclub",
+      "name": "加多宝Club",
+      "appId": "wx8371875e443e177f",
+      "platform": "wechat_miniprogram",
+      "description": "加多宝Club（JDB 俱乐部）小程序每日签到。接口不返回积分余额。",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-dfd5f756027a",
+      "root_urls": [
+        "https://api-mp.jdbchina.com"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "双 code 登录（unique_identity + apitoken）、会员状态检查、手机号授权注册、查询签到活动并签到。",
+          "cron": "5 10 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in"
+          ],
+          "enabled": true
+        }
+      ],
+      "bundle_url": "bundles/jdbclub.json"
+    },
+    {
+      "key": "jingyoujia",
+      "name": "劲友家",
+      "appId": "wx10bc773e0851aedd",
+      "platform": "wechat_miniprogram",
+      "description": "劲友家小程序每日签到与积分同步",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-c3739afc44b1",
+      "root_urls": [
+        "https://jjw.jingjiu.com"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "code 登录、查询连续签到活动、AES-128-ECB 加密签到并同步积分",
+          "cron": "30 8 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in",
+            "points"
+          ],
+          "enabled": true
+        }
+      ],
+      "bundle_url": "bundles/jingyoujia.json"
+    },
+    {
+      "key": "jlc",
+      "name": "嘉立创",
+      "appId": "wx6c7b851c877dba42",
+      "platform": "wechat_miniprogram",
+      "description": "嘉立创小程序静默登录 + 每日签到（豆豆）",
+      "icon_url": "",
+      "points_name": "豆豆",
+      "category": "",
+      "version": "local-456116f90f1a",
+      "root_urls": [
+        "https://m.jlc.com",
+        "https://passport.jlc.com"
+      ],
+      "network_notes": "登录 POST https://m.jlc.com/api/login/login-by-code（multipart 表单 code=<CAS AC- 授权码>）；secretkey 来自 POST /api/integrated/secret/update；CAS 换码在 https://passport.jlc.com；签到/豆豆接口均在 m.jlc.com，业务成功判定 success=true。",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "CAS 静默登录、每日签到、连续第 7 天领取奖励并同步豆豆",
+          "cron": "57 8 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in",
+            "points"
+          ],
+          "enabled": true
+        }
+      ],
+      "bundle_url": "bundles/jlc.json"
+    },
+    {
+      "key": "jsb",
+      "name": "杰士邦会员中心",
+      "appId": "wxacda8953c4c431bc",
+      "platform": "wechat_miniprogram",
+      "description": "杰士邦会员中心小程序静默登录 + 每日签到",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-5e1f4fcd1362",
+      "root_urls": [
+        "https://h5.youzan.com",
+        "https://shop255245.youzan.com"
+      ],
+      "network_notes": "所有接口 POST https://api.vshop.hchiv.cn/jfmb，公共 body 由 buildData 合成，query 固定带 sideType/mob/appId/shopNick/timestamp；登录用 wxInfo code，clientToken 从响应捕获并放入 Authorization: Bearer。",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "新版有赞店铺：code 登录、查询签到活动、每日签到；当前账号已登录并签到成功",
+          "cron": "49 8 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in"
+          ],
+          "enabled": true
+        }
+      ],
+      "bundle_url": "bundles/jsb.json"
+    },
+    {
+      "key": "jtc",
+      "name": "捷停车",
+      "appId": "wx24b70f0ad2a9a89a",
+      "platform": "wechat_miniprogram",
+      "description": "捷停车小程序静默登录 + 每日签到",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-95e8f4951220",
+      "root_urls": [
+        "https://www.jslife.com.cn",
+        "https://sytgate.jslife.com.cn"
+      ],
+      "network_notes": "登录 POST https://www.jslife.com.cn/wxhttp/weixin/xcx/get_openid_by_code?t=<ts>，token 为 JWT；签到接口在 https://sytgate.jslife.com.cn/base-gateway/integral/v2/*，使用 Authorization: Bearer。",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "code 登录、解析 JWT userId、查询并领取每日签到任务",
+          "cron": "57 8 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in"
+          ],
+          "enabled": true
+        }
+      ],
+      "bundle_url": "bundles/jtc.json"
+    },
+    {
+      "key": "jyxe",
+      "name": "旧衣小二",
+      "appId": "wx426d52c8130b8559",
+      "platform": "wechat_miniprogram",
+      "description": "旧衣小二小程序手机号授权登录与每日签到",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-614d948cc3c0",
+      "root_urls": [
+        "https://jiuyixiaoer.fzjingzhou.com"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "手机号授权 code 登录、每日签到并同步积分",
+          "cron": "38 8 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in",
+            "points"
+          ],
+          "enabled": true
+        }
+      ],
+      "bundle_url": "bundles/jyxe.json"
+    },
+    {
+      "key": "kangshifu",
+      "name": "康师傅畅饮社",
+      "appId": "wx54f3e6a00f7973a7",
+      "platform": "wechat_miniprogram",
+      "description": "康师傅畅饮社小程序每日签到",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-ca47ce6d8f3f",
+      "root_urls": [
+        "https://nclub.ksf.cn",
+        "https://club.ksf.cn"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "code 登录、会员信息、签到状态、每日签到和积分查询；按 908 版接口更新为 club.ksf.cn / nclub.ksf.cn",
+          "cron": "30 10 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in",
+            "points"
+          ],
+          "enabled": true
+        }
+      ],
+      "bundle_url": "bundles/kangshifu.json"
+    },
+    {
+      "key": "kekoukele",
+      "name": "可口可乐",
+      "appId": "wxa5811e0426a94686",
+      "platform": "wechat_miniprogram",
+      "description": "可口可乐小程序每日签到与快乐瓶同步",
+      "icon_url": "",
+      "points_name": "快乐瓶",
+      "category": "",
+      "version": "local-526b7c1c327b",
+      "root_urls": [
+        "https://member-api.icoke.cn"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "微信 code 换取 JWT、查询快乐瓶、每日签到并同步",
+          "cron": "30 9 * * 1",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in",
+            "points"
+          ],
+          "enabled": true
+        }
+      ],
+      "bundle_url": "bundles/kekoukele.json"
+    },
+    {
+      "key": "lieer",
+      "name": "烈儿宝贝",
+      "appId": "wxf98a118ca21bbf5f",
+      "platform": "wechat_miniprogram",
+      "description": "烈儿宝贝小程序每日签到",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-e3374d34bb3d",
+      "root_urls": [
+        "https://smp-api.iyouke.com"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "登录、会员信息、积分、签到状态和每日签到；未注册时尝试手机号授权注册；当前暂停，待注册/授权/接口修复",
+          "cron": "38 8 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in",
+            "points"
+          ],
+          "enabled": false
+        }
+      ],
+      "bundle_url": "bundles/lieer.json"
+    },
+    {
+      "key": "lilejia",
+      "name": "立乐家",
+      "appId": "wxb9f68ca2da513bb2",
+      "platform": "wechat_miniprogram",
+      "description": "立乐家小程序每日签到",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-50fd94b0871e",
+      "root_urls": [
+        "https://clubwx.hm.liby.com.cn"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "微信 code 登录，查询每日签到状态并签到；只接入签到接口",
+          "cron": "35 8 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in"
+          ],
+          "enabled": true
+        }
+      ],
+      "bundle_url": "bundles/lilejia.json"
+    },
+    {
+      "key": "longfor",
+      "name": "龙湖天街",
+      "appId": "wx50282644351869da",
+      "platform": "wechat_miniprogram",
+      "description": "龙湖天街小程序每日签到",
+      "icon_url": "",
+      "points_name": "珑珠",
+      "category": "",
+      "version": "local-ee94bf1c8faf",
+      "root_urls": [
+        "https://gw2c-hw-open.longfor.com",
+        "https://ly-sta.longhu.net",
+        "https://longzhu.longfor.com"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "微信 code 登录、读取会员页签到活动、每日签到并同步珑珠余额",
+          "cron": "35 8 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in",
+            "points"
+          ],
+          "enabled": true
+        }
+      ],
+      "bundle_url": "bundles/longfor.json"
+    },
+    {
+      "key": "lvbizi",
+      "name": "绿鼻子",
+      "appId": "wxb5e0776d46610093",
+      "platform": "wechat_miniprogram",
+      "description": "绿鼻子微信小程序（有赞店铺）每日签到，签到得积分，可在店铺兑换优惠券/商品。",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-03394ef7a4e2",
+      "root_urls": [
+        "h5.youzan.com"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "有赞登录 → 查询积分 → 获取签到活动 → 签到 → 同步签到后积分。",
+          "cron": "30 8 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in",
+            "points"
+          ],
+          "enabled": true
+        },
+        {
+          "name": "积分",
+          "file_path": "points.js",
+          "description": "读取有赞积分余额（解包接口）。",
+          "cron": "22 9 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "points"
+          ],
+          "enabled": true
+        }
+      ],
+      "bundle_url": "bundles/lvbizi.json"
+    },
+    {
+      "key": "malawangzi",
+      "name": "麻辣王子",
+      "appId": "wxe8189d7d692db172",
+      "platform": "wechat_miniprogram",
+      "description": "麻辣王子会员中心每日签到",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-9e88d6db18c7",
+      "root_urls": [
+        "https://ual.shuyun.com"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "微信 code 登录数云互动，查询签到活动并签到；只接入签到接口",
+          "cron": "37 8 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in"
+          ],
+          "enabled": true
+        }
+      ],
+      "bundle_url": "bundles/malawangzi.json"
+    },
+    {
+      "key": "maopu",
+      "name": "毛铺草本酒",
+      "appId": "wxefd0fe341e06b815",
+      "platform": "wechat_miniprogram",
+      "description": "毛铺草本荟小程序每日签到",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-5ef1a38992d0",
+      "root_urls": [
+        "https://mpb.jingjiu.com"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "静默登录、查询签到状态、每日签到并同步积分；服务端要求先完善个人信息，当前暂停",
+          "cron": "43 8 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in",
+            "points"
+          ],
+          "enabled": true
+        }
+      ],
+      "bundle_url": "bundles/maopu.json"
+    },
+    {
+      "key": "mcyp",
+      "name": "名创优品",
+      "appId": "wx2a212470bade49bf",
+      "platform": "wechat_miniprogram",
+      "description": "名创优品（MINISO）小程序每日签到。接口不返回积分余额。",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-45f5d841897a",
+      "root_urls": [
+        "https://cdn-storeexpress.miniso.com",
+        "https://api-saas.miniso.com"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "AES-128-CBC 加密 code 登录、查询签到任务详情并领取签到奖励；未注册会员时提示人工注册，当前暂停启用",
+          "cron": "30 8 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in"
+          ],
+          "enabled": true
+        }
+      ],
+      "bundle_url": "bundles/mcyp.json"
+    },
+    {
+      "key": "mfd",
+      "name": "麦富迪会员",
+      "appId": "wx278a2ed79c5182f8",
+      "platform": "wechat_miniprogram",
+      "description": "麦富迪会员小程序每日签到",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-1377a7fbdf2b",
+      "root_urls": [
+        "https://cdp.myfoodiepet.com"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "微信 code 授权登录、查询会员积分、连续签到天数并每日签到；当前暂停，待注册/授权/接口修复",
+          "cron": "35 8 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in",
+            "points"
+          ],
+          "enabled": true
+        },
+        {
+          "name": "积分商品",
+          "file_path": "products.js",
+          "description": "同步积分商城商品列表（接口来自解包）；当前暂停，待注册/授权/接口修复",
+          "cron": "20 9 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "products"
+          ],
+          "enabled": false
+        }
+      ],
+      "bundle_url": "bundles/mfd.json"
+    },
+    {
+      "key": "miqilin",
+      "name": "米其林会员",
+      "appId": "wx14413dafd16b9540",
+      "platform": "wechat_miniprogram",
+      "description": "米其林会员小程序每日分享/积分任务",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-291dc000a07a",
+      "root_urls": [
+        "https://ulp.michelin.com.cn"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "code 登录、会员积分同步；每日分享任务已从最新小程序移除，脚本停用",
+          "cron": "30 9 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in",
+            "points"
+          ],
+          "enabled": false
+        }
+      ],
+      "bundle_url": "bundles/miqilin.json"
+    },
+    {
+      "key": "mobil",
+      "name": "美孚臻享俱乐部",
+      "appId": "wx46f9572cac706c22",
+      "platform": "wechat_miniprogram",
+      "description": "美孚臻享俱乐部小程序每日签到",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-35b3d74b401b",
+      "root_urls": [
+        "https://www.rewards.mobil.com.cn"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "静默登录、校验会员状态、每日签到；需先在小程序完善会员资料，当前暂停",
+          "cron": "33 8 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in"
+          ],
+          "enabled": false
+        }
+      ],
+      "bundle_url": "bundles/mobil.json"
+    },
+    {
+      "key": "mscxh",
+      "name": "玛氏宠享会",
+      "appId": "wxd96d7e6249780c6a",
+      "platform": "wechat_miniprogram",
+      "description": "玛氏宠享会小程序每日签到",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-cb66e33a82e7",
+      "root_urls": [
+        "https://petcare-consumer.marschina.com"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "静默登录、查询积分、每日签到并同步积分；签到要求先在小程序授权/注册，当前暂停",
+          "cron": "28 9 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in",
+            "points"
+          ],
+          "enabled": true
+        }
+      ],
+      "bundle_url": "bundles/mscxh.json"
+    },
+    {
+      "key": "musi",
+      "name": "慕思",
+      "appId": "wx03527497c5369a2c",
+      "platform": "wechat_miniprogram",
+      "description": "慕思会员小程序每日签到与积分同步",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-2be2370d1fb4",
+      "root_urls": [
+        "https://atom.musiyoujia.com"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "code 换 token、查询会员信息与任务状态、每日签到并同步积分。；当前暂停，待注册/授权/接口修复",
+          "cron": "30 9 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in",
+            "points"
+          ],
+          "enabled": false
+        }
+      ],
+      "bundle_url": "bundles/musi.json"
+    },
+    {
+      "key": "mxbc",
+      "name": "蜜雪冰城",
+      "appId": "wx7696c66d2245d107",
+      "platform": "wechat_miniprogram",
+      "description": "蜜雪冰城 App 接口签到（青龙模式，需配置 App Access-Token）",
+      "icon_url": "",
+      "points_name": "雪王币",
+      "category": "",
+      "version": "local-336e86c4bc28",
+      "root_urls": [
+        "https://mxsa.mxbc.net"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "青龙模式：读取环境变量 MXBC_ACCESS_TOKEN，SHA256withRSA 调用 App 的 customer/info 和 customer/signin；未配置 token 时提示配置",
+          "cron": "30 8 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in",
+            "points"
+          ],
+          "enabled": false
+        }
+      ],
+      "bundle_url": "bundles/mxbc.json"
+    },
+    {
+      "key": "nestle",
+      "name": "雀巢会员俱乐部",
+      "appId": "wxc5db704249c9bb31",
+      "platform": "wechat_miniprogram",
+      "description": "",
+      "icon_url": "",
+      "points_name": "巢币",
+      "category": "",
+      "version": "local-f6bdc0467a1f",
+      "root_urls": [
+        "crm.nestlechinese.com"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "雀巢会员俱乐部每日签到，签到得巢币并同步账户余额",
+          "cron": "20 8 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in",
+            "points"
+          ],
+          "enabled": true
+        },
+        {
+          "name": "积分",
+          "file_path": "points.js",
+          "description": "读取巢币余额（解包接口）。",
+          "cron": "12 9 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "points"
+          ],
+          "enabled": true
+        },
+        {
+          "name": "会员任务",
+          "file_path": "activities.js",
+          "description": "同步巢币任务进度（解包接口）。",
+          "cron": "30 9 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "activities"
+          ],
+          "enabled": true
+        }
+      ],
+      "bundle_url": "bundles/nestle.json"
+    },
+    {
+      "key": "nice",
+      "name": "纳爱斯品质生活",
+      "appId": "wx231879a144b5879e",
+      "platform": "wechat_miniprogram",
+      "description": "纳爱斯品质生活小程序每日签到与积分同步",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-48e86a81eeed",
+      "root_urls": [
+        "https://m.pailifan.com"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "code 登录、AES 加密请求、查询签到状态与积分、每日签到并同步积分；未绑定时用 YYB 手机号授权自动注册",
+          "cron": "31 8 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in",
+            "points"
+          ],
+          "enabled": true
+        }
+      ],
+      "bundle_url": "bundles/nice.json"
+    },
+    {
+      "key": "nissin",
+      "name": "日清食品",
+      "appId": "wx21b71db59d93bd6d",
+      "platform": "wechat_miniprogram",
+      "description": "日清食品体验馆小程序每日签到",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-2af0943e49e4",
+      "root_urls": [
+        "https://foodhall-prod-api.nissinfoodium.com.cn",
+        "https://foodhall-prod.nissinfoodium.com.cn"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "微信 code 登录、查询签到统计、每日签到、同步积分并进入游戏任务页",
+          "cron": "28 8 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in",
+            "points"
+          ],
+          "enabled": true
+        },
+        {
+          "name": "积分商品",
+          "file_path": "products.js",
+          "description": "同步积分商城商品列表（接口来自解包）",
+          "cron": "20 9 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "products"
+          ],
+          "enabled": true
+        }
+      ],
+      "bundle_url": "bundles/nissin.json"
+    },
+    {
+      "key": "nwdjg",
+      "name": "浓五的酒馆",
+      "appId": "wxed3cf95a14b58a26",
+      "platform": "wechat_miniprogram",
+      "description": "浓五的酒馆每日签到，签到得积分/奖品。",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-fc338e72f390",
+      "root_urls": [
+        "stdcrm.dtmiller.com"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "登录 → 查询积分 → 查找签到活动 → 签到。",
+          "cron": "30 9 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in",
+            "points"
+          ],
+          "enabled": true
+        },
+        {
+          "name": "积分",
+          "file_path": "points.js",
+          "description": "读取会员积分余额（解包接口）。",
+          "cron": "10 9 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "points"
+          ],
+          "enabled": true
+        }
+      ],
+      "bundle_url": "bundles/nwdjg.json"
+    },
+    {
+      "key": "nxdc",
+      "name": "奈雪",
+      "appId": "wxab7430e6e8b9a4ab",
+      "platform": "wechat_miniprogram",
+      "description": "奈雪小程序每日签到",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-9dc7afcf1f45",
+      "root_urls": [
+        "https://tm-api.pin-dao.cn",
+        "https://tm-web.pin-dao.cn"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "code 登录、HMAC-SHA1 请求签名、查询签到记录并每日签到；登录未返回 token 时提示需要注册。",
+          "cron": "45 8 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in"
+          ],
+          "enabled": true
+        }
+      ],
+      "bundle_url": "bundles/nxdc.json"
+    },
+    {
+      "key": "oppo",
+      "name": "OPPO",
+      "appId": "wxe705c556754a1de2",
+      "platform": "wechat_miniprogram",
+      "description": "OPPO 小程序会员积分签到",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-3124a7abe1ed",
+      "root_urls": [
+        "https://omoapplet-api-cn.heytap.com",
+        "https://hd.opposhop.cn"
+      ],
+      "network_notes": "小程序接口 omoapplet-api-cn.heytap.com；签到 H5 接口 hd.opposhop.cn；Referer 页面版本 361。",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "登录、查询会员/签到入口、发现当期签到活动、每日签到并同步积分",
+          "cron": "21 8 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in",
+            "points"
+          ],
+          "enabled": true
+        }
+      ],
+      "bundle_url": "bundles/oppo.json"
+    },
+    {
+      "key": "parkson",
+      "name": "呼啦圈",
+      "appId": "wx89a714fb03b61b99",
+      "platform": "wechat_miniprogram",
+      "description": "呼啦圈 Parkson 小程序每日签到",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-d6e023946e3c",
+      "root_urls": [
+        "https://smp-api.iyouke.com"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "登录、会员信息、积分、签到状态和每日签到；未注册时尝试手机号授权注册；当前暂停，待注册/授权/接口修复",
+          "cron": "35 8 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in",
+            "points"
+          ],
+          "enabled": false
+        }
+      ],
+      "bundle_url": "bundles/parkson.json"
+    },
+    {
+      "key": "qmsd",
+      "name": "全棉时代",
+      "appId": "wxdfcaa44b1aa891a7",
+      "platform": "wechat_miniprogram",
+      "description": "全棉时代小程序每日签到与积分同步",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-b236feedb962",
+      "root_urls": [
+        "https://nmp.pureh2b.com"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "code 静默登录、首页解析签到 ID、判断签到状态、每日签到并同步积分。；当前暂停，待注册/授权/接口修复",
+          "cron": "51 11 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in",
+            "points"
+          ],
+          "enabled": false
+        }
+      ],
+      "bundle_url": "bundles/qmsd.json"
+    },
+    {
+      "key": "qqhyjlb",
+      "name": "洽洽会员俱乐部",
+      "appId": "wxc72491b6cd007333",
+      "platform": "wechat_miniprogram",
+      "description": "洽洽会员俱乐部小程序静默登录、每日签到与积分商品同步",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-1dead6f2b95f",
+      "root_urls": [
+        "https://vip.qiaqiafood.com",
+        "https://qq-tasting-hall.qiaqiafood.com"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "mobile + upms 两段登录，查签到记录、每日签到并同步积分；未注册时提示一键注册（手机号授权）。",
+          "cron": "39 8 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in",
+            "points"
+          ],
+          "enabled": true
+        },
+        {
+          "name": "积分商品",
+          "file_path": "products.js",
+          "description": "只读同步积分商城商品/库存（/mall/spu/search，公开接口）。",
+          "cron": "20 9 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "products"
+          ],
+          "enabled": true
+        }
+      ],
+      "bundle_url": "bundles/qqhyjlb.json"
+    },
+    {
+      "key": "qutaoka",
+      "name": "趣淘卡",
+      "appId": "wx479a4a95ec031d79",
+      "platform": "wechat_miniprogram",
+      "description": "趣淘卡小程序每日签到",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-f29da0f504d4",
+      "root_urls": [
+        "https://taotaoka.languoyun.cn"
+      ],
+      "network_notes": "登录 POST /api/login（form-urlencoded），资料 POST /api/user，签到 POST /api/sign_add；业务成功码 status=1，token 放在请求头 token。",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "登录、查询会员资料、每日签到并同步积分；登录接口返回请求参数错误，当前暂停",
+          "cron": "26 8 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in",
+            "points"
+          ],
+          "enabled": false
+        }
+      ],
+      "bundle_url": "bundles/qutaoka.json"
+    },
+    {
+      "key": "rio",
+      "name": "RIO 微醺俱乐部",
+      "appId": "wx225b10f204323da5",
+      "platform": "wechat_miniprogram",
+      "description": "RIO 微醺俱乐部小程序每日签到",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-52dee6447f53",
+      "root_urls": [
+        "https://club.rioalc.com"
+      ],
+      "network_notes": "小程序 API 前缀 /api/miniprogram；登录 POST /auth，签到 POST /user-sign-click；未注册会员返回 code=5001。",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "登录、每日签到；未注册会员转人工处理",
+          "cron": "33 8 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in",
+            "points"
+          ],
+          "enabled": true
+        }
+      ],
+      "bundle_url": "bundles/rio.json"
+    },
+    {
+      "key": "roki",
+      "name": "老板电器 ROKI",
+      "appId": "wxba70fb8e3eb3aab9",
+      "platform": "wechat_miniprogram",
+      "description": "老板电器 ROKI 小程序静默登录、每日签到与积分同步",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-e88b6e3076cc",
+      "root_urls": [
+        "https://aio.myroki.com"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "code 登录、校验 token、每日签到并同步会员积分；未绑定手机号时可用 register 动作走手机号授权绑定。",
+          "cron": "30 8 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in",
+            "points"
+          ],
+          "enabled": true
+        }
+      ],
+      "bundle_url": "bundles/roki.json"
+    },
+    {
+      "key": "rrk",
+      "name": "红人库",
+      "appId": "wx44356198837c0121",
+      "platform": "wechat_miniprogram",
+      "description": "红人库（微盟 OneCRM）小程序每日签到",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-aab918c00327",
+      "root_urls": [
+        "https://xapi.weimob.com"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "code 登录微盟 OneCRM，查询签到状态、每日签到并同步可用积分；商户当前无在用的签到实例，当前暂停",
+          "cron": "34 10 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in",
+            "points"
+          ],
+          "enabled": false
+        }
+      ],
+      "bundle_url": "bundles/rrk.json"
+    },
+    {
+      "key": "rytyn",
+      "name": "认养一头牛",
+      "appId": "wx0408f3f20d769a2f",
+      "platform": "wechat_miniprogram",
+      "description": "认养一头牛牛奶卡商城小程序签到",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-a8d79109d03a",
+      "root_urls": [
+        "https://www.milkcard.mall.ryytngroup.com"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "手机号授权登录/注册、缓存 token、每日签到并同步积分与等级。",
+          "cron": "17 9 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in",
+            "points"
+          ],
+          "enabled": true
+        }
+      ],
+      "bundle_url": "bundles/rytyn.json"
+    },
+    {
+      "key": "sf",
+      "name": "顺丰速运",
+      "appId": "wxd4185d00bf7e08ac",
+      "platform": "wechat_miniprogram",
+      "description": "顺丰速运小程序每日签到领礼包",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-63b49d3aa531",
+      "root_urls": [
+        "https://ucmp.sf-express.com",
+        "https://mcs-mimp-web.sf-express.com"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "UCMP 静默登录、补齐会员 Cookie、每日签到领礼包；未绑定顺丰会员，当前暂停",
+          "cron": "20 8 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in"
+          ],
+          "enabled": true
+        }
+      ],
+      "bundle_url": "bundles/sf.json"
+    },
+    {
+      "key": "shanyi",
+      "name": "善羿科技",
+      "appId": "wxc59eee06736849e8",
+      "platform": "wechat_miniprogram",
+      "description": "善羿科技小程序每日签到",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-8b52a8dccb54",
+      "root_urls": [
+        "https://net.todaypayforyou.fun"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "code 登录、读取会员资料、每日签到并同步积分；登录提示设备已绑定其他账号，当前暂停",
+          "cron": "38 8 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in",
+            "points"
+          ],
+          "enabled": true
+        }
+      ],
+      "bundle_url": "bundles/shanyi.json"
+    },
+    {
+      "key": "sinsin",
+      "name": "sinsin",
+      "appId": "wxdc40acf03fc92e6f",
+      "platform": "wechat_miniprogram",
+      "description": "sinsin（有赞微商城）小程序每日签到",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-edd42522ba38",
+      "root_urls": [
+        "https://h5.youzan.com",
+        "https://uic.youzan.com"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "UIC code 登录，查询签到活动、每日签到并同步积分；签到要求手机号授权，当前暂停",
+          "cron": "30 8 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in",
+            "points"
+          ],
+          "enabled": true
+        }
+      ],
+      "bundle_url": "bundles/sinsin.json"
+    },
+    {
+      "key": "skyworth",
+      "name": "创维会员中心",
+      "appId": "wxff438d3c60c63fb6",
+      "platform": "wechat_miniprogram",
+      "description": "",
+      "icon_url": "",
+      "points_name": "维豆",
+      "category": "",
+      "version": "local-e2fcda1068f8",
+      "root_urls": [
+        "uc-api.skyallhere.com"
+      ],
+      "network_notes": "",
+      "env": [
+        {
+          "key": "SKYWORTH_RSA_KEY",
+          "secret": true,
+          "description": "创维任务签名 RSA 私钥（PEM，含 BEGIN/END 行）"
+        }
+      ],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "创维会员中心每日签到，完成签到任务得维豆；需在站点环境变量配置 SKYWORTH_RSA_KEY",
+          "cron": "38 8 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in",
+            "points"
+          ],
+          "enabled": false
+        }
+      ],
+      "bundle_url": "bundles/skyworth.json"
+    },
+    {
+      "key": "smgc",
+      "name": "上美广场",
+      "appId": "wxd63e2335d44317ea",
+      "platform": "wechat_miniprogram",
+      "description": "上美广场（SM广场）mallcoo 会员小程序，成都/晋江/扬州/厦门/重庆 5 城每日签到",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-3e53065b2f26",
+      "root_urls": [
+        "https://mini.isanme.cn"
+      ],
+      "network_notes": "",
+      "env": [
+        {
+          "key": "smgc_malls",
+          "secret": false,
+          "description": "可选，只跑指定城市（逗号分隔，如“成都,厦门”或用 MallID），不填=全部 5 城"
+        }
+      ],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "新版上美广场：code 登录、查询本月签到、每日签到；当前账号已签到",
+          "cron": "20 9,21 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in",
+            "points"
+          ],
+          "enabled": true
+        }
+      ],
+      "bundle_url": "bundles/smgc.json"
+    },
+    {
+      "key": "stokke",
+      "name": "stokke",
+      "appId": "wxe232c36aaca3dc1a",
+      "platform": "wechat_miniprogram",
+      "description": "stokke 小程序每周签到",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-24159178c652",
+      "root_urls": [
+        "https://www.stokkeshop.cn"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "code 登录、会员积分、每周签到；当前暂停，待注册/授权/接口修复",
+          "cron": "30 9 * * 1",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in",
+            "points"
+          ],
+          "enabled": false
+        }
+      ],
+      "bundle_url": "bundles/stokke.json"
+    },
+    {
+      "key": "suoyounvsheng",
+      "name": "所有女生",
+      "appId": "wx7d1403fe84339669",
+      "platform": "wechat_miniprogram",
+      "description": "所有女生小程序每日签到",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-54892f1bbdb6",
+      "root_urls": [
+        "https://7.wawo.cc"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "微信 code 登录，查询签到日历并签到；只接入签到接口",
+          "cron": "38 8 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in"
+          ],
+          "enabled": true
+        }
+      ],
+      "bundle_url": "bundles/suoyounvsheng.json"
+    },
+    {
+      "key": "szgc",
+      "name": "深圳春茧未来荟",
+      "appId": "wx6b10d95e92283e1c",
+      "platform": "wechat_miniprogram",
+      "description": "深圳春茧未来荟（深圳体育湾春茧）ABP 会员小程序每日签到",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-c95098e7fc1a",
+      "root_urls": [
+        "https://program.springcocoon.com"
+      ],
+      "network_notes": "目标服务器要求旧版 TLS 重协商（SSL_OP_LEGACY_SERVER_CONNECT + SECLEVEL=1），平台 fetch 目前会握手失败，脚本保持停用。",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "Cookie 会话微信登录、获取 XSRF、每日签到",
+          "cron": "40 8 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in"
+          ],
+          "enabled": false
+        }
+      ],
+      "bundle_url": "bundles/szgc.json"
+    },
+    {
+      "key": "tclx_lc",
+      "name": "同程旅行里程",
+      "appId": "wx336dcaf6a1ecf632",
+      "platform": "wechat_miniprogram",
+      "description": "同程旅行小程序每日签到与里程查询",
+      "icon_url": "",
+      "points_name": "里程",
+      "category": "",
+      "version": "local-f67b7ac434f5",
+      "root_urls": [
+        "https://wx.17u.cn",
+        "https://tcmobileapi.17usoft.com"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "微信取码登录、查询签到日历与状态、每日签到并同步里程余额",
+          "cron": "21 8 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in",
+            "points"
+          ],
+          "enabled": true
+        }
+      ],
+      "bundle_url": "bundles/tclx_lc.json"
+    },
+    {
+      "key": "thyc",
+      "name": "途虎养车",
+      "appId": "wx27d20205249c56a3",
+      "platform": "wechat_miniprogram",
+      "description": "途虎养车小程序静默登录与每日签到",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-c0363e994484",
+      "root_urls": [
+        "https://cl-gateway.tuhu.cn"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "微信取码静默登录、查询签到状态、每日签到并同步积分；账号需先在小程序绑定手机号，当前暂停",
+          "cron": "24 8 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in",
+            "points"
+          ],
+          "enabled": true
+        }
+      ],
+      "bundle_url": "bundles/thyc.json"
+    },
+    {
+      "key": "tmj",
+      "name": "谭木匠会员俱乐部",
+      "appId": "wxc6f9e3b38b25b840",
+      "platform": "wechat_miniprogram",
+      "description": "谭木匠会员俱乐部小程序静默登录、每日签到与积分同步",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-3b8e1dd76073",
+      "root_urls": [
+        "https://mall-mobile-v6.vecrp.com"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "code 登录、查询积分体系与签到活动、每日签到并同步积分；未入会时可用 register 动作走手机号授权入会。",
+          "cron": "36 8 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in",
+            "points"
+          ],
+          "enabled": true
+        }
+      ],
+      "bundle_url": "bundles/tmj.json"
+    },
+    {
+      "key": "tnjy",
+      "name": "天牛旧衣回收",
+      "appId": "wx887c2f947bffa76e",
+      "platform": "wechat_miniprogram",
+      "description": "天牛旧衣服回收每日签到，签到得环保币。",
+      "icon_url": "",
+      "points_name": "环保币",
+      "category": "",
+      "version": "local-afa4727c87ab",
+      "root_urls": [
+        "tianniunew.fzjingzhou.com"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "游客 token + wx code 登录取 token → 校验 token → 表单签到。",
+          "cron": "34 8 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in"
+          ],
+          "enabled": true
+        },
+        {
+          "name": "环保币",
+          "file_path": "points.js",
+          "description": "读取环保币余额（解包接口）。",
+          "cron": "18 9 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "points"
+          ],
+          "enabled": true
+        }
+      ],
+      "bundle_url": "bundles/tnjy.json"
+    },
+    {
+      "key": "trsj",
+      "name": "甜润世界",
+      "appId": "wx210e40a77dbe7a27",
+      "platform": "wechat_miniprogram",
+      "description": "甜润世界小程序每日签到（签到有奖 + 石斛签到）",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-2bdca6e2cb1b",
+      "root_urls": [
+        "https://m.ahzyssl.com"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "101 版登录正常；500/502 自动重试，签到仍提示请绑定手机号，账号需先在小程序绑定手机号",
+          "cron": "5 9,12,20 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in"
+          ],
+          "enabled": false
+        }
+      ],
+      "bundle_url": "bundles/trsj.json"
+    },
+    {
+      "key": "tslj",
+      "name": "谢瑞麟",
+      "appId": "wx439d0e0cc6742818",
+      "platform": "wechat_miniprogram",
+      "description": "谢瑞麟会员小程序每日签到",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-6e0323197b49",
+      "root_urls": [
+        "https://tslmember-crm.tslj.com.cn"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "code 登录、会员信息、签到状态、每日签到和积分查询；未注册时用 YYB 手机号授权自动注册",
+          "cron": "30 9 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in",
+            "points"
+          ],
+          "enabled": true
+        }
+      ],
+      "bundle_url": "bundles/tslj.json"
+    },
+    {
+      "key": "txdt",
+      "name": "腾讯地图",
+      "appId": "wx7643d5f831302ab0",
+      "platform": "wechat_miniprogram",
+      "description": "腾讯地图小程序签到领金币/现金",
+      "icon_url": "",
+      "points_name": "金币",
+      "category": "",
+      "version": "local-a018e368445e",
+      "root_urls": [
+        "https://miniapp.map.qq.com",
+        "https://mmapgwh.map.qq.com"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "code 登录腾讯地图小程序，查询现金/资产，每日签到并同步金币余额",
+          "cron": "18 8 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in",
+            "points"
+          ],
+          "enabled": true
+        }
+      ],
+      "bundle_url": "bundles/txdt.json"
+    },
+    {
+      "key": "txq",
+      "name": "汤星奇",
+      "appId": "wx9bb6d5ac457bd69d",
+      "platform": "wechat_miniprogram",
+      "description": "汤星奇（汤星球）小程序静默登录与每日签到",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-969befa14bcd",
+      "root_urls": [
+        "https://vip.by-health.com"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "code 登录、签到活动详情查询；当前活动已结束，脚本停用",
+          "cron": "47 8 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in"
+          ],
+          "enabled": false
+        }
+      ],
+      "bundle_url": "bundles/txq.json"
+    },
+    {
+      "key": "wanjiale",
+      "name": "万家乐会员俱乐部",
+      "appId": "wx07b7a339bb2cf065",
+      "platform": "wechat_miniprogram",
+      "description": "万家乐会员俱乐部小程序每日签到",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-2c359910df9c",
+      "root_urls": [
+        "https://wakecloud.chinamacro.com"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "微信 code 静默登录、检查签到状态、校验会员档案后每日签到；未注册会员需先在小程序注册，当前暂停",
+          "cron": "36 8 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in"
+          ],
+          "enabled": true
+        }
+      ],
+      "bundle_url": "bundles/wanjiale.json"
+    },
+    {
+      "key": "wanyazhenxuan",
+      "name": "丸丫甄选",
+      "appId": "wx35322299c6492f6e",
+      "platform": "wechat_miniprogram",
+      "description": "丸丫甄选（有赞微商城）每日签到",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-fd5be5a68f92",
+      "root_urls": [
+        "https://h5.youzan.com"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "微信 code 静默登录有赞微商城、查询签到活动、每日签到并同步积分；签到要求手机号授权，当前暂停",
+          "cron": "18 8 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in",
+            "points"
+          ],
+          "enabled": true
+        }
+      ],
+      "bundle_url": "bundles/wanyazhenxuan.json"
+    },
+    {
+      "key": "wb",
+      "name": "花生帮粉丝俱乐部",
+      "appId": "wx841a8e9e6972a9a6",
+      "platform": "wechat_miniprogram",
+      "description": "花生帮粉丝俱乐部小程序每日签到、浏览任务，签到和任务获得能量",
+      "icon_url": "",
+      "points_name": "能量",
+      "category": "",
+      "version": "local-e1d038ead651",
+      "root_urls": [
+        "https://restapi.supercarrier8.com"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "微信 code 登录、每日签到、浏览微信推文/视频/四格漫画任务并同步能量余额",
+          "cron": "41 8 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in",
+            "points"
+          ],
+          "enabled": true
+        }
+      ],
+      "bundle_url": "bundles/wb.json"
+    },
+    {
+      "key": "wph",
+      "name": "唯品会",
+      "appId": "wxe9714e742209d35f",
+      "platform": "wechat_miniprogram",
+      "description": "唯品会小程序每日签到领唯品币",
+      "icon_url": "",
+      "points_name": "唯品币",
+      "category": "",
+      "version": "local-fe04c3c3b7d8",
+      "root_urls": [
+        "https://mapi.vip.com",
+        "https://weixin-api.vip.com",
+        "https://act-ug.vip.com"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "code 登录唯品会小程序，查询签到状态并每日签到；未绑定唯品会账户，当前暂停",
+          "cron": "40 7,19 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in"
+          ],
+          "enabled": true
+        }
+      ],
+      "bundle_url": "bundles/wph.json"
+    },
+    {
+      "key": "wrn",
+      "name": "薇诺娜",
+      "appId": "wx250394ab3f680bfa",
+      "platform": "wechat_miniprogram",
+      "description": "薇诺娜专柜商城小程序签到",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-9dd8c4f01103",
+      "root_urls": [
+        "https://zhls.qq.com",
+        "https://api.qiumeiapp.com"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "code 换 openId/unionId、手机号快速登录/注册、每日签到并同步积分。",
+          "cron": "41 8 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in",
+            "points"
+          ],
+          "enabled": true
+        }
+      ],
+      "bundle_url": "bundles/wrn.json"
+    },
+    {
+      "key": "wugenvboshi",
+      "name": "五个女博士",
+      "appId": "wx271704a01704744b",
+      "platform": "wechat_miniprogram",
+      "description": "五个女博士微信小程序（有赞店铺）每日签到，签到得积分，可在店铺兑换优惠券/商品。",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-6bf7d57c307f",
+      "root_urls": [
+        "h5.youzan.com"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "有赞登录 → 查询积分 → 获取签到活动 → 签到 → 同步签到后积分。",
+          "cron": "30 8 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in",
+            "points"
+          ],
+          "enabled": true
+        },
+        {
+          "name": "积分",
+          "file_path": "points.js",
+          "description": "读取有赞积分余额（解包接口）。",
+          "cron": "24 9 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "points"
+          ],
+          "enabled": true
+        }
+      ],
+      "bundle_url": "bundles/wugenvboshi.json"
+    },
+    {
+      "key": "wx_midea",
+      "name": "美的会员",
+      "appId": "wx03925a39ca94b161",
+      "platform": "wechat_miniprogram",
+      "description": "美的会员 Cookie 签到（无微信登录接口，需在环境变量配置 Cookie 和 ucAccessToken）",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-795af936a857",
+      "root_urls": [
+        "https://mvip.midea.cn"
+      ],
+      "network_notes": "",
+      "env": [
+        {
+          "key": "WX_MIDEA_ACCOUNTS",
+          "secret": true,
+          "description": "多账号 JSON 对象：key 为账号 ID/备注名/yybRef，value 为 \"uid=...;sukey=...#ucAccessToken\""
+        },
+        {
+          "key": "WX_MIDEA_COOKIE",
+          "secret": true,
+          "description": "单账号 Cookie；未配置 WX_MIDEA_ACCOUNTS 时使用"
+        },
+        {
+          "key": "WX_MIDEA_UC_ACCESS_TOKEN",
+          "secret": true,
+          "description": "单账号 ucAccessToken；未配置 WX_MIDEA_ACCOUNTS 时使用"
+        }
+      ],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "使用账号 Cookie 调用每日积分签到和互动营销签到，并同步 VipGrow 积分",
+          "cron": "27 19 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in",
+            "points"
+          ],
+          "enabled": false
+        }
+      ],
+      "bundle_url": "bundles/wx_midea.json"
+    },
+    {
+      "key": "wx_xlxyh",
+      "name": "骁龙骁友会",
+      "appId": "wx026c06df6adc5d06",
+      "platform": "wechat_miniprogram",
+      "description": "骁龙骁友会小程序每日签到、转盘抽奖、点赞与阅读任务",
+      "icon_url": "",
+      "points_name": "芯动值",
+      "category": "",
+      "version": "local-aa0027618f6c",
+      "root_urls": [
+        "https://qualcomm.boysup.cn"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "会话登录、签到、每日免费抽奖、点赞；阅读 5 分钟/VLOG 1 分钟任务在任务超时足够时才执行。",
+          "cron": "20 9 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in",
+            "points",
+            "activities"
+          ],
+          "enabled": true
+        }
+      ],
+      "bundle_url": "bundles/wx_xlxyh.json"
+    },
+    {
+      "key": "wzy",
+      "name": "喂自由",
+      "appId": "wx75813e4a771649e5",
+      "platform": "wechat_miniprogram",
+      "description": "喂自由（达能爱他美育儿中心）小程序静默登录、签到状态查询与自由金查询",
+      "icon_url": "",
+      "points_name": "自由金",
+      "category": "",
+      "version": "local-251dce1e8db4",
+      "root_urls": [
+        "https://phapi.nutriciaeln.com.cn"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "code 登录、查询签到状态并签到、同步自由金余额；官方每日签到活动已结束，当前暂停",
+          "cron": "16 10 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in",
+            "points"
+          ],
+          "enabled": false
+        }
+      ],
+      "bundle_url": "bundles/wzy.json"
+    },
+    {
+      "key": "xchy",
+      "name": "携程会员",
+      "appId": "wx0e6ed4f51db9d078",
+      "platform": "wechat_miniprogram",
+      "description": "携程会员小程序每日签到",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-e52968df0da2",
+      "root_urls": [
+        "https://passport.ctrip.com",
+        "https://m.ctrip.com"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "微信 code 经 PASSPORT gateway 换 cticket，查询签到状态并签到；携程运行态校验可能拦截写接口",
+          "cron": "24 7,19 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in",
+            "points"
+          ],
+          "enabled": true
+        }
+      ],
+      "bundle_url": "bundles/xchy.json"
+    },
+    {
+      "key": "xiaodangjia",
+      "name": "小铛家",
+      "appId": "wx7f5bc6f204abc629",
+      "platform": "wechat_miniprogram",
+      "description": "小铛家小程序每日签到",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-7a1ddb23f9e1",
+      "root_urls": [
+        "https://lm.api.sujh.net"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "25 版改为手机号授权登录 + app/score/sign；YYB 手机号授权登录仍返回“系统繁忙”，暂停",
+          "cron": "32 8 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in"
+          ],
+          "enabled": false
+        }
+      ],
+      "bundle_url": "bundles/xiaodangjia.json"
+    },
+    {
+      "key": "xmsq",
+      "name": "小米社区",
+      "appId": "wx240a4a764023c444",
+      "platform": "wechat_miniprogram",
+      "description": "小米社区小程序登录与每日签到",
+      "icon_url": "",
+      "points_name": "成长值",
+      "category": "",
+      "version": "local-33d0a9b339b0",
+      "root_urls": [
+        "https://account.xiaomi.com",
+        "https://sts.xiaomi.com",
+        "https://api.vip.miui.com"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "微信 code 登录小米账号、获取社区会话并完成每日签到；首次登录依赖真机票据，当前停用。",
+          "cron": "15 8 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in"
+          ],
+          "enabled": false
+        }
+      ],
+      "bundle_url": "bundles/xmsq.json"
+    },
+    {
+      "key": "xzyy",
+      "name": "小紫有约",
+      "appId": "wx3db193ecdebd3fea",
+      "platform": "wechat_miniprogram",
+      "description": "小紫有约小程序每日签到",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-31d1a3a6e330",
+      "root_urls": [
+        "https://sxkyziqidonglai.cn"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "微信 code 换 SESSION，查询会员信息，按月探测 actCode 后签到并同步 balance；YYB 取码连续 HTTP 502，当前暂停",
+          "cron": "35 8 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in",
+            "points"
+          ],
+          "enabled": false
+        }
+      ],
+      "bundle_url": "bundles/xzyy.json"
+    },
+    {
+      "key": "ydyc",
+      "name": "优点云创",
+      "appId": "wx96eb3beaea480465",
+      "platform": "wechat_miniprogram",
+      "description": "优点云创小程序每日签到、看广告视频任务与积分查询",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-34f8eb13a772",
+      "root_urls": [
+        "https://youdianyunchuan.weimbo.com"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "code 登录、查询签到/广告任务进度、每日签到、领取看广告视频奖励并同步积分",
+          "cron": "24 8 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in",
+            "points"
+          ],
+          "enabled": true
+        }
+      ],
+      "bundle_url": "bundles/ydyc.json"
+    },
+    {
+      "key": "yingshujufeng",
+      "name": "影视飓风",
+      "appId": "wx92782ef90ebc836d",
+      "platform": "wechat_miniprogram",
+      "description": "影视飓风小程序签到",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-9bcf952064e7",
+      "root_urls": [
+        "https://h5.youzan.com"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "有赞登录、签到活动、签到并同步积分；签到需手机号授权，暂未接通；当前暂停，待注册/授权/接口修复",
+          "cron": "28 8 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in",
+            "points"
+          ],
+          "enabled": false
+        }
+      ],
+      "bundle_url": "bundles/yingshujufeng.json"
+    },
+    {
+      "key": "ykb_all",
+      "name": "盈客宝电玩",
+      "appId": "wxf133aa0a4f191ffc",
+      "platform": "wechat_miniprogram",
+      "description": "盈客宝电玩（青龙 ykb_all 中的爱游乐东方门店）会员签到、积分与签到任务",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-c2f0d23cfbda",
+      "root_urls": [
+        "https://pw.gzych.vip"
+      ],
+      "network_notes": "",
+      "env": [
+        {
+          "key": "YKB_API_BASE",
+          "secret": false,
+          "description": "接口根地址，默认 https://pw.gzych.vip"
+        },
+        {
+          "key": "YKB_TEMPLATE_VERSION",
+          "secret": false,
+          "description": "小程序模板版本，默认 game_2.32.0（对应青龙脚本 ayldf_template_version）"
+        },
+        {
+          "key": "YKB_WECHAT_VERSION",
+          "secret": false,
+          "description": "微信版本号，默认 3.9.12（对应青龙脚本 ayldf_wechat_version）"
+        },
+        {
+          "key": "YKB_MOBILE_PLATFORM",
+          "secret": false,
+          "description": "登录平台参数，默认 windows（对应青龙脚本 ayldf_mobile_platform）"
+        }
+      ],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "微信 code 登录、会员签到（失败回退任务签到）、同步积分余额",
+          "cron": "45 8 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in",
+            "points"
+          ],
+          "enabled": true
+        }
+      ],
+      "bundle_url": "bundles/ykb_all.json"
+    },
+    {
+      "key": "yuexihui",
+      "name": "中粮悦喜会",
+      "appId": "wx4a9b92a0680e7b29",
+      "platform": "wechat_miniprogram",
+      "description": "中粮悦喜会小程序每日签到",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-6a6f2c30c184",
+      "root_urls": [
+        "https://yxh.cofco.com"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "微信 code 静默登录、读取会员资料并每日签到；登录接口连续返回 HTTP 503，当前暂停",
+          "cron": "30 8 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in"
+          ],
+          "enabled": false
+        }
+      ],
+      "bundle_url": "bundles/yuexihui.json"
+    },
+    {
+      "key": "zbs",
+      "name": "植白说",
+      "appId": "wx6b6c5243359fe265",
+      "platform": "wechat_miniprogram",
+      "description": "植白说小程序每日签到与积分兑换商品同步",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-95c112e1a879",
+      "root_urls": [
+        "https://www.kozbs.com"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "code 换 X-Dts-Token，查询积分与签到状态，完成每日签到并同步积分",
+          "cron": "30 8 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in",
+            "points"
+          ],
+          "enabled": true
+        },
+        {
+          "name": "积分商品",
+          "file_path": "products.js",
+          "description": "只读同步积分商城商品与积分兑换券（goods/integralShopList，公开接口）",
+          "cron": "20 9 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "products"
+          ],
+          "enabled": true
+        }
+      ],
+      "bundle_url": "bundles/zbs.json"
+    },
+    {
+      "key": "zhanma",
+      "name": "战马能量星球",
+      "appId": "wx94dca6ef07a54c55",
+      "platform": "wechat_miniprogram",
+      "description": "战马能量星球每日签到、日常任务与积分商城商品同步",
+      "icon_url": "",
+      "points_name": "能量",
+      "category": "",
+      "version": "local-0c3f73a58b92",
+      "root_urls": [
+        "https://warhorsechina.cojoy.com.cn"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "code/手机号授权登录，缓存 safe + skey，签到和日常任务；按 182 版接口验证",
+          "cron": "12 8 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in",
+            "points"
+          ],
+          "enabled": true
+        },
+        {
+          "name": "积分商品",
+          "file_path": "products.js",
+          "description": "只读同步积分商城商品与库存（custom/getgoodlists，公开接口）",
+          "cron": "25 9 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "products"
+          ],
+          "enabled": true
+        }
+      ],
+      "bundle_url": "bundles/zhanma.json"
+    },
+    {
+      "key": "zippo",
+      "name": "zippo会员",
+      "appId": "wxaa75ffd8c2d75da7",
+      "platform": "wechat_miniprogram",
+      "description": "zippo 会员小程序每日签到",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-4fff9e63bd66",
+      "root_urls": [
+        "https://wx-center.zippo.com.cn"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "微信 code 静默登录、读取会员资料并每日签到，缓存 token 失效自动重登。",
+          "cron": "44 8 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in"
+          ],
+          "enabled": true
+        }
+      ],
+      "bundle_url": "bundles/zippo.json"
+    }
+  ]
+}

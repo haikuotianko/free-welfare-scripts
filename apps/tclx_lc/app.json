@@ -1,0 +1,21 @@
+{
+  "key": "tclx_lc",
+  "name": "同程旅行里程",
+  "appId": "wx336dcaf6a1ecf632",
+  "pointsName": "里程",
+  "description": "同程旅行小程序每日签到与里程查询",
+  "rootUrls": [
+    "https://wx.17u.cn",
+    "https://tcmobileapi.17usoft.com"
+  ],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "21 8 * * *",
+      "capabilities": ["sign_in", "points"],
+      "description": "微信取码登录、查询签到日历与状态、每日签到并同步里程余额",
+      "enabled": true
+    }
+  ]
+}

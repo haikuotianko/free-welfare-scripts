@@ -1,0 +1,51 @@
+{
+  "key": "aima",
+  "name": "爱玛会员俱乐部",
+  "appId": "wx2dcfb409fd5ddfb4",
+  "pointsName": "积分",
+  "rootUrls": [
+    "scrm.aimatech.com"
+  ],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "33 8 * * *",
+      "capabilities": [
+        "sign_in"
+      ],
+      "description": "登录并完成每日签到。",
+      "enabled": true
+    },
+    {
+      "name": "积分",
+      "filePath": "points.js",
+      "cron": "10 9 * * *",
+      "capabilities": [
+        "points"
+      ],
+      "description": "读取会员积分余额。",
+      "enabled": true
+    },
+    {
+      "name": "积分商品",
+      "filePath": "products.js",
+      "cron": "20 9 * * *",
+      "capabilities": [
+        "products"
+      ],
+      "description": "同步积分商城商品/库存（接口来自解包）。",
+      "enabled": true
+    },
+    {
+      "name": "会员任务",
+      "filePath": "activities.js",
+      "cron": "30 9 * * *",
+      "capabilities": [
+        "activities"
+      ],
+      "description": "同步会员积分任务状态（接口来自解包）。",
+      "enabled": true
+    }
+  ]
+}

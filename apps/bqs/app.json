@@ -1,0 +1,22 @@
+{
+  "key": "bqs",
+  "name": "倍轻松 BREO",
+  "appId": "wx61457400e4212cec",
+  "pointsName": "积分",
+  "description": "倍轻松 BREO 小程序每日签到（打卡）与商城浏览任务",
+  "rootUrls": [
+    "https://breoplus.breo.cn"
+  ],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "12 9 * * *",
+      "capabilities": [
+        "sign_in"
+      ],
+      "description": "code 两步登录、每日打卡、浏览商城任务；接口不返回积分余额；当前暂停，待注册/授权/接口修复",
+      "enabled": false
+    }
+  ]
+}

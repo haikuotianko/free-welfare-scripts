@@ -1,0 +1,25 @@
+{
+  "key": "guyu",
+  "name": "谷雨",
+  "appId": "wxda948f3be0afc375",
+  "pointsName": "积分",
+  "description": "谷雨小程序签到得积分",
+  "rootUrls": [
+    "https://mall-mobile-v6.vecrp.com"
+  ],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "30 9 * * *",
+      "capabilities": [
+        "sign_in",
+        "points"
+      ],
+      "description": "登录、查询签到活动、签到并同步积分（sha1 签名）",
+      "enabled": true
+    }
+  ],
+  "registrationMode": "manual",
+  "registrationNote": "需手动注册：注册时勾选注册协议；当前微信账号已注册并签到验证成功"
+}

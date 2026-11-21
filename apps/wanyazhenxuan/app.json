@@ -1,0 +1,25 @@
+{
+  "key": "wanyazhenxuan",
+  "name": "丸丫甄选",
+  "appId": "wx35322299c6492f6e",
+  "pointsName": "积分",
+  "description": "丸丫甄选（有赞微商城）每日签到",
+  "rootUrls": [
+    "https://h5.youzan.com"
+  ],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "18 8 * * *",
+      "capabilities": [
+        "sign_in",
+        "points"
+      ],
+      "description": "微信 code 静默登录有赞微商城、查询签到活动、每日签到并同步积分；签到要求手机号授权，当前暂停",
+      "enabled": true
+    }
+  ],
+  "registrationMode": "manual",
+  "registrationNote": "需手机号授权；当前微信账号已授权并签到验证成功"
+}

@@ -1,0 +1,22 @@
+{
+  "key": "longfor",
+  "name": "龙湖天街",
+  "appId": "wx50282644351869da",
+  "pointsName": "珑珠",
+  "description": "龙湖天街小程序每日签到",
+  "rootUrls": [
+    "https://gw2c-hw-open.longfor.com",
+    "https://ly-sta.longhu.net",
+    "https://longzhu.longfor.com"
+  ],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "35 8 * * *",
+      "capabilities": ["sign_in", "points"],
+      "description": "微信 code 登录、读取会员页签到活动、每日签到并同步珑珠余额",
+      "enabled": true
+    }
+  ]
+}

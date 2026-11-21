@@ -1,0 +1,24 @@
+{
+  "key": "jtc",
+  "name": "捷停车",
+  "appId": "wx24b70f0ad2a9a89a",
+  "pointsName": "积分",
+  "description": "捷停车小程序静默登录 + 每日签到",
+  "rootUrls": [
+    "https://www.jslife.com.cn",
+    "https://sytgate.jslife.com.cn"
+  ],
+  "networkNotes": "登录 POST https://www.jslife.com.cn/wxhttp/weixin/xcx/get_openid_by_code?t=<ts>，token 为 JWT；签到接口在 https://sytgate.jslife.com.cn/base-gateway/integral/v2/*，使用 Authorization: Bearer。",
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "57 8 * * *",
+      "capabilities": [
+        "sign_in"
+      ],
+      "description": "code 登录、解析 JWT userId、查询并领取每日签到任务",
+      "enabled": true
+    }
+  ]
+}

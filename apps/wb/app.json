@@ -1,0 +1,23 @@
+{
+  "key": "wb",
+  "name": "花生帮粉丝俱乐部",
+  "appId": "wx841a8e9e6972a9a6",
+  "pointsName": "能量",
+  "description": "花生帮粉丝俱乐部小程序每日签到、浏览任务，签到和任务获得能量",
+  "rootUrls": [
+    "https://restapi.supercarrier8.com"
+  ],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "41 8 * * *",
+      "capabilities": [
+        "sign_in",
+        "points"
+      ],
+      "description": "微信 code 登录、每日签到、浏览微信推文/视频/四格漫画任务并同步能量余额",
+      "enabled": true
+    }
+  ]
+}

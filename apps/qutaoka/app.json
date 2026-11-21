@@ -1,0 +1,24 @@
+{
+  "key": "qutaoka",
+  "name": "趣淘卡",
+  "appId": "wx479a4a95ec031d79",
+  "pointsName": "积分",
+  "description": "趣淘卡小程序每日签到",
+  "rootUrls": [
+    "https://taotaoka.languoyun.cn"
+  ],
+  "networkNotes": "登录 POST /api/login（form-urlencoded），资料 POST /api/user，签到 POST /api/sign_add；业务成功码 status=1，token 放在请求头 token。",
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "26 8 * * *",
+      "capabilities": [
+        "sign_in",
+        "points"
+      ],
+      "description": "登录、查询会员资料、每日签到并同步积分；登录接口返回请求参数错误，当前暂停",
+      "enabled": false
+    }
+  ]
+}

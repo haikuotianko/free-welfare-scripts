@@ -1,0 +1,23 @@
+{
+  "key": "musi",
+  "name": "慕思",
+  "appId": "wx03527497c5369a2c",
+  "pointsName": "积分",
+  "description": "慕思会员小程序每日签到与积分同步",
+  "rootUrls": [
+    "https://atom.musiyoujia.com"
+  ],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "30 9 * * *",
+      "capabilities": [
+        "sign_in",
+        "points"
+      ],
+      "description": "code 换 token、查询会员信息与任务状态、每日签到并同步积分。；当前暂停，待注册/授权/接口修复",
+      "enabled": false
+    }
+  ]
+}

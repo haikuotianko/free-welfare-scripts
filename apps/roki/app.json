@@ -1,0 +1,23 @@
+{
+  "key": "roki",
+  "name": "老板电器 ROKI",
+  "appId": "wxba70fb8e3eb3aab9",
+  "pointsName": "积分",
+  "description": "老板电器 ROKI 小程序静默登录、每日签到与积分同步",
+  "rootUrls": [
+    "https://aio.myroki.com"
+  ],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "30 8 * * *",
+      "capabilities": [
+        "sign_in",
+        "points"
+      ],
+      "description": "code 登录、校验 token、每日签到并同步会员积分；未绑定手机号时可用 register 动作走手机号授权绑定。",
+      "enabled": true
+    }
+  ]
+}

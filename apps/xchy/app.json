@@ -1,0 +1,18 @@
+{
+  "key": "xchy",
+  "name": "携程会员",
+  "appId": "wx0e6ed4f51db9d078",
+  "pointsName": "积分",
+  "description": "携程会员小程序每日签到",
+  "rootUrls": ["https://passport.ctrip.com", "https://m.ctrip.com"],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "24 7,19 * * *",
+      "capabilities": ["sign_in", "points"],
+      "description": "微信 code 经 PASSPORT gateway 换 cticket，查询签到状态并签到；携程运行态校验可能拦截写接口",
+      "enabled": true
+    }
+  ]
+}

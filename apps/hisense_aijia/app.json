@@ -1,0 +1,23 @@
+{
+  "key": "hisense_aijia",
+  "name": "海信爱家",
+  "appId": "wxf488d623a17cd7b5",
+  "pointsName": "积分",
+  "description": "海信爱家小程序手机号授权登录与每日签到",
+  "rootUrls": [
+    "https://mobile-aiot.hismarttv.com",
+    "https://public-wxtv.hismarttv.com",
+    "https://mini-mobi.hismarttv.com",
+    "https://portal-account.hismarttv.com"
+  ],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "30 8 * * *",
+      "capabilities": ["sign_in", "points"],
+      "description": "YYB 手机号授权登录、查询积分与签到状态、每日签到并同步积分",
+      "enabled": true
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "key": "nestle",
+  "name": "雀巢会员俱乐部",
+  "appId": "wxc5db704249c9bb31",
+  "pointsName": "巢币",
+  "rootUrls": [
+    "crm.nestlechinese.com"
+  ],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "20 8 * * *",
+      "capabilities": [
+        "sign_in",
+        "points"
+      ],
+      "description": "雀巢会员俱乐部每日签到，签到得巢币并同步账户余额",
+      "enabled": true
+    },
+    {
+      "name": "积分",
+      "filePath": "points.js",
+      "cron": "12 9 * * *",
+      "capabilities": [
+        "points"
+      ],
+      "description": "读取巢币余额（解包接口）。",
+      "enabled": true
+    },
+    {
+      "name": "会员任务",
+      "filePath": "activities.js",
+      "cron": "30 9 * * *",
+      "capabilities": [
+        "activities"
+      ],
+      "description": "同步巢币任务进度（解包接口）。",
+      "enabled": true
+    }
+  ]
+}

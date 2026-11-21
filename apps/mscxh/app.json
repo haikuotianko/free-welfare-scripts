@@ -1,0 +1,25 @@
+{
+  "key": "mscxh",
+  "name": "玛氏宠享会",
+  "appId": "wxd96d7e6249780c6a",
+  "pointsName": "积分",
+  "description": "玛氏宠享会小程序每日签到",
+  "rootUrls": [
+    "https://petcare-consumer.marschina.com"
+  ],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "28 9 * * *",
+      "capabilities": [
+        "sign_in",
+        "points"
+      ],
+      "description": "静默登录、查询积分、每日签到并同步积分；签到要求先在小程序授权/注册，当前暂停",
+      "enabled": true
+    }
+  ],
+  "registrationMode": "manual",
+  "registrationNote": "需手动授权/注册；当前微信账号已注册并签到验证成功"
+}

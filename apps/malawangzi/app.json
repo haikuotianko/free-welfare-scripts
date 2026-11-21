@@ -1,0 +1,22 @@
+{
+  "key": "malawangzi",
+  "name": "麻辣王子",
+  "appId": "wxe8189d7d692db172",
+  "pointsName": "积分",
+  "description": "麻辣王子会员中心每日签到",
+  "rootUrls": [
+    "https://ual.shuyun.com"
+  ],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "37 8 * * *",
+      "capabilities": [
+        "sign_in"
+      ],
+      "description": "微信 code 登录数云互动，查询签到活动并签到；只接入签到接口",
+      "enabled": true
+    }
+  ]
+}

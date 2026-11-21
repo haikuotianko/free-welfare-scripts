@@ -1,0 +1,25 @@
+{
+  "key": "mcyp",
+  "name": "名创优品",
+  "appId": "wx2a212470bade49bf",
+  "pointsName": "积分",
+  "description": "名创优品（MINISO）小程序每日签到。接口不返回积分余额。",
+  "rootUrls": [
+    "https://cdn-storeexpress.miniso.com",
+    "https://api-saas.miniso.com"
+  ],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "30 8 * * *",
+      "capabilities": [
+        "sign_in"
+      ],
+      "description": "AES-128-CBC 加密 code 登录、查询签到任务详情并领取签到奖励；未注册会员时提示人工注册，当前暂停启用",
+      "enabled": true
+    }
+  ],
+  "registrationMode": "manual",
+  "registrationNote": "需手动注册；当前微信账号已注册并签到验证成功"
+}

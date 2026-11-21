@@ -1,0 +1,23 @@
+{
+  "key": "ydyc",
+  "name": "优点云创",
+  "appId": "wx96eb3beaea480465",
+  "pointsName": "积分",
+  "description": "优点云创小程序每日签到、看广告视频任务与积分查询",
+  "rootUrls": [
+    "https://youdianyunchuan.weimbo.com"
+  ],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "24 8 * * *",
+      "capabilities": [
+        "sign_in",
+        "points"
+      ],
+      "description": "code 登录、查询签到/广告任务进度、每日签到、领取看广告视频奖励并同步积分",
+      "enabled": true
+    }
+  ]
+}

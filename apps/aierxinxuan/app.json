@@ -1,0 +1,22 @@
+{
+  "key": "aierxinxuan",
+  "name": "爱儿心选",
+  "appId": "wx1fb666a33da7ac88",
+  "pointsName": "积分",
+  "description": "爱儿心选小程序每日签到",
+  "rootUrls": [
+    "https://msmarket.msx.digitalyili.com"
+  ],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "36 8 * * *",
+      "capabilities": [
+        "sign_in"
+      ],
+      "description": "微信 code 登录，查询每日签到状态并签到；只接入签到接口",
+      "enabled": true
+    }
+  ]
+}

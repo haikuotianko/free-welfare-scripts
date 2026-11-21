@@ -1,0 +1,22 @@
+{
+  "key": "trsj",
+  "name": "甜润世界",
+  "appId": "wx210e40a77dbe7a27",
+  "pointsName": "积分",
+  "description": "甜润世界小程序每日签到（签到有奖 + 石斛签到）",
+  "rootUrls": [
+    "https://m.ahzyssl.com"
+  ],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "5 9,12,20 * * *",
+      "capabilities": [
+        "sign_in"
+      ],
+      "description": "101 版登录正常；500/502 自动重试，签到仍提示请绑定手机号，账号需先在小程序绑定手机号",
+      "enabled": false
+    }
+  ]
+}

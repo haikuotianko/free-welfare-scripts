@@ -1,0 +1,32 @@
+{
+  "key": "tnjy",
+  "name": "天牛旧衣回收",
+  "appId": "wx887c2f947bffa76e",
+  "pointsName": "环保币",
+  "description": "天牛旧衣服回收每日签到，签到得环保币。",
+  "rootUrls": [
+    "tianniunew.fzjingzhou.com"
+  ],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "34 8 * * *",
+      "capabilities": [
+        "sign_in"
+      ],
+      "description": "游客 token + wx code 登录取 token → 校验 token → 表单签到。",
+      "enabled": true
+    },
+    {
+      "name": "环保币",
+      "filePath": "points.js",
+      "cron": "18 9 * * *",
+      "capabilities": [
+        "points"
+      ],
+      "description": "读取环保币余额（解包接口）。",
+      "enabled": true
+    }
+  ]
+}

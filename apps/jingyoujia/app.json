@@ -1,0 +1,18 @@
+{
+  "key": "jingyoujia",
+  "name": "劲友家",
+  "appId": "wx10bc773e0851aedd",
+  "pointsName": "积分",
+  "description": "劲友家小程序每日签到与积分同步",
+  "rootUrls": ["https://jjw.jingjiu.com"],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "30 8 * * *",
+      "capabilities": ["sign_in", "points"],
+      "description": "code 登录、查询连续签到活动、AES-128-ECB 加密签到并同步积分",
+      "enabled": true
+    }
+  ]
+}

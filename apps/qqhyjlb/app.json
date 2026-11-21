@@ -1,0 +1,36 @@
+{
+  "key": "qqhyjlb",
+  "name": "洽洽会员俱乐部",
+  "appId": "wxc72491b6cd007333",
+  "pointsName": "积分",
+  "description": "洽洽会员俱乐部小程序静默登录、每日签到与积分商品同步",
+  "rootUrls": [
+    "https://vip.qiaqiafood.com",
+    "https://qq-tasting-hall.qiaqiafood.com"
+  ],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "39 8 * * *",
+      "capabilities": [
+        "sign_in",
+        "points"
+      ],
+      "description": "mobile + upms 两段登录，查签到记录、每日签到并同步积分；未注册时提示一键注册（手机号授权）。",
+      "enabled": true
+    },
+    {
+      "name": "积分商品",
+      "filePath": "products.js",
+      "cron": "20 9 * * *",
+      "capabilities": [
+        "products"
+      ],
+      "description": "只读同步积分商城商品/库存（/mall/spu/search，公开接口）。",
+      "enabled": true
+    }
+  ],
+  "registrationMode": "auto",
+  "registrationNote": "首次运行使用 YYB 手机号授权自动注册"
+}

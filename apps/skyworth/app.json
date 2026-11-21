@@ -1,0 +1,29 @@
+{
+  "key": "skyworth",
+  "name": "创维会员中心",
+  "appId": "wxff438d3c60c63fb6",
+  "pointsName": "维豆",
+  "rootUrls": [
+    "uc-api.skyallhere.com"
+  ],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "38 8 * * *",
+      "capabilities": [
+        "sign_in",
+        "points"
+      ],
+      "description": "创维会员中心每日签到，完成签到任务得维豆；需在站点环境变量配置 SKYWORTH_RSA_KEY",
+      "enabled": false
+    }
+  ],
+  "env": [
+    {
+      "key": "SKYWORTH_RSA_KEY",
+      "secret": true,
+      "description": "创维任务签名 RSA 私钥（PEM，含 BEGIN/END 行）"
+    }
+  ]
+}

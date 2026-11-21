@@ -1,0 +1,26 @@
+{
+  "key": "zbs",
+  "name": "植白说",
+  "appId": "wx6b6c5243359fe265",
+  "pointsName": "积分",
+  "description": "植白说小程序每日签到与积分兑换商品同步",
+  "rootUrls": ["https://www.kozbs.com"],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "30 8 * * *",
+      "capabilities": ["sign_in", "points"],
+      "description": "code 换 X-Dts-Token，查询积分与签到状态，完成每日签到并同步积分",
+      "enabled": true
+    },
+    {
+      "name": "积分商品",
+      "filePath": "products.js",
+      "cron": "20 9 * * *",
+      "capabilities": ["products"],
+      "description": "只读同步积分商城商品与积分兑换券（goods/integralShopList，公开接口）",
+      "enabled": true
+    }
+  ]
+}

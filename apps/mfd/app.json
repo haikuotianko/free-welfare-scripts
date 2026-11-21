@@ -1,0 +1,35 @@
+{
+  "key": "mfd",
+  "name": "麦富迪会员",
+  "appId": "wx278a2ed79c5182f8",
+  "pointsName": "积分",
+  "description": "麦富迪会员小程序每日签到",
+  "rootUrls": [
+    "https://cdp.myfoodiepet.com"
+  ],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "35 8 * * *",
+      "capabilities": [
+        "sign_in",
+        "points"
+      ],
+      "description": "微信 code 授权登录、查询会员积分、连续签到天数并每日签到；当前暂停，待注册/授权/接口修复",
+      "enabled": true
+    },
+    {
+      "name": "积分商品",
+      "filePath": "products.js",
+      "cron": "20 9 * * *",
+      "capabilities": [
+        "products"
+      ],
+      "description": "同步积分商城商品列表（接口来自解包）；当前暂停，待注册/授权/接口修复",
+      "enabled": false
+    }
+  ],
+  "registrationMode": "manual",
+  "registrationNote": "需在小程序完成手机号+短信验证码注册；当前账号已注册，最新接口已对齐并签到成功"
+}

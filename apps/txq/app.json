@@ -1,0 +1,24 @@
+{
+  "key": "txq",
+  "name": "汤星奇",
+  "appId": "wx9bb6d5ac457bd69d",
+  "pointsName": "积分",
+  "description": "汤星奇（汤星球）小程序静默登录与每日签到",
+  "rootUrls": [
+    "https://vip.by-health.com"
+  ],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "47 8 * * *",
+      "capabilities": [
+        "sign_in"
+      ],
+      "description": "code 登录、签到活动详情查询；当前活动已结束，脚本停用",
+      "enabled": false
+    }
+  ],
+  "registrationMode": "manual",
+  "registrationNote": "签到活动已结束（statusFlag=2），脚本停用"
+}

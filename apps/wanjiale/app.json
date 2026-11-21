@@ -1,0 +1,24 @@
+{
+  "key": "wanjiale",
+  "name": "万家乐会员俱乐部",
+  "appId": "wx07b7a339bb2cf065",
+  "pointsName": "积分",
+  "description": "万家乐会员俱乐部小程序每日签到",
+  "rootUrls": [
+    "https://wakecloud.chinamacro.com"
+  ],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "36 8 * * *",
+      "capabilities": [
+        "sign_in"
+      ],
+      "description": "微信 code 静默登录、检查签到状态、校验会员档案后每日签到；未注册会员需先在小程序注册，当前暂停",
+      "enabled": true
+    }
+  ],
+  "registrationMode": "manual",
+  "registrationNote": "需手动注册；当前微信账号已注册并签到验证成功"
+}

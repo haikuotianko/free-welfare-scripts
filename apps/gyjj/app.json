@@ -1,0 +1,26 @@
+{
+  "key": "gyjj",
+  "name": "国乐酱酒",
+  "appId": "wxeff120e4d11594c0",
+  "pointsName": "积分",
+  "description": "国乐酱酒（国乐荟）小程序签到与积分商品",
+  "rootUrls": ["https://member.guoyuejiu.com"],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "30 9 * * *",
+      "capabilities": ["sign_in", "points"],
+      "description": "CODE 登录、查询签到状态、每日签到并同步积分",
+      "enabled": true
+    },
+    {
+      "name": "积分商品",
+      "filePath": "products.js",
+      "cron": "20 9 * * *",
+      "capabilities": ["products"],
+      "description": "同步积分商城商品（type=2，只读，不兑换）",
+      "enabled": true
+    }
+  ]
+}

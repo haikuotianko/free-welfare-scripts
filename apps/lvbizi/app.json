@@ -1,0 +1,33 @@
+{
+  "key": "lvbizi",
+  "name": "绿鼻子",
+  "appId": "wxb5e0776d46610093",
+  "pointsName": "积分",
+  "description": "绿鼻子微信小程序（有赞店铺）每日签到，签到得积分，可在店铺兑换优惠券/商品。",
+  "rootUrls": [
+    "h5.youzan.com"
+  ],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "30 8 * * *",
+      "capabilities": [
+        "sign_in",
+        "points"
+      ],
+      "description": "有赞登录 → 查询积分 → 获取签到活动 → 签到 → 同步签到后积分。",
+      "enabled": true
+    },
+    {
+      "name": "积分",
+      "filePath": "points.js",
+      "cron": "22 9 * * *",
+      "capabilities": [
+        "points"
+      ],
+      "description": "读取有赞积分余额（解包接口）。",
+      "enabled": true
+    }
+  ]
+}

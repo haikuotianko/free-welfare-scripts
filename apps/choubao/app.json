@@ -1,0 +1,28 @@
+{
+  "key": "choubao",
+  "name": "臭宝乐园",
+  "appId": "wx2206cca563f6f937",
+  "pointsName": "嗦粉币",
+  "description": "臭宝乐园小程序每日签到、积分查询与积分商城商品同步",
+  "rootUrls": ["https://cb-bags-slb.weinian.com.cn"],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "30 9 * * *",
+      "capabilities": ["sign_in", "points"],
+      "description": "code 换 apiToken，校验注册状态，查询签到状态并签到，同步嗦粉币；未注册时提示一键注册（手机号授权）。",
+      "enabled": true
+    },
+    {
+      "name": "积分商品",
+      "filePath": "products.js",
+      "cron": "20 9 * * *",
+      "capabilities": ["products"],
+      "description": "只读同步积分商城商品与库存（/goods/v1/goodsProduct/list）。",
+      "enabled": true
+    }
+  ],
+  "registrationMode": "one_click",
+  "registrationNote": "支持一键注册：脚本处理注册协议并调用 YYB 手机号授权"
+}

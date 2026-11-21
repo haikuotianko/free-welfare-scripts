@@ -1,0 +1,22 @@
+{
+  "key": "jdbclub",
+  "name": "加多宝Club",
+  "appId": "wx8371875e443e177f",
+  "pointsName": "积分",
+  "description": "加多宝Club（JDB 俱乐部）小程序每日签到。接口不返回积分余额。",
+  "rootUrls": [
+    "https://api-mp.jdbchina.com"
+  ],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "5 10 * * *",
+      "capabilities": [
+        "sign_in"
+      ],
+      "description": "双 code 登录（unique_identity + apitoken）、会员状态检查、手机号授权注册、查询签到活动并签到。",
+      "enabled": true
+    }
+  ]
+}

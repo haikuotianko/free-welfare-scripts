@@ -1,0 +1,23 @@
+{
+  "key": "mxbc",
+  "name": "蜜雪冰城",
+  "appId": "wx7696c66d2245d107",
+  "pointsName": "雪王币",
+  "description": "蜜雪冰城 App 接口签到（青龙模式，需配置 App Access-Token）",
+  "rootUrls": [
+    "https://mxsa.mxbc.net"
+  ],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "30 8 * * *",
+      "capabilities": [
+        "sign_in",
+        "points"
+      ],
+      "description": "青龙模式：读取环境变量 MXBC_ACCESS_TOKEN，SHA256withRSA 调用 App 的 customer/info 和 customer/signin；未配置 token 时提示配置",
+      "enabled": false
+    }
+  ]
+}

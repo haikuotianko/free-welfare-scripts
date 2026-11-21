@@ -1,0 +1,25 @@
+{
+  "key": "fafa",
+  "name": "发发藏宝洞",
+  "appId": "wxd15ddc3916302f35",
+  "pointsName": "积分",
+  "description": "发发藏宝洞小程序签到",
+  "rootUrls": [
+    "https://smp-api.iyouke.com"
+  ],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "38 8 * * *",
+      "capabilities": [
+        "sign_in",
+        "points"
+      ],
+      "description": "登录、会员信息、积分、签到状态和每日签到；待手机号注册",
+      "enabled": true
+    }
+  ],
+  "registrationMode": "manual",
+  "registrationNote": "需真实客户端注册；当前微信账号已注册并签到验证成功"
+}

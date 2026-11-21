@@ -1,0 +1,22 @@
+{
+  "key": "suoyounvsheng",
+  "name": "所有女生",
+  "appId": "wx7d1403fe84339669",
+  "pointsName": "积分",
+  "description": "所有女生小程序每日签到",
+  "rootUrls": [
+    "https://7.wawo.cc"
+  ],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "38 8 * * *",
+      "capabilities": [
+        "sign_in"
+      ],
+      "description": "微信 code 登录，查询签到日历并签到；只接入签到接口",
+      "enabled": true
+    }
+  ]
+}

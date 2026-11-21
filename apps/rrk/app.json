@@ -1,0 +1,18 @@
+{
+  "key": "rrk",
+  "name": "红人库",
+  "appId": "wx44356198837c0121",
+  "pointsName": "积分",
+  "description": "红人库（微盟 OneCRM）小程序每日签到",
+  "rootUrls": ["https://xapi.weimob.com"],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "34 10 * * *",
+      "capabilities": ["sign_in", "points"],
+      "description": "code 登录微盟 OneCRM，查询签到状态、每日签到并同步可用积分；商户当前无在用的签到实例，当前暂停",
+      "enabled": false
+    }
+  ]
+}

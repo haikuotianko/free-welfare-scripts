@@ -1,0 +1,23 @@
+{
+  "key": "rytyn",
+  "name": "认养一头牛",
+  "appId": "wx0408f3f20d769a2f",
+  "pointsName": "积分",
+  "description": "认养一头牛牛奶卡商城小程序签到",
+  "rootUrls": [
+    "https://www.milkcard.mall.ryytngroup.com"
+  ],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "17 9 * * *",
+      "capabilities": [
+        "sign_in",
+        "points"
+      ],
+      "description": "手机号授权登录/注册、缓存 token、每日签到并同步积分与等级。",
+      "enabled": true
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "key": "tslj",
+  "name": "谢瑞麟",
+  "appId": "wx439d0e0cc6742818",
+  "pointsName": "积分",
+  "description": "谢瑞麟会员小程序每日签到",
+  "rootUrls": [
+    "https://tslmember-crm.tslj.com.cn"
+  ],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "30 9 * * *",
+      "capabilities": [
+        "sign_in",
+        "points"
+      ],
+      "description": "code 登录、会员信息、签到状态、每日签到和积分查询；未注册时用 YYB 手机号授权自动注册",
+      "enabled": true
+    }
+  ],
+  "registrationMode": "auto",
+  "registrationNote": "使用 YYB 手机号授权自动注册"
+}

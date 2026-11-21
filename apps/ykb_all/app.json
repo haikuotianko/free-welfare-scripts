@@ -1,0 +1,45 @@
+{
+  "key": "ykb_all",
+  "name": "盈客宝电玩",
+  "appId": "wxf133aa0a4f191ffc",
+  "pointsName": "积分",
+  "description": "盈客宝电玩（青龙 ykb_all 中的爱游乐东方门店）会员签到、积分与签到任务",
+  "rootUrls": [
+    "https://pw.gzych.vip"
+  ],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "45 8 * * *",
+      "capabilities": [
+        "sign_in",
+        "points"
+      ],
+      "description": "微信 code 登录、会员签到（失败回退任务签到）、同步积分余额",
+      "enabled": true
+    }
+  ],
+  "env": [
+    {
+      "key": "YKB_API_BASE",
+      "secret": false,
+      "description": "接口根地址，默认 https://pw.gzych.vip"
+    },
+    {
+      "key": "YKB_TEMPLATE_VERSION",
+      "secret": false,
+      "description": "小程序模板版本，默认 game_2.32.0（对应青龙脚本 ayldf_template_version）"
+    },
+    {
+      "key": "YKB_WECHAT_VERSION",
+      "secret": false,
+      "description": "微信版本号，默认 3.9.12（对应青龙脚本 ayldf_wechat_version）"
+    },
+    {
+      "key": "YKB_MOBILE_PLATFORM",
+      "secret": false,
+      "description": "登录平台参数，默认 windows（对应青龙脚本 ayldf_mobile_platform）"
+    }
+  ]
+}

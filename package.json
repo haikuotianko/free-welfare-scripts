@@ -1,0 +1,10 @@
+{
+  "name": "free-welfare-scripts",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Free Welfare 应用脚本源：apps 源文件 + index.json / bundles",
+  "license": "MIT",
+  "scripts": {
+    "build": "node tools/build-app-source.cjs --dir apps --out . --bundle-base bundles"
+  }
+}

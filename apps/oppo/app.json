@@ -1,0 +1,25 @@
+{
+  "key": "oppo",
+  "name": "OPPO",
+  "appId": "wxe705c556754a1de2",
+  "pointsName": "积分",
+  "description": "OPPO 小程序会员积分签到",
+  "rootUrls": [
+    "https://omoapplet-api-cn.heytap.com",
+    "https://hd.opposhop.cn"
+  ],
+  "networkNotes": "小程序接口 omoapplet-api-cn.heytap.com；签到 H5 接口 hd.opposhop.cn；Referer 页面版本 361。",
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "21 8 * * *",
+      "capabilities": [
+        "sign_in",
+        "points"
+      ],
+      "description": "登录、查询会员/签到入口、发现当期签到活动、每日签到并同步积分",
+      "enabled": true
+    }
+  ]
+}

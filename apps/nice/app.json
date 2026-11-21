@@ -1,0 +1,25 @@
+{
+  "key": "nice",
+  "name": "纳爱斯品质生活",
+  "appId": "wx231879a144b5879e",
+  "pointsName": "积分",
+  "description": "纳爱斯品质生活小程序每日签到与积分同步",
+  "rootUrls": [
+    "https://m.pailifan.com"
+  ],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "31 8 * * *",
+      "capabilities": [
+        "sign_in",
+        "points"
+      ],
+      "description": "code 登录、AES 加密请求、查询签到状态与积分、每日签到并同步积分；未绑定时用 YYB 手机号授权自动注册",
+      "enabled": true
+    }
+  ],
+  "registrationMode": "auto",
+  "registrationNote": "登录接口首次返回未注册，使用 YYB 手机号授权自动注册"
+}

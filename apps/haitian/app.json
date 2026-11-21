@@ -1,0 +1,36 @@
+{
+  "key": "haitian",
+  "name": "海天美味馆",
+  "appId": "wx7a890ea13f50d7b6",
+  "pointsName": "积分",
+  "description": "海天美味馆小程序手机号授权登录、每日签到与积分同步",
+  "rootUrls": [
+    "https://cmallapi.xkmm.cn",
+    "https://cmallwap.xkmm.cn"
+  ],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "30 11 * * *",
+      "capabilities": [
+        "sign_in",
+        "points"
+      ],
+      "description": "手机号授权登录（或缓存 token/refresh_token）→ 会员积分 → 浏览任务 → 签到活动与每日签到。",
+      "enabled": true
+    },
+    {
+      "name": "积分商品",
+      "filePath": "products.js",
+      "cron": "20 9 * * *",
+      "capabilities": [
+        "products"
+      ],
+      "description": "只读同步积分商城商品/库存（/point/goods/list，公开接口）。",
+      "enabled": true
+    }
+  ],
+  "registrationMode": "auto",
+  "registrationNote": "手机号授权登录，首次运行自动创建会员"
+}

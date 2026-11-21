@@ -1,0 +1,23 @@
+{
+  "key": "stokke",
+  "name": "stokke",
+  "appId": "wxe232c36aaca3dc1a",
+  "pointsName": "积分",
+  "description": "stokke 小程序每周签到",
+  "rootUrls": [
+    "https://www.stokkeshop.cn"
+  ],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "30 9 * * 1",
+      "capabilities": [
+        "sign_in",
+        "points"
+      ],
+      "description": "code 登录、会员积分、每周签到；当前暂停，待注册/授权/接口修复",
+      "enabled": false
+    }
+  ]
+}

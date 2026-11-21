@@ -1,0 +1,18 @@
+{
+  "key": "txdt",
+  "name": "腾讯地图",
+  "appId": "wx7643d5f831302ab0",
+  "pointsName": "金币",
+  "description": "腾讯地图小程序签到领金币/现金",
+  "rootUrls": ["https://miniapp.map.qq.com", "https://mmapgwh.map.qq.com"],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "18 8 * * *",
+      "capabilities": ["sign_in", "points"],
+      "description": "code 登录腾讯地图小程序，查询现金/资产，每日签到并同步金币余额",
+      "enabled": true
+    }
+  ]
+}

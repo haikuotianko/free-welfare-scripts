@@ -1,0 +1,18 @@
+{
+  "key": "hlyili",
+  "name": "活力伊利",
+  "appId": "wx06af0ef532292cd3",
+  "pointsName": "积分",
+  "description": "活力伊利小程序每日签到",
+  "rootUrls": ["https://msmarket.msx.digitalyili.com"],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "48 8 * * *",
+      "capabilities": ["sign_in", "points"],
+      "description": "登录、查询积分、每日签到并同步积分",
+      "enabled": true
+    }
+  ]
+}

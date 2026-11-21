@@ -1,0 +1,18 @@
+{
+  "key": "fsdlb",
+  "name": "逢三得利吧",
+  "appId": "wxb33ed03c6c715482",
+  "pointsName": "积分",
+  "description": "逢三得利吧小程序每日签到与积分同步",
+  "rootUrls": ["https://xiaodian.miyatech.com"],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "30 9 * * *",
+      "capabilities": ["sign_in", "points"],
+      "description": "微信 code 登录、查询积分、每日签到并同步积分",
+      "enabled": true
+    }
+  ]
+}

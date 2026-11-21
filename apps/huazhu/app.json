@@ -1,0 +1,34 @@
+{
+  "key": "huazhu",
+  "name": "华住会",
+  "appId": "wx286efc12868f2559",
+  "pointsName": "积分",
+  "rootUrls": [
+    "hweb-minilogin.huazhu.com",
+    "hweb-personalcenter.huazhu.com",
+    "appgw.huazhu.com"
+  ],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "35 8 * * *",
+      "capabilities": [
+        "sign_in",
+        "points"
+      ],
+      "description": "华住会每日签到，签到得会员积分并同步积分余额",
+      "enabled": true
+    },
+    {
+      "name": "积分",
+      "filePath": "points.js",
+      "cron": "14 9 * * *",
+      "capabilities": [
+        "points"
+      ],
+      "description": "读取华住会积分余额（解包接口）。",
+      "enabled": true
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "key": "bydhy",
+  "name": "比亚迪海洋",
+  "appId": "wxf62054ec313d6f53",
+  "pointsName": "积分",
+  "description": "比亚迪海洋微信小程序每日签到，签到得积分（20 积分 = 1 元，可在商城抵扣，以页面为准）。",
+  "rootUrls": [
+    "mina.bydoceanauto.com"
+  ],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "51 8 * * *",
+      "capabilities": [
+        "sign_in"
+      ],
+      "description": "YYB 取码 → AES 加密登录换 session → 每日签到；session 失效或 50010 时清缓存重登重试一次。",
+      "enabled": true
+    }
+  ]
+}

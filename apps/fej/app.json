@@ -1,0 +1,18 @@
+{
+  "key": "fej",
+  "name": "敷尔佳",
+  "appId": "wx7ff0b3a99cb13b43",
+  "pointsName": "积分",
+  "description": "敷尔佳小程序每日签到与积分查询（有赞）",
+  "rootUrls": ["https://h5.youzan.com"],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "20 8 * * *",
+      "capabilities": ["sign_in", "points"],
+      "description": "有赞 authorize 登录，查询签到活动并签到，同步积分；token 缓存失效自动重登。",
+      "enabled": true
+    }
+  ]
+}

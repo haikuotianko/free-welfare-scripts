@@ -1,0 +1,23 @@
+{
+  "key": "lieer",
+  "name": "烈儿宝贝",
+  "appId": "wxf98a118ca21bbf5f",
+  "pointsName": "积分",
+  "description": "烈儿宝贝小程序每日签到",
+  "rootUrls": [
+    "https://smp-api.iyouke.com"
+  ],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "38 8 * * *",
+      "capabilities": [
+        "sign_in",
+        "points"
+      ],
+      "description": "登录、会员信息、积分、签到状态和每日签到；未注册时尝试手机号授权注册；当前暂停，待注册/授权/接口修复",
+      "enabled": false
+    }
+  ]
+}

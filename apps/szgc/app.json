@@ -1,0 +1,19 @@
+{
+  "key": "szgc",
+  "name": "深圳春茧未来荟",
+  "appId": "wx6b10d95e92283e1c",
+  "pointsName": "积分",
+  "description": "深圳春茧未来荟（深圳体育湾春茧）ABP 会员小程序每日签到",
+  "rootUrls": ["https://program.springcocoon.com"],
+  "networkNotes": "目标服务器要求旧版 TLS 重协商（SSL_OP_LEGACY_SERVER_CONNECT + SECLEVEL=1），平台 fetch 目前会握手失败，脚本保持停用。",
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "40 8 * * *",
+      "capabilities": ["sign_in"],
+      "description": "Cookie 会话微信登录、获取 XSRF、每日签到",
+      "enabled": false
+    }
+  ]
+}

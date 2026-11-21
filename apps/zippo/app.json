@@ -1,0 +1,22 @@
+{
+  "key": "zippo",
+  "name": "zippo会员",
+  "appId": "wxaa75ffd8c2d75da7",
+  "pointsName": "积分",
+  "description": "zippo 会员小程序每日签到",
+  "rootUrls": [
+    "https://wx-center.zippo.com.cn"
+  ],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "44 8 * * *",
+      "capabilities": [
+        "sign_in"
+      ],
+      "description": "微信 code 静默登录、读取会员资料并每日签到，缓存 token 失效自动重登。",
+      "enabled": true
+    }
+  ]
+}

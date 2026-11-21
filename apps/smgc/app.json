@@ -1,0 +1,32 @@
+{
+  "key": "smgc",
+  "name": "上美广场",
+  "appId": "wxd63e2335d44317ea",
+  "pointsName": "积分",
+  "description": "上美广场（SM广场）mallcoo 会员小程序，成都/晋江/扬州/厦门/重庆 5 城每日签到",
+  "rootUrls": [
+    "https://mini.isanme.cn"
+  ],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "20 9,21 * * *",
+      "capabilities": [
+        "sign_in",
+        "points"
+      ],
+      "description": "新版上美广场：code 登录、查询本月签到、每日签到；当前账号已签到",
+      "enabled": true
+    }
+  ],
+  "env": [
+    {
+      "key": "smgc_malls",
+      "secret": false,
+      "description": "可选，只跑指定城市（逗号分隔，如“成都,厦门”或用 MallID），不填=全部 5 城"
+    }
+  ],
+  "registrationMode": "manual",
+  "registrationNote": "新版上美广场（wxd63e2335d44317ea）已接入；当前账号已签到"
+}

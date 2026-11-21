@@ -1,0 +1,25 @@
+{
+  "key": "camel",
+  "name": "骆驼 CAMEL",
+  "appId": "wxa82836302320ca29",
+  "pointsName": "积分",
+  "description": "骆驼 CAMEL（有赞微商城）每日签到",
+  "rootUrls": [
+    "https://h5.youzan.com"
+  ],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "18 8 * * *",
+      "capabilities": [
+        "sign_in",
+        "points"
+      ],
+      "description": "微信 code 静默登录、查询签到活动、每日签到并同步积分",
+      "enabled": true
+    }
+  ],
+  "registrationMode": "manual",
+  "registrationNote": "需手动注册：注册时使用手机号授权；当前微信账号已注册并签到验证成功"
+}

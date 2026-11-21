@@ -1,0 +1,27 @@
+{
+  "key": "jlc",
+  "name": "嘉立创",
+  "appId": "wx6c7b851c877dba42",
+  "pointsName": "豆豆",
+  "description": "嘉立创小程序静默登录 + 每日签到（豆豆）",
+  "rootUrls": [
+    "https://m.jlc.com",
+    "https://passport.jlc.com"
+  ],
+  "networkNotes": "登录 POST https://m.jlc.com/api/login/login-by-code（multipart 表单 code=<CAS AC- 授权码>）；secretkey 来自 POST /api/integrated/secret/update；CAS 换码在 https://passport.jlc.com；签到/豆豆接口均在 m.jlc.com，业务成功判定 success=true。",
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "57 8 * * *",
+      "capabilities": [
+        "sign_in",
+        "points"
+      ],
+      "description": "CAS 静默登录、每日签到、连续第 7 天领取奖励并同步豆豆",
+      "enabled": true
+    }
+  ],
+  "registrationMode": "manual",
+  "registrationNote": "需手动注册：注册时绑定嘉立创账号；当前微信账号已绑定并签到验证成功"
+}

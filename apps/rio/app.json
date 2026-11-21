@@ -1,0 +1,24 @@
+{
+  "key": "rio",
+  "name": "RIO 微醺俱乐部",
+  "appId": "wx225b10f204323da5",
+  "pointsName": "积分",
+  "description": "RIO 微醺俱乐部小程序每日签到",
+  "rootUrls": [
+    "https://club.rioalc.com"
+  ],
+  "networkNotes": "小程序 API 前缀 /api/miniprogram；登录 POST /auth，签到 POST /user-sign-click；未注册会员返回 code=5001。",
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "33 8 * * *",
+      "capabilities": [
+        "sign_in",
+        "points"
+      ],
+      "description": "登录、每日签到；未注册会员转人工处理",
+      "enabled": true
+    }
+  ]
+}

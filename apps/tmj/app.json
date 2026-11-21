@@ -1,0 +1,23 @@
+{
+  "key": "tmj",
+  "name": "谭木匠会员俱乐部",
+  "appId": "wxc6f9e3b38b25b840",
+  "pointsName": "积分",
+  "description": "谭木匠会员俱乐部小程序静默登录、每日签到与积分同步",
+  "rootUrls": [
+    "https://mall-mobile-v6.vecrp.com"
+  ],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "36 8 * * *",
+      "capabilities": [
+        "sign_in",
+        "points"
+      ],
+      "description": "code 登录、查询积分体系与签到活动、每日签到并同步积分；未入会时可用 register 动作走手机号授权入会。",
+      "enabled": true
+    }
+  ]
+}

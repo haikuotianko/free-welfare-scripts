@@ -1,0 +1,25 @@
+{
+  "key": "miqilin",
+  "name": "米其林会员",
+  "appId": "wx14413dafd16b9540",
+  "pointsName": "积分",
+  "description": "米其林会员小程序每日分享/积分任务",
+  "rootUrls": [
+    "https://ulp.michelin.com.cn"
+  ],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "30 9 * * *",
+      "capabilities": [
+        "sign_in",
+        "points"
+      ],
+      "description": "code 登录、会员积分同步；每日分享任务已从最新小程序移除，脚本停用",
+      "enabled": false
+    }
+  ],
+  "registrationMode": "manual",
+  "registrationNote": "最新小程序已移除每日分享任务，脚本停用"
+}

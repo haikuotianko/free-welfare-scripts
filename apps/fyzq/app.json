@@ -1,0 +1,43 @@
+{
+  "key": "fyzq",
+  "name": "风云再起北京",
+  "appId": "wxbc00cc79a68e2305",
+  "pointsName": "奇豆",
+  "description": "风云再起北京每日签到，签到得奇豆/奖励。",
+  "rootUrls": [
+    "applet.njqsmx.com"
+  ],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "20 8 * * *",
+      "capabilities": [
+        "sign_in",
+        "points"
+      ],
+      "description": "AES 签名表单登录 → 信封接口查签到状态 → 签到 → 回查奇豆。",
+      "enabled": true
+    },
+    {
+      "name": "积分商品",
+      "filePath": "products.js",
+      "cron": "20 9 * * *",
+      "capabilities": [
+        "products"
+      ],
+      "description": "同步奇豆商城商品（解包接口）。",
+      "enabled": true
+    },
+    {
+      "name": "奇豆",
+      "filePath": "points.js",
+      "cron": "16 9 * * *",
+      "capabilities": [
+        "points"
+      ],
+      "description": "读取奇豆余额（解包接口）。",
+      "enabled": true
+    }
+  ]
+}

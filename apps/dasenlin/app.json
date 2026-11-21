@@ -1,0 +1,51 @@
+{
+  "key": "dasenlin",
+  "name": "大参林会员",
+  "appId": "wx16ed9a8bbb188228",
+  "pointsName": "积分",
+  "rootUrls": [
+    {
+      "id": "crmweixin",
+      "url": "https://crmweixin.dslbuy.com",
+      "purpose": "登录/签到状态/签到/积分商城",
+      "pathPrefix": "",
+      "usedBy": [
+        "auth",
+        "sign_in"
+      ],
+      "required": true
+    },
+    {
+      "id": "dcapi-activity",
+      "url": "https://dcapi.dslbuy.com",
+      "purpose": "种人参活动状态只读查询",
+      "pathPrefix": "/dc-biz-activity",
+      "usedBy": [
+        "sign_in"
+      ],
+      "required": false
+    }
+  ],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "35 8 * * *",
+      "capabilities": [
+        "sign_in"
+      ],
+      "description": "大参林会员每日签到，并查询种人参活动状态",
+      "enabled": true
+    },
+    {
+      "name": "积分",
+      "filePath": "points.js",
+      "cron": "16 9 * * *",
+      "capabilities": [
+        "points"
+      ],
+      "description": "读取大参林积分余额（解包接口）。",
+      "enabled": true
+    }
+  ]
+}

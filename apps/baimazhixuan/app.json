@@ -1,0 +1,24 @@
+{
+  "key": "baimazhixuan",
+  "name": "白马智选",
+  "appId": "wx51f8cb2a7578f42f",
+  "pointsName": "积分",
+  "description": "白马智选小程序每日签到",
+  "rootUrls": [
+    "https://min.51afa.com"
+  ],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "42 8 * * *",
+      "capabilities": [
+        "sign_in"
+      ],
+      "description": "code 登录、每日签到",
+      "enabled": true
+    }
+  ],
+  "registrationMode": "manual",
+  "registrationNote": "需手动注册：注册时需填写额外表单；当前微信账号已注册并签到验证成功"
+}

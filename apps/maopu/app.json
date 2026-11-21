@@ -1,0 +1,25 @@
+{
+  "key": "maopu",
+  "name": "毛铺草本酒",
+  "appId": "wxefd0fe341e06b815",
+  "pointsName": "积分",
+  "description": "毛铺草本荟小程序每日签到",
+  "rootUrls": [
+    "https://mpb.jingjiu.com"
+  ],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "43 8 * * *",
+      "capabilities": [
+        "sign_in",
+        "points"
+      ],
+      "description": "静默登录、查询签到状态、每日签到并同步积分；服务端要求先完善个人信息，当前暂停",
+      "enabled": true
+    }
+  ],
+  "registrationMode": "manual",
+  "registrationNote": "需手动注册；当前微信账号已注册并签到验证成功"
+}

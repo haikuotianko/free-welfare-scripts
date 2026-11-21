@@ -1,0 +1,23 @@
+{
+  "key": "yingshujufeng",
+  "name": "影视飓风",
+  "appId": "wx92782ef90ebc836d",
+  "pointsName": "积分",
+  "description": "影视飓风小程序签到",
+  "rootUrls": [
+    "https://h5.youzan.com"
+  ],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "28 8 * * *",
+      "capabilities": [
+        "sign_in",
+        "points"
+      ],
+      "description": "有赞登录、签到活动、签到并同步积分；签到需手机号授权，暂未接通；当前暂停，待注册/授权/接口修复",
+      "enabled": false
+    }
+  ]
+}

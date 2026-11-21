@@ -1,0 +1,18 @@
+{
+  "key": "colorful",
+  "name": "colorful 七彩虹",
+  "appId": "wx49018277e65fc3e1",
+  "pointsName": "积分",
+  "description": "七彩虹小程序每日签到与积分查询",
+  "rootUrls": ["https://interface.skycolorful.com"],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "30 10 * * *",
+      "capabilities": ["sign_in", "points"],
+      "description": "固定头签名请求，code 换 OpenId，手机号授权换业务 Token，查询签到状态并签到，同步积分。",
+      "enabled": true
+    }
+  ]
+}

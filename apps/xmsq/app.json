@@ -1,0 +1,24 @@
+{
+  "key": "xmsq",
+  "name": "小米社区",
+  "appId": "wx240a4a764023c444",
+  "pointsName": "成长值",
+  "description": "小米社区小程序登录与每日签到",
+  "rootUrls": [
+    "https://account.xiaomi.com",
+    "https://sts.xiaomi.com",
+    "https://api.vip.miui.com"
+  ],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "15 8 * * *",
+      "capabilities": [
+        "sign_in"
+      ],
+      "description": "微信 code 登录小米账号、获取社区会话并完成每日签到；首次登录依赖真机票据，当前停用。",
+      "enabled": false
+    }
+  ]
+}

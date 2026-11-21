@@ -1,0 +1,41 @@
+{
+  "key": "hrj",
+  "name": "好人家",
+  "appId": "wx160c589739c6f8b0",
+  "pointsName": "积分",
+  "rootUrls": [
+    {
+      "id": "weimob",
+      "url": "https://xapi.weimob.com",
+      "purpose": "微盟登录/签到活动接口",
+      "pathPrefix": "",
+      "usedBy": [
+        "auth",
+        "sign_in"
+      ],
+      "required": true
+    }
+  ],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "36 8 * * *",
+      "capabilities": [
+        "sign_in"
+      ],
+      "description": "好人家每日签到，领取签到奖励",
+      "enabled": false
+    },
+    {
+      "name": "积分",
+      "filePath": "points.js",
+      "cron": "20 9 * * *",
+      "capabilities": [
+        "points"
+      ],
+      "description": "读取会员积分余额（解包接口）。",
+      "enabled": true
+    }
+  ]
+}

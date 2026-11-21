@@ -1,0 +1,26 @@
+{
+  "key": "dks",
+  "name": "戴可思",
+  "appId": "wx9d46d96c4c35a53a",
+  "pointsName": "积分",
+  "description": "戴可思小程序签到",
+  "rootUrls": [
+    "https://h5.youzan.com",
+    "https://uic.youzan.com"
+  ],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "25 8 * * *",
+      "capabilities": [
+        "sign_in",
+        "points"
+      ],
+      "description": "有赞登录、签到活动、签到并同步积分；待解决手机号授权",
+      "enabled": true
+    }
+  ],
+  "registrationMode": "manual",
+  "registrationNote": "需真实客户端手机号授权；当前微信账号已授权并签到验证成功"
+}

@@ -1,0 +1,29 @@
+{
+  "key": "nissin",
+  "name": "日清食品",
+  "appId": "wx21b71db59d93bd6d",
+  "pointsName": "积分",
+  "description": "日清食品体验馆小程序每日签到",
+  "rootUrls": [
+    "https://foodhall-prod-api.nissinfoodium.com.cn",
+    "https://foodhall-prod.nissinfoodium.com.cn"
+  ],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "28 8 * * *",
+      "capabilities": ["sign_in", "points"],
+      "description": "微信 code 登录、查询签到统计、每日签到、同步积分并进入游戏任务页",
+      "enabled": true
+    },
+    {
+      "name": "积分商品",
+      "filePath": "products.js",
+      "cron": "20 9 * * *",
+      "capabilities": ["products"],
+      "description": "同步积分商城商品列表（接口来自解包）",
+      "enabled": true
+    }
+  ]
+}

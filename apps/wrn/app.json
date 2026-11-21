@@ -1,0 +1,24 @@
+{
+  "key": "wrn",
+  "name": "薇诺娜",
+  "appId": "wx250394ab3f680bfa",
+  "pointsName": "积分",
+  "description": "薇诺娜专柜商城小程序签到",
+  "rootUrls": [
+    "https://zhls.qq.com",
+    "https://api.qiumeiapp.com"
+  ],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "41 8 * * *",
+      "capabilities": [
+        "sign_in",
+        "points"
+      ],
+      "description": "code 换 openId/unionId、手机号快速登录/注册、每日签到并同步积分。",
+      "enabled": true
+    }
+  ]
+}

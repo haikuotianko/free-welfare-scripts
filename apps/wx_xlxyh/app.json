@@ -1,0 +1,24 @@
+{
+  "key": "wx_xlxyh",
+  "name": "骁龙骁友会",
+  "appId": "wx026c06df6adc5d06",
+  "pointsName": "芯动值",
+  "description": "骁龙骁友会小程序每日签到、转盘抽奖、点赞与阅读任务",
+  "rootUrls": [
+    "https://qualcomm.boysup.cn"
+  ],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "20 9 * * *",
+      "capabilities": [
+        "sign_in",
+        "points",
+        "activities"
+      ],
+      "description": "会话登录、签到、每日免费抽奖、点赞；阅读 5 分钟/VLOG 1 分钟任务在任务超时足够时才执行。",
+      "enabled": true
+    }
+  ]
+}

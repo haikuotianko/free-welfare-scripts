@@ -1,0 +1,25 @@
+{
+  "key": "aiguo",
+  "name": "爱裹旧衣回收",
+  "appId": "wx4ff260333d3c5ddd",
+  "pointsName": "积分",
+  "description": "爱裹旧衣回收每日签到，签到得积分。",
+  "rootUrls": [
+    "alipay.haliaeetus.cn"
+  ],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "46 8 * * *",
+      "capabilities": [
+        "sign_in",
+        "points"
+      ],
+      "description": "取服务端时间戳签名登录 → 查签到状态 → 签到 → 查询积分账户。",
+      "enabled": false
+    }
+  ],
+  "registrationMode": "one_click",
+  "registrationNote": "未注册时运行结果提供一键注册操作，使用 YYB 手机号授权注册"
+}

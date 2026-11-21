@@ -1,0 +1,23 @@
+{
+  "key": "wzy",
+  "name": "喂自由",
+  "appId": "wx75813e4a771649e5",
+  "pointsName": "自由金",
+  "description": "喂自由（达能爱他美育儿中心）小程序静默登录、签到状态查询与自由金查询",
+  "rootUrls": [
+    "https://phapi.nutriciaeln.com.cn"
+  ],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "16 10 * * *",
+      "capabilities": [
+        "sign_in",
+        "points"
+      ],
+      "description": "code 登录、查询签到状态并签到、同步自由金余额；官方每日签到活动已结束，当前暂停",
+      "enabled": false
+    }
+  ]
+}

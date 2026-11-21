@@ -1,0 +1,33 @@
+{
+  "key": "feihe",
+  "name": "飞鹤会员",
+  "appId": "wx4205ec55b793245e",
+  "pointsName": "积分",
+  "registrationMode": "none",
+  "registrationNote": "登录即可用；签到接口已更新为 /signin/sign + /getSignInfo",
+  "rootUrls": [
+    {
+      "id": "feihevip",
+      "url": "https://www.feihevip.com",
+      "purpose": "登录/首页/签到接口",
+      "pathPrefix": "",
+      "usedBy": [
+        "auth",
+        "sign_in"
+      ],
+      "required": true
+    }
+  ],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "30 8 * * *",
+      "capabilities": [
+        "sign_in"
+      ],
+      "description": "登录并完成每日签到（新版 sign/getSignInfo 接口）。",
+      "enabled": true
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "key": "kangshifu",
+  "name": "康师傅畅饮社",
+  "appId": "wx54f3e6a00f7973a7",
+  "pointsName": "积分",
+  "description": "康师傅畅饮社小程序每日签到",
+  "rootUrls": [
+    "https://nclub.ksf.cn",
+    "https://club.ksf.cn"
+  ],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "30 10 * * *",
+      "capabilities": [
+        "sign_in",
+        "points"
+      ],
+      "description": "code 登录、会员信息、签到状态、每日签到和积分查询；按 908 版接口更新为 club.ksf.cn / nclub.ksf.cn",
+      "enabled": true
+    }
+  ]
+}

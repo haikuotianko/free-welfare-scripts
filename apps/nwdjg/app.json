@@ -1,0 +1,33 @@
+{
+  "key": "nwdjg",
+  "name": "浓五的酒馆",
+  "appId": "wxed3cf95a14b58a26",
+  "pointsName": "积分",
+  "description": "浓五的酒馆每日签到，签到得积分/奖品。",
+  "rootUrls": [
+    "stdcrm.dtmiller.com"
+  ],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "30 9 * * *",
+      "capabilities": [
+        "sign_in",
+        "points"
+      ],
+      "description": "登录 → 查询积分 → 查找签到活动 → 签到。",
+      "enabled": true
+    },
+    {
+      "name": "积分",
+      "filePath": "points.js",
+      "cron": "10 9 * * *",
+      "capabilities": [
+        "points"
+      ],
+      "description": "读取会员积分余额（解包接口）。",
+      "enabled": true
+    }
+  ]
+}

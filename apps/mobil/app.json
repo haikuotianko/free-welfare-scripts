@@ -1,0 +1,24 @@
+{
+  "key": "mobil",
+  "name": "美孚臻享俱乐部",
+  "appId": "wx46f9572cac706c22",
+  "pointsName": "积分",
+  "description": "美孚臻享俱乐部小程序每日签到",
+  "rootUrls": [
+    "https://www.rewards.mobil.com.cn"
+  ],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "33 8 * * *",
+      "capabilities": [
+        "sign_in"
+      ],
+      "description": "静默登录、校验会员状态、每日签到；需先在小程序完善会员资料，当前暂停",
+      "enabled": false
+    }
+  ],
+  "registrationMode": "manual",
+  "registrationNote": "需在小程序完善会员资料（need_improve_user_info=1）；当前账号资料未完成，脚本停用"
+}

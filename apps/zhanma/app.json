@@ -1,0 +1,33 @@
+{
+  "key": "zhanma",
+  "name": "战马能量星球",
+  "appId": "wx94dca6ef07a54c55",
+  "pointsName": "能量",
+  "description": "战马能量星球每日签到、日常任务与积分商城商品同步",
+  "rootUrls": [
+    "https://warhorsechina.cojoy.com.cn"
+  ],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "12 8 * * *",
+      "capabilities": [
+        "sign_in",
+        "points"
+      ],
+      "description": "code/手机号授权登录，缓存 safe + skey，签到和日常任务；按 182 版接口验证",
+      "enabled": true
+    },
+    {
+      "name": "积分商品",
+      "filePath": "products.js",
+      "cron": "25 9 * * *",
+      "capabilities": [
+        "products"
+      ],
+      "description": "只读同步积分商城商品与库存（custom/getgoodlists，公开接口）",
+      "enabled": true
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+name: Validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check script syntax
+        run: find apps -name '*.js' -print0 | xargs -0 -n1 node --check
+      - name: Build app source
+        run: node tools/build-app-source.cjs --dir apps --out /tmp/app-store --bundle-base bundles

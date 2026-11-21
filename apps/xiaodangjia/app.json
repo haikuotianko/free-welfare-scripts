@@ -1,0 +1,22 @@
+{
+  "key": "xiaodangjia",
+  "name": "小铛家",
+  "appId": "wx7f5bc6f204abc629",
+  "pointsName": "积分",
+  "description": "小铛家小程序每日签到",
+  "rootUrls": [
+    "https://lm.api.sujh.net"
+  ],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "32 8 * * *",
+      "capabilities": [
+        "sign_in"
+      ],
+      "description": "25 版改为手机号授权登录 + app/score/sign；YYB 手机号授权登录仍返回“系统繁忙”，暂停",
+      "enabled": false
+    }
+  ]
+}

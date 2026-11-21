@@ -1,0 +1,25 @@
+{
+  "key": "shanyi",
+  "name": "善羿科技",
+  "appId": "wxc59eee06736849e8",
+  "pointsName": "积分",
+  "description": "善羿科技小程序每日签到",
+  "rootUrls": [
+    "https://net.todaypayforyou.fun"
+  ],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "38 8 * * *",
+      "capabilities": [
+        "sign_in",
+        "points"
+      ],
+      "description": "code 登录、读取会员资料、每日签到并同步积分；登录提示设备已绑定其他账号，当前暂停",
+      "enabled": true
+    }
+  ],
+  "registrationMode": "manual",
+  "registrationNote": "需处理设备/账号绑定；当前微信账号已绑定并签到验证成功"
+}
