@@ -21,8 +21,16 @@
       "capabilities": ["products"],
       "description": "只读同步积分商城商品与库存（/goods/v1/goodsProduct/list）。",
       "enabled": true
+    },
+    {
+      "name": "注册",
+      "filePath": "register.js",
+      "cron": "",
+      "capabilities": ["register"],
+      "description": "提交隐私协议并用 YYB 手机号授权注册臭宝乐园；已注册时直接返回，可在应用脚本里直接运行测试。",
+      "enabled": true
     }
   ],
   "registrationMode": "one_click",
-  "registrationNote": "支持一键注册：脚本处理注册协议并调用 YYB 手机号授权"
+  "registrationNote": "注册独立为「注册」脚本，可直接在应用脚本里运行测试；脚本处理注册协议并调用 YYB 手机号授权"
 }

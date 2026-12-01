@@ -195,11 +195,14 @@ class BreoTask {
       throw new ApiError('code 登录失败：' + short(loginData), loginData.code, first.status);
     }
     const userInfo = asObject(loginData.data);
+    if (userInfo.registered === true) {
+      throw new RegisterRequiredError('该微信账号尚未绑定手机号');
+    }
     const uid = userInfo.uid;
     const openId = userInfo.openId;
     const unionId = userInfo.unionId;
     if (!uid) {
-      throw new ApiError('登录响应缺少 uid：' + short(loginData), loginData.code, first.status);
+      throw new RegisterRequiredError('登录响应没有 uid，可能尚未完成注册');
     }
 
     // 第二步：uid 换业务 token
@@ -349,8 +352,8 @@ module.exports = {
         throw ctx.manualRequired(
           '倍轻松账号未注册或未激活会员：' +
             error.message +
-            '。请先在小程序内完成登录/注册后重试',
-          { details: { action: 'register', step: 'loginByUid' } },
+            '。请点击「一键注册」完成手机号绑定后重试',
+          { details: { action: 'register', step: 'login' } },
         );
       }
       if (error instanceof SessionExpiredError) {

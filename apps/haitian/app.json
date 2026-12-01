@@ -29,6 +29,16 @@
       ],
       "description": "只读同步积分商城商品/库存（/point/goods/list，公开接口）。",
       "enabled": true
+    },
+    {
+      "name": "注册",
+      "filePath": "register.js",
+      "cron": "",
+      "capabilities": [
+        "register"
+      ],
+      "description": "已登录直接返回；未登录时使用 YYB 手机号授权完成海天会员注册/登录。",
+      "enabled": true
     }
   ],
   "registrationMode": "auto",

@@ -17,8 +17,40 @@
       ],
       "description": "code 登录、每日签到",
       "enabled": true
+    },
+    {
+      "name": "注册",
+      "filePath": "register.js",
+      "cron": "",
+      "capabilities": [
+        "register"
+      ],
+      "description": "解包接口：填写会员类型等必填资料 + 手机号授权后调用 register.html 注册。",
+      "enabled": true
     }
   ],
-  "registrationMode": "manual",
-  "registrationNote": "需手动注册：注册时需填写额外表单；当前微信账号已注册并签到验证成功"
+  "registrationMode": "form",
+  "registrationNote": "需填写会员类型（拿货/供货/自穿/其他）并授权手机号；其余资料可选",
+  "env": [
+    {
+      "key": "member_type",
+      "secret": false,
+      "description": "会员类型：wholesale拿货 / supplier供货 / seller自穿 / staff其他；留空则弹表单选择"
+    },
+    {
+      "key": "sex",
+      "secret": false,
+      "description": "性别：1男 2女（通用注册资料）"
+    },
+    {
+      "key": "birthday",
+      "secret": false,
+      "description": "生日，格式 YYYY-MM-DD（通用注册资料）"
+    },
+    {
+      "key": "purchaser_type",
+      "secret": false,
+      "description": "经营品类：1服装,2箱包,3配饰"
+    }
+  ]
 }

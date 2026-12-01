@@ -36,6 +36,14 @@ class SessionExpiredError extends Error {
   }
 }
 
+/** 需要先绑定手机号/注册会员。 */
+class RegisterRequiredError extends Error {
+  constructor(message) {
+    super(message);
+    this.name = 'RegisterRequiredError';
+  }
+}
+
 function numeric(value) {
   if (value === undefined || value === null || value === '') return null;
   const number = Number(value);
@@ -131,8 +139,11 @@ class StokkeTask {
         },
       },
     );
-    this.token = String((result.data && result.data.token) || '');
-    if (!this.token) throw new ApiError('登录响应未返回 token');
+    const data = result.data && typeof result.data === 'object' ? result.data : {};
+    this.token = String(data.token || '');
+    if (!this.token || data.type === 'register') {
+      throw new RegisterRequiredError('该微信账号尚未绑定手机号');
+    }
     await this.saveCache();
     this.a.ctx.log.info('登录成功');
   }
@@ -152,15 +163,20 @@ class StokkeTask {
 
   async sign() {
     try {
-      const result = await this.request('/api/front/integral-task/finishWeekSign', {
+      const result = await this.request('/api/front/user/sign/user', {
         method: 'POST',
         auth: true,
         data: {},
       });
-      return { alreadyDone: false, message: '签到成功' + (result.message ? '：' + result.message : '') };
+      const data = result.data && typeof result.data === 'object' ? result.data : {};
+      return {
+        alreadyDone: false,
+        message: '签到成功',
+        signNum: numeric(data.signNum),
+      };
     } catch (error) {
       const message = String(error.message || error);
-      if (/已签|重复|本周|今日/.test(message)) return { alreadyDone: true, message: '本周已签到' };
+      if (/已签|重复|本周|今日/.test(message)) return { alreadyDone: true, message: '今日已签到' };
       throw error;
     }
   }
@@ -182,18 +198,24 @@ class StokkeTask {
 
     try {
       await this.getUserInfo();
+      const beforePoints = this.integral;
       const result = await this.sign();
       await this.getUserInfo(false);
-      return { ...result, points: this.integral };
+      const gain =
+        beforePoints !== null && this.integral !== null ? this.integral - beforePoints : null;
+      return { ...result, points: this.integral, gain };
     } catch (error) {
       if (!(error instanceof SessionExpiredError)) throw error;
       this.a.ctx.log.info('登录态失效，重新登录后重试一次');
       await this.clearCache();
       await this.login();
       await this.getUserInfo();
+      const beforePoints = this.integral;
       const result = await this.sign();
       await this.getUserInfo(false);
-      return { ...result, points: this.integral };
+      const gain =
+        beforePoints !== null && this.integral !== null ? this.integral - beforePoints : null;
+      return { ...result, points: this.integral, gain };
     }
   }
 }
@@ -206,6 +228,11 @@ module.exports = {
     try {
       result = await task.run();
     } catch (error) {
+      if (error instanceof RegisterRequiredError) {
+        throw ctx.manualRequired('stokke 账号未绑定手机号：' + error.message, {
+          details: { action: 'register' },
+        });
+      }
       if (error instanceof SessionExpiredError) {
         throw ctx.authExpired('登录态失效：' + (error.message || 'token 已过期'));
       }
@@ -216,18 +243,23 @@ module.exports = {
       await ctx.points.sync({
         balance: result.points,
         estimated: false,
-        rulesText: 'stokke 每周签到积分，具体以小程序页面为准',
+        rulesText: 'stokke 每日签到积分，具体以小程序页面为准',
       });
     }
+
+    const metrics = {};
+    if (typeof result.points === 'number') metrics.pointsAfter = result.points;
+    if (typeof result.gain === 'number') metrics.earned = result.gain;
 
     return {
       ok: true,
       message: result.message,
       alreadyDone: result.alreadyDone,
-      metrics: typeof result.points === 'number' ? { pointsAfter: result.points } : undefined,
-      data: typeof result.points === 'number' ? { balance: result.points } : undefined,
+      metrics: Object.keys(metrics).length ? metrics : undefined,
+      data: typeof result.points === 'number' ? { balance: result.points, gain: result.gain } : undefined,
     };
   },
   StokkeTask,
+  RegisterRequiredError,
   __test: { numeric, isTokenError },
 };

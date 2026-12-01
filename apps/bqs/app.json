@@ -15,8 +15,19 @@
       "capabilities": [
         "sign_in"
       ],
-      "description": "code 两步登录、每日打卡、浏览商城任务；接口不返回积分余额；当前暂停，待注册/授权/接口修复",
-      "enabled": false
+      "description": "code 两步登录、每日打卡、浏览商城任务；未绑定手机号时提示一键注册",
+      "enabled": true
+    },
+    {
+      "name": "注册",
+      "filePath": "register.js",
+      "capabilities": [
+        "register"
+      ],
+      "description": "login/phone 绑定手机号完成注册；已用 l 实测成功",
+      "enabled": true
     }
-  ]
+  ],
+  "registrationMode": "one_click",
+  "registrationNote": "注册=微信手机号绑定；一键注册使用 YYB getPhoneAuth 的 encryptedData/iv，已实测成功"
 }

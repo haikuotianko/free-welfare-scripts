@@ -6,7 +6,8 @@
   "description": "名创优品（MINISO）小程序每日签到。接口不返回积分余额。",
   "rootUrls": [
     "https://cdn-storeexpress.miniso.com",
-    "https://api-saas.miniso.com"
+    "https://api-saas.miniso.com",
+    "https://member-center.miniso.com"
   ],
   "scripts": [
     {

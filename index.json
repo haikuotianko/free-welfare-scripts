@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-11-21T03:09:28.841Z",
+  "generated_at": "2026-12-01T01:09:35.400Z",
   "scripts": [],
   "apps": [
     {
@@ -12,7 +12,7 @@
       "icon_url": "",
       "points_name": "积分",
       "category": "",
-      "version": "local-9f54e1f7df8c",
+      "version": "local-0f76f8d57c79",
       "root_urls": [
         "https://msmarket.msx.digitalyili.com"
       ],
@@ -30,6 +30,18 @@
             "sign_in"
           ],
           "enabled": true
+        },
+        {
+          "name": "注册",
+          "file_path": "register.js",
+          "description": "手机号授权 code + registerKey 注册；已用 l 实测成功",
+          "cron": "",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "register"
+          ],
+          "enabled": true
         }
       ],
       "bundle_url": "bundles/aierxinxuan.json"
@@ -43,7 +55,7 @@
       "icon_url": "",
       "points_name": "积分",
       "category": "",
-      "version": "local-3a0ac5f321dc",
+      "version": "local-fa059a8bcbd5",
       "root_urls": [
         "alipay.haliaeetus.cn"
       ],
@@ -62,6 +74,18 @@
             "points"
           ],
           "enabled": false
+        },
+        {
+          "name": "注册",
+          "file_path": "register.js",
+          "description": "使用 YYB 手机号授权注册爱裹账号；已注册时直接返回，可在应用脚本里直接运行测试。",
+          "cron": "",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "register"
+          ],
+          "enabled": true
         }
       ],
       "bundle_url": "bundles/aiguo.json"
@@ -142,7 +166,7 @@
       "icon_url": "",
       "points_name": "积分",
       "category": "",
-      "version": "local-ec9e05e79231",
+      "version": "local-ed5d8cdfd952",
       "root_urls": [
         "https://userone.angelgroup.com.cn"
       ],
@@ -160,6 +184,18 @@
             "sign_in"
           ],
           "enabled": true
+        },
+        {
+          "name": "注册",
+          "file_path": "register.js",
+          "description": "解包接口：手机号授权 code 调用 getWxPhone 绑定手机号；21025 时重新 wxLogin 后重试。",
+          "cron": "",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "register"
+          ],
+          "enabled": true
         }
       ],
       "bundle_url": "bundles/ajier.json"
@@ -173,7 +209,7 @@
       "icon_url": "",
       "points_name": "积分",
       "category": "",
-      "version": "local-63e6cfb988dc",
+      "version": "local-6823f8e75743",
       "root_urls": [
         "api.bckid.com.cn"
       ],
@@ -183,14 +219,26 @@
         {
           "name": "签到",
           "file_path": "sign-in.js",
-          "description": "微信 code 登录 → 查询签到状态 → 签到；会话失效时重登重试一次。",
+          "description": "微信 code 登录 → 查询签到状态 → 签到；未绑定手机号时提示一键注册，会话失效时重登重试一次。",
           "cron": "41 8 * * *",
           "timezone": "Asia/Shanghai",
           "args": "",
           "capabilities": [
             "sign_in"
           ],
-          "enabled": false
+          "enabled": true
+        },
+        {
+          "name": "注册",
+          "file_path": "register.js",
+          "description": "wxMinaBind 绑定手机号完成注册；已用 l 实测成功",
+          "cron": "",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "register"
+          ],
+          "enabled": true
         }
       ],
       "bundle_url": "bundles/babycare.json"
@@ -204,12 +252,33 @@
       "icon_url": "",
       "points_name": "积分",
       "category": "",
-      "version": "local-d21340bc8521",
+      "version": "local-47c035aee958",
       "root_urls": [
         "https://min.51afa.com"
       ],
       "network_notes": "",
-      "env": [],
+      "env": [
+        {
+          "key": "member_type",
+          "secret": false,
+          "description": "会员类型：wholesale拿货 / supplier供货 / seller自穿 / staff其他；留空则弹表单选择"
+        },
+        {
+          "key": "sex",
+          "secret": false,
+          "description": "性别：1男 2女（通用注册资料）"
+        },
+        {
+          "key": "birthday",
+          "secret": false,
+          "description": "生日，格式 YYYY-MM-DD（通用注册资料）"
+        },
+        {
+          "key": "purchaser_type",
+          "secret": false,
+          "description": "经营品类：1服装,2箱包,3配饰"
+        }
+      ],
       "scripts": [
         {
           "name": "签到",
@@ -220,6 +289,18 @@
           "args": "",
           "capabilities": [
             "sign_in"
+          ],
+          "enabled": true
+        },
+        {
+          "name": "注册",
+          "file_path": "register.js",
+          "description": "解包接口：填写会员类型等必填资料 + 手机号授权后调用 register.html 注册。",
+          "cron": "",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "register"
           ],
           "enabled": true
         }
@@ -267,7 +348,7 @@
       "icon_url": "",
       "points_name": "积分",
       "category": "",
-      "version": "local-6afaae666497",
+      "version": "local-2b7a335eb46a",
       "root_urls": [
         "https://breoplus.breo.cn"
       ],
@@ -277,14 +358,26 @@
         {
           "name": "签到",
           "file_path": "sign-in.js",
-          "description": "code 两步登录、每日打卡、浏览商城任务；接口不返回积分余额；当前暂停，待注册/授权/接口修复",
+          "description": "code 两步登录、每日打卡、浏览商城任务；未绑定手机号时提示一键注册",
           "cron": "12 9 * * *",
           "timezone": "Asia/Shanghai",
           "args": "",
           "capabilities": [
             "sign_in"
           ],
-          "enabled": false
+          "enabled": true
+        },
+        {
+          "name": "注册",
+          "file_path": "register.js",
+          "description": "login/phone 绑定手机号完成注册；已用 l 实测成功",
+          "cron": "",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "register"
+          ],
+          "enabled": true
         }
       ],
       "bundle_url": "bundles/bqs.json"
@@ -471,7 +564,7 @@
       "icon_url": "",
       "points_name": "嗦粉币",
       "category": "",
-      "version": "local-c284469d5f91",
+      "version": "local-891916ee9f05",
       "root_urls": [
         "https://cb-bags-slb.weinian.com.cn"
       ],
@@ -502,6 +595,18 @@
             "products"
           ],
           "enabled": true
+        },
+        {
+          "name": "注册",
+          "file_path": "register.js",
+          "description": "提交隐私协议并用 YYB 手机号授权注册臭宝乐园；已注册时直接返回，可在应用脚本里直接运行测试。",
+          "cron": "",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "register"
+          ],
+          "enabled": true
         }
       ],
       "bundle_url": "bundles/choubao.json"
@@ -515,7 +620,7 @@
       "icon_url": "",
       "points_name": "积分",
       "category": "",
-      "version": "local-56dfb4347180",
+      "version": "local-f56225e7a2b0",
       "root_urls": [
         "https://interface.skycolorful.com"
       ],
@@ -532,6 +637,18 @@
           "capabilities": [
             "sign_in",
             "points"
+          ],
+          "enabled": true
+        },
+        {
+          "name": "注册",
+          "file_path": "register.js",
+          "description": "已注册直接返回；未注册时用 YYB 手机号授权 code 完成七彩虹注册。",
+          "cron": "",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "register"
           ],
           "enabled": true
         }
@@ -674,7 +791,7 @@
       "icon_url": "",
       "points_name": "积分",
       "category": "",
-      "version": "local-b818c6bba069",
+      "version": "local-0e0a5a645461",
       "root_urls": [
         "https://smp-api.iyouke.com"
       ],
@@ -693,6 +810,18 @@
             "points"
           ],
           "enabled": true
+        },
+        {
+          "name": "注册",
+          "file_path": "register.js",
+          "description": "已有注册接口：手机号授权后 PUT /user/registerOrBindUser 完成注册。",
+          "cron": "",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "register"
+          ],
+          "enabled": false
         }
       ],
       "bundle_url": "bundles/fafa.json"
@@ -779,7 +908,7 @@
       "icon_url": "",
       "points_name": "积分",
       "category": "",
-      "version": "local-72055b970117",
+      "version": "local-e68566b73506",
       "root_urls": [
         "https://xiaodian.miyatech.com"
       ],
@@ -796,6 +925,18 @@
           "capabilities": [
             "sign_in",
             "points"
+          ],
+          "enabled": true
+        },
+        {
+          "name": "注册",
+          "file_path": "register.js",
+          "description": "已注册直接返回；未注册时用 YYB 手机号授权调用 register-by-phone 注册会员。",
+          "cron": "",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "register"
           ],
           "enabled": true
         }
@@ -867,7 +1008,7 @@
       "icon_url": "",
       "points_name": "积分",
       "category": "",
-      "version": "local-7ba910bec6c0",
+      "version": "local-fd130da28dfb",
       "root_urls": [
         "https://mc.kukahome.com"
       ],
@@ -886,6 +1027,18 @@
             "points"
           ],
           "enabled": true
+        },
+        {
+          "name": "注册",
+          "file_path": "register.js",
+          "description": "顾家注册接口需要设备风控数据（数美/同盾/邦盛），平台侧无法生成，暂不可用。",
+          "cron": "",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "register"
+          ],
+          "enabled": false
         }
       ],
       "bundle_url": "bundles/gujiajiaju.json"
@@ -899,7 +1052,7 @@
       "icon_url": "",
       "points_name": "积分",
       "category": "",
-      "version": "local-1f9c18389746",
+      "version": "local-7fb0899d446d",
       "root_urls": [
         "https://mall-mobile-v6.vecrp.com"
       ],
@@ -918,6 +1071,18 @@
             "points"
           ],
           "enabled": true
+        },
+        {
+          "name": "注册",
+          "file_path": "register.js",
+          "description": "解包接口：手机号授权后调用 wxAppBindPhone 完成入会，再查会员积分确认。",
+          "cron": "",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "register"
+          ],
+          "enabled": false
         }
       ],
       "bundle_url": "bundles/guyu.json"
@@ -1006,7 +1171,7 @@
       "icon_url": "",
       "points_name": "积分",
       "category": "",
-      "version": "local-2420f82a05ca",
+      "version": "local-1291aa432620",
       "root_urls": [
         "https://cmallapi.xkmm.cn",
         "https://cmallwap.xkmm.cn"
@@ -1036,6 +1201,18 @@
           "args": "",
           "capabilities": [
             "products"
+          ],
+          "enabled": true
+        },
+        {
+          "name": "注册",
+          "file_path": "register.js",
+          "description": "已登录直接返回；未登录时使用 YYB 手机号授权完成海天会员注册/登录。",
+          "cron": "",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "register"
           ],
           "enabled": true
         }
@@ -1086,7 +1263,7 @@
       "icon_url": "",
       "points_name": "积分",
       "category": "",
-      "version": "local-5c9664a12239",
+      "version": "local-7a3370e51309",
       "root_urls": [
         "https://msmarket.msx.digitalyili.com"
       ],
@@ -1096,13 +1273,25 @@
         {
           "name": "签到",
           "file_path": "sign-in.js",
-          "description": "登录、查询积分、每日签到并同步积分",
+          "description": "登录、查询积分、每日签到并同步积分；已用 l 实测签到 +10",
           "cron": "48 8 * * *",
           "timezone": "Asia/Shanghai",
           "args": "",
           "capabilities": [
             "sign_in",
             "points"
+          ],
+          "enabled": true
+        },
+        {
+          "name": "注册",
+          "file_path": "register.js",
+          "description": "registerKey + 手机号授权注册；已用 l 实测成功",
+          "cron": "",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "register"
           ],
           "enabled": true
         }
@@ -1118,7 +1307,7 @@
       "icon_url": "",
       "points_name": "电力",
       "category": "",
-      "version": "local-131b07e2cc55",
+      "version": "local-cb6b9497080e",
       "root_urls": [
         "https://gmdevpro.hlzjppgl.cn",
         "https://wxa-tp.ezrpro.com"
@@ -1129,20 +1318,47 @@
           "key": "HLZJ_INVITE_ID",
           "description": "authorized-login 的 invite_user_id（邀请人），可留空",
           "secret": false
+        },
+        {
+          "key": "name",
+          "description": "注册会员姓名，默认微信用户",
+          "secret": false
+        },
+        {
+          "key": "sex",
+          "description": "性别，1 男 / 2 女，默认 1",
+          "secret": false
+        },
+        {
+          "key": "birthday",
+          "description": "生日，YYYY-MM-DD，默认 2000-01-01",
+          "secret": false
         }
       ],
       "scripts": [
         {
           "name": "签到",
           "file_path": "sign-in.js",
-          "description": "code 换 unionId、授权登录、查询签到状态、每日签到并领取今日电力；未注册会员时提示人工注册，当前暂停启用",
+          "description": "code 换 unionId、授权登录、查询签到状态、每日签到并领取今日电力；未注册会员时提示一键注册",
           "cron": "20 8 * * *",
           "timezone": "Asia/Shanghai",
           "args": "",
           "capabilities": [
             "sign_in"
           ],
-          "enabled": false
+          "enabled": true
+        },
+        {
+          "name": "注册",
+          "file_path": "register.js",
+          "description": "GetDecryptMobile + WxaRegister 注册会员；已用 l 实测成功",
+          "cron": "",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "register"
+          ],
+          "enabled": true
         }
       ],
       "bundle_url": "bundles/hlzj.json"
@@ -1300,7 +1516,7 @@
       "icon_url": "",
       "points_name": "积分",
       "category": "",
-      "version": "local-dfd5f756027a",
+      "version": "local-82efcdc37349",
       "root_urls": [
         "https://api-mp.jdbchina.com"
       ],
@@ -1316,6 +1532,18 @@
           "args": "",
           "capabilities": [
             "sign_in"
+          ],
+          "enabled": true
+        },
+        {
+          "name": "注册",
+          "file_path": "register.js",
+          "description": "已注册会员直接返回；未注册时用 YYB 手机号授权 code 换 check_id 并注册加多宝Club 会员。",
+          "cron": "",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "register"
           ],
           "enabled": true
         }
@@ -1729,7 +1957,7 @@
       "icon_url": "",
       "points_name": "积分",
       "category": "",
-      "version": "local-5ef1a38992d0",
+      "version": "local-56f2ea826069",
       "root_urls": [
         "https://mpb.jingjiu.com"
       ],
@@ -1739,13 +1967,25 @@
         {
           "name": "签到",
           "file_path": "sign-in.js",
-          "description": "静默登录、查询签到状态、每日签到并同步积分；服务端要求先完善个人信息，当前暂停",
+          "description": "静默登录、查询签到状态、每日签到并同步积分；未完善资料时走手机号授权注册",
           "cron": "43 8 * * *",
           "timezone": "Asia/Shanghai",
           "args": "",
           "capabilities": [
             "sign_in",
             "points"
+          ],
+          "enabled": true
+        },
+        {
+          "name": "注册",
+          "file_path": "register.js",
+          "description": "解包接口：手机号授权 code 调用 mobileUpdateByCode 绑定手机号；仍提示 -1000 时补默认资料（生日 2000-01-01、性别男）。",
+          "cron": "",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "register"
           ],
           "enabled": true
         }
@@ -1761,10 +2001,11 @@
       "icon_url": "",
       "points_name": "积分",
       "category": "",
-      "version": "local-45f5d841897a",
+      "version": "local-686eb72b1cfa",
       "root_urls": [
         "https://cdn-storeexpress.miniso.com",
-        "https://api-saas.miniso.com"
+        "https://api-saas.miniso.com",
+        "https://member-center.miniso.com"
       ],
       "network_notes": "",
       "env": [],
@@ -1793,7 +2034,7 @@
       "icon_url": "",
       "points_name": "积分",
       "category": "",
-      "version": "local-1377a7fbdf2b",
+      "version": "local-4e363cd4f58e",
       "root_urls": [
         "https://cdp.myfoodiepet.com"
       ],
@@ -1812,6 +2053,18 @@
             "points"
           ],
           "enabled": true
+        },
+        {
+          "name": "注册",
+          "file_path": "register.js",
+          "description": "解包接口：authorizeV2 登录后调用 mobilePhoneV4 绑定手机号并校验会员。",
+          "cron": "",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "register"
+          ],
+          "enabled": false
         },
         {
           "name": "积分商品",
@@ -1869,7 +2122,7 @@
       "icon_url": "",
       "points_name": "积分",
       "category": "",
-      "version": "local-35b3d74b401b",
+      "version": "local-359da63e02d4",
       "root_urls": [
         "https://www.rewards.mobil.com.cn"
       ],
@@ -1885,6 +2138,18 @@
           "args": "",
           "capabilities": [
             "sign_in"
+          ],
+          "enabled": false
+        },
+        {
+          "name": "注册",
+          "file_path": "register.js",
+          "description": "解包接口：商城登录后调用 api/phone/binding 绑定手机号，再提交 update-info 完善 ULP 会员资料。",
+          "cron": "",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "register"
           ],
           "enabled": false
         }
@@ -2052,7 +2317,7 @@
       "icon_url": "",
       "points_name": "积分",
       "category": "",
-      "version": "local-48e86a81eeed",
+      "version": "local-00010a125ce1",
       "root_urls": [
         "https://m.pailifan.com"
       ],
@@ -2069,6 +2334,18 @@
           "capabilities": [
             "sign_in",
             "points"
+          ],
+          "enabled": true
+        },
+        {
+          "name": "注册",
+          "file_path": "register.js",
+          "description": "已注册直接返回；未注册时使用 YYB 手机号授权注册纳爱斯会员（默认昵称「微信用户」、性别未知）。",
+          "cron": "",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "register"
           ],
           "enabled": true
         }
@@ -2302,7 +2579,7 @@
       "icon_url": "",
       "points_name": "积分",
       "category": "",
-      "version": "local-1dead6f2b95f",
+      "version": "local-d30559e660b4",
       "root_urls": [
         "https://vip.qiaqiafood.com",
         "https://qq-tasting-hall.qiaqiafood.com"
@@ -2334,6 +2611,18 @@
             "products"
           ],
           "enabled": true
+        },
+        {
+          "name": "注册",
+          "file_path": "register.js",
+          "description": "已注册直接返回；未注册时用 YYB 手机号授权更新 upms 账号并注册洽洽会员。",
+          "cron": "",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "register"
+          ],
+          "enabled": true
         }
       ],
       "bundle_url": "bundles/qqhyjlb.json"
@@ -2347,7 +2636,7 @@
       "icon_url": "",
       "points_name": "积分",
       "category": "",
-      "version": "local-f29da0f504d4",
+      "version": "local-af343c7cb363",
       "root_urls": [
         "https://taotaoka.languoyun.cn"
       ],
@@ -2357,7 +2646,7 @@
         {
           "name": "签到",
           "file_path": "sign-in.js",
-          "description": "登录、查询会员资料、每日签到并同步积分；登录接口返回请求参数错误，当前暂停",
+          "description": "登录、查询会员资料、每日签到并同步积分；登录即自动注册，已用 l 实测签到 +10 分",
           "cron": "26 8 * * *",
           "timezone": "Asia/Shanghai",
           "args": "",
@@ -2365,7 +2654,7 @@
             "sign_in",
             "points"
           ],
-          "enabled": false
+          "enabled": true
         }
       ],
       "bundle_url": "bundles/qutaoka.json"
@@ -2411,7 +2700,7 @@
       "icon_url": "",
       "points_name": "积分",
       "category": "",
-      "version": "local-e88b6e3076cc",
+      "version": "local-7be1ef9cd080",
       "root_urls": [
         "https://aio.myroki.com"
       ],
@@ -2430,30 +2719,55 @@
             "points"
           ],
           "enabled": true
+        },
+        {
+          "name": "注册",
+          "file_path": "register.js",
+          "description": "已绑定手机号直接返回；未绑定时用 YYB 手机号授权 code 调用 wx-bind-phone 注册会员。",
+          "cron": "",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "register"
+          ],
+          "enabled": true
         }
       ],
       "bundle_url": "bundles/roki.json"
     },
     {
       "key": "rrk",
-      "name": "红人库",
-      "appId": "wx44356198837c0121",
+      "name": "红人通告",
+      "appId": "wxf906d2ade27aaf00",
       "platform": "wechat_miniprogram",
-      "description": "红人库（微盟 OneCRM）小程序每日签到",
+      "description": "红人通告（微信小程序）每日签到，签到得金币；支持手机号授权注册并补齐必填资料。",
       "icon_url": "",
-      "points_name": "积分",
+      "points_name": "金币",
       "category": "",
-      "version": "local-aab918c00327",
+      "version": "local-cda9bcd20e92",
       "root_urls": [
-        "https://xapi.weimob.com"
+        "https://api.hongren.cc",
+        "https://imgs.hongren.cc"
       ],
-      "network_notes": "",
+      "network_notes": "新包 wxf906d2ade27aaf00（红人通告），接口 api.hongren.cc；手机号授权注册 + 每日签到已实测。",
       "env": [],
       "scripts": [
         {
+          "name": "注册",
+          "file_path": "register.js",
+          "description": "手机号授权绑定手机号，补齐必填资料完成红人通告注册；已用 l 实测成功",
+          "cron": "",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "register"
+          ],
+          "enabled": true
+        },
+        {
           "name": "签到",
           "file_path": "sign-in.js",
-          "description": "code 登录微盟 OneCRM，查询签到状态、每日签到并同步可用积分；商户当前无在用的签到实例，当前暂停",
+          "description": "code 登录红人通告，查询签到状态并每日签到，同步金币余额",
           "cron": "34 10 * * *",
           "timezone": "Asia/Shanghai",
           "args": "",
@@ -2461,7 +2775,7 @@
             "sign_in",
             "points"
           ],
-          "enabled": false
+          "enabled": true
         }
       ],
       "bundle_url": "bundles/rrk.json"
@@ -2642,7 +2956,7 @@
       "icon_url": "",
       "points_name": "积分",
       "category": "",
-      "version": "local-3e53065b2f26",
+      "version": "local-999183be11c3",
       "root_urls": [
         "https://mini.isanme.cn"
       ],
@@ -2658,13 +2972,25 @@
         {
           "name": "签到",
           "file_path": "sign-in.js",
-          "description": "新版上美广场：code 登录、查询本月签到、每日签到；当前账号已签到",
+          "description": "新版上美广场：code 登录、查询本月签到、每日签到；已用 l 实测签到成功",
           "cron": "20 9,21 * * *",
           "timezone": "Asia/Shanghai",
           "args": "",
           "capabilities": [
             "sign_in",
             "points"
+          ],
+          "enabled": true
+        },
+        {
+          "name": "注册",
+          "file_path": "register.js",
+          "description": "getBaseInfo + getPhoneInfo 绑定手机号完成注册；已用 l 实测成功",
+          "cron": "",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "register"
           ],
           "enabled": true
         }
@@ -2676,11 +3002,11 @@
       "name": "stokke",
       "appId": "wxe232c36aaca3dc1a",
       "platform": "wechat_miniprogram",
-      "description": "stokke 小程序每周签到",
+      "description": "stokke 小程序每日签到",
       "icon_url": "",
       "points_name": "积分",
       "category": "",
-      "version": "local-24159178c652",
+      "version": "local-98fd81b282f0",
       "root_urls": [
         "https://www.stokkeshop.cn"
       ],
@@ -2690,15 +3016,27 @@
         {
           "name": "签到",
           "file_path": "sign-in.js",
-          "description": "code 登录、会员积分、每周签到；当前暂停，待注册/授权/接口修复",
-          "cron": "30 9 * * 1",
+          "description": "code 登录、会员积分、每日签到；未绑定手机号时提示一键注册，已用 l 实测 +10",
+          "cron": "30 9 * * *",
           "timezone": "Asia/Shanghai",
           "args": "",
           "capabilities": [
             "sign_in",
             "points"
           ],
-          "enabled": false
+          "enabled": true
+        },
+        {
+          "name": "注册",
+          "file_path": "register.js",
+          "description": "手机号解密 + user/init 创建会员；已用 l 实测成功",
+          "cron": "",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "register"
+          ],
+          "enabled": true
         }
       ],
       "bundle_url": "bundles/stokke.json"
@@ -2736,34 +3074,94 @@
     },
     {
       "key": "szgc",
-      "name": "深圳春茧未来荟",
-      "appId": "wx6b10d95e92283e1c",
+      "name": "未来荟",
+      "appId": "wx020209beec4251e0",
       "platform": "wechat_miniprogram",
-      "description": "深圳春茧未来荟（深圳体育湾春茧）ABP 会员小程序每日签到",
+      "description": "未来荟（华润文体）会员每日签到；当前商户签到任务系统下线，脚本保留新包接口并明确上报关闭状态。",
       "icon_url": "",
       "points_name": "积分",
       "category": "",
-      "version": "local-c95098e7fc1a",
+      "version": "local-bd799cde3cac",
       "root_urls": [
-        "https://program.springcocoon.com"
+        "https://program.springcocoon.com",
+        "https://wlhmobile.crland.com.cn",
+        "https://uba-data.crland.com.cn",
+        "https://fdsaas-img.hulasports.com"
       ],
-      "network_notes": "目标服务器要求旧版 TLS 重协商（SSL_OP_LEGACY_SERVER_CONNECT + SECLEVEL=1），平台 fetch 目前会握手失败，脚本保持停用。",
+      "network_notes": "新包 wx020209beec4251e0（未来荟，crland/hulasports）；签到接口当前返回“签到任务系统下线优化升级中，签到功能暂时关闭”。",
       "env": [],
       "scripts": [
         {
+          "name": "注册",
+          "file_path": "register.js",
+          "description": "手机号授权 code 登录并校验会员手机号；实测返回手机号不一致，已停用",
+          "cron": "",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "register"
+          ],
+          "enabled": false
+        },
+        {
           "name": "签到",
           "file_path": "sign-in.js",
-          "description": "Cookie 会话微信登录、获取 XSRF、每日签到",
+          "description": "微信访客登录、查询会员/签到任务；商户当前关闭签到，脚本会明确上报关闭状态",
           "cron": "40 8 * * *",
           "timezone": "Asia/Shanghai",
           "args": "",
           "capabilities": [
-            "sign_in"
+            "sign_in",
+            "points"
           ],
           "enabled": false
         }
       ],
       "bundle_url": "bundles/szgc.json"
+    },
+    {
+      "key": "tastien",
+      "name": "塔斯汀",
+      "appId": "wx557473f23153a429",
+      "platform": "wechat_miniprogram",
+      "description": "塔斯汀点餐小程序每日签到，签到得积分和优惠券。",
+      "icon_url": "",
+      "points_name": "积分",
+      "category": "",
+      "version": "local-dfffe4e0c842",
+      "root_urls": [
+        "https://sss-web.tastientech.com"
+      ],
+      "network_notes": "",
+      "env": [],
+      "scripts": [
+        {
+          "name": "签到",
+          "file_path": "sign-in.js",
+          "description": "登录 → 读取会员 → 解析签到活动 → 签到 → 同步积分。",
+          "cron": "10 8 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "sign_in",
+            "points"
+          ],
+          "enabled": true
+        },
+        {
+          "name": "注册",
+          "file_path": "register.js",
+          "description": "一键登录 + YYB 手机号授权注册塔斯汀会员；已注册时直接返回。",
+          "cron": "",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "register"
+          ],
+          "enabled": true
+        }
+      ],
+      "bundle_url": "bundles/tastien.json"
     },
     {
       "key": "tclx_lc",
@@ -2839,7 +3237,7 @@
       "icon_url": "",
       "points_name": "积分",
       "category": "",
-      "version": "local-3b8e1dd76073",
+      "version": "local-cbc41893514f",
       "root_urls": [
         "https://mall-mobile-v6.vecrp.com"
       ],
@@ -2856,6 +3254,18 @@
           "capabilities": [
             "sign_in",
             "points"
+          ],
+          "enabled": true
+        },
+        {
+          "name": "注册",
+          "file_path": "register.js",
+          "description": "已入会直接返回；未入会时用 YYB 手机号授权调用 /wxAppBindPhone 入会。",
+          "cron": "",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "register"
           ],
           "enabled": true
         }
@@ -2945,7 +3355,7 @@
       "icon_url": "",
       "points_name": "积分",
       "category": "",
-      "version": "local-6e0323197b49",
+      "version": "local-2a6ef6ba6472",
       "root_urls": [
         "https://tslmember-crm.tslj.com.cn"
       ],
@@ -2962,6 +3372,18 @@
           "capabilities": [
             "sign_in",
             "points"
+          ],
+          "enabled": true
+        },
+        {
+          "name": "注册",
+          "file_path": "register.js",
+          "description": "已注册直接返回；未注册时用 YYB 手机号授权调用 /api/user/decryptMobile 注册谢瑞麟会员。",
+          "cron": "",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "register"
           ],
           "enabled": true
         }
@@ -3240,39 +3662,38 @@
     {
       "key": "wx_midea",
       "name": "美的会员",
-      "appId": "wx03925a39ca94b161",
+      "appId": "wx49a622805968d156",
       "platform": "wechat_miniprogram",
-      "description": "美的会员 Cookie 签到（无微信登录接口，需在环境变量配置 Cookie 和 ucAccessToken）",
+      "description": "美的会员（美的Midea 小程序）微信登录/手机号注册，查询 VipScore 并尝试每日签到；签到接口当前返回 D7010，签到脚本暂不启用。",
       "icon_url": "",
       "points_name": "积分",
       "category": "",
-      "version": "local-795af936a857",
+      "version": "local-440f5ca16133",
       "root_urls": [
-        "https://mvip.midea.cn"
+        "https://mcsp.midea.com",
+        "https://mvip.midea.cn",
+        "https://mcsp-api.midea.com",
+        "https://mapi.midea.com"
       ],
-      "network_notes": "",
-      "env": [
-        {
-          "key": "WX_MIDEA_ACCOUNTS",
-          "secret": true,
-          "description": "多账号 JSON 对象：key 为账号 ID/备注名/yybRef，value 为 \"uid=...;sukey=...#ucAccessToken\""
-        },
-        {
-          "key": "WX_MIDEA_COOKIE",
-          "secret": true,
-          "description": "单账号 Cookie；未配置 WX_MIDEA_ACCOUNTS 时使用"
-        },
-        {
-          "key": "WX_MIDEA_UC_ACCESS_TOKEN",
-          "secret": true,
-          "description": "单账号 ucAccessToken；未配置 WX_MIDEA_ACCOUNTS 时使用"
-        }
-      ],
+      "network_notes": "新包 wx49a622805968d156（美的Midea）；登录 mcsp.midea.com，会员信息/签到 mvip.midea.cn。手机号注册已实测，签到接口返回 D7010。",
+      "env": [],
       "scripts": [
+        {
+          "name": "注册",
+          "file_path": "register.js",
+          "description": "微信手机号授权注册/登录，换取商城 uid/sukey 并校验手机号；已用 l 实测成功",
+          "cron": "",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "register"
+          ],
+          "enabled": true
+        },
         {
           "name": "签到",
           "file_path": "sign-in.js",
-          "description": "使用账号 Cookie 调用每日积分签到和互动营销签到，并同步 VipGrow 积分",
+          "description": "微信登录后查询 VipScore 并调用每日签到；接口当前返回 D7010，暂不启用",
           "cron": "27 19 * * *",
           "timezone": "Asia/Shanghai",
           "args": "",
@@ -3359,7 +3780,7 @@
       "icon_url": "",
       "points_name": "积分",
       "category": "",
-      "version": "local-e52968df0da2",
+      "version": "local-24a9adbb07a3",
       "root_urls": [
         "https://passport.ctrip.com",
         "https://m.ctrip.com"
@@ -3370,13 +3791,25 @@
         {
           "name": "签到",
           "file_path": "sign-in.js",
-          "description": "微信 code 经 PASSPORT gateway 换 cticket，查询签到状态并签到；携程运行态校验可能拦截写接口",
+          "description": "微信 code 经 PASSPORT gateway 换 cticket，查询签到状态并签到；未注册时提示一键注册。",
           "cron": "24 7,19 * * *",
           "timezone": "Asia/Shanghai",
           "args": "",
           "capabilities": [
             "sign_in",
             "points"
+          ],
+          "enabled": true
+        },
+        {
+          "name": "注册",
+          "file_path": "register.js",
+          "description": "mobileAuthenticate + userRegisterByToken 注册携程会员；已用 l 实测成功",
+          "cron": "",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "register"
           ],
           "enabled": true
         }
@@ -3546,15 +3979,17 @@
     {
       "key": "ykb_all",
       "name": "盈客宝电玩",
-      "appId": "wxf133aa0a4f191ffc",
+      "appId": "wx973abe16617bcb41",
       "platform": "wechat_miniprogram",
       "description": "盈客宝电玩（青龙 ykb_all 中的爱游乐东方门店）会员签到、积分与签到任务",
       "icon_url": "",
       "points_name": "积分",
       "category": "",
-      "version": "local-c2f0d23cfbda",
+      "version": "local-4b35663aa2bc",
       "root_urls": [
-        "https://pw.gzych.vip"
+        "https://pw.gzych.vip",
+        "https://res.gzych.net",
+        "https://ych-yingkebao.obs.cn-east-3.myhuaweicloud.com"
       ],
       "network_notes": "",
       "env": [
@@ -3680,7 +4115,7 @@
       "icon_url": "",
       "points_name": "能量",
       "category": "",
-      "version": "local-0c3f73a58b92",
+      "version": "local-ee72a10796a5",
       "root_urls": [
         "https://warhorsechina.cojoy.com.cn"
       ],
@@ -3711,6 +4146,18 @@
             "products"
           ],
           "enabled": true
+        },
+        {
+          "name": "注册",
+          "file_path": "register.js",
+          "description": "已完善资料直接返回；未完善时用 YYB 手机号授权登录并保存资料，默认生日 2000-01-01、性别男。",
+          "cron": "",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "register"
+          ],
+          "enabled": true
         }
       ],
       "bundle_url": "bundles/zhanma.json"
@@ -3724,7 +4171,7 @@
       "icon_url": "",
       "points_name": "积分",
       "category": "",
-      "version": "local-4fff9e63bd66",
+      "version": "local-ee427cad05fd",
       "root_urls": [
         "https://wx-center.zippo.com.cn"
       ],
@@ -3734,12 +4181,24 @@
         {
           "name": "签到",
           "file_path": "sign-in.js",
-          "description": "微信 code 静默登录、读取会员资料并每日签到，缓存 token 失效自动重登。",
+          "description": "微信 code 静默登录、读取会员资料并每日签到，缓存 token 失效自动重登；未绑定手机号时提示一键注册。",
           "cron": "44 8 * * *",
           "timezone": "Asia/Shanghai",
           "args": "",
           "capabilities": [
             "sign_in"
+          ],
+          "enabled": true
+        },
+        {
+          "name": "注册",
+          "file_path": "register.js",
+          "description": "手机号授权 + register_member 注册会员；已用 l 实测成功",
+          "cron": "",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "register"
           ],
           "enabled": true
         }

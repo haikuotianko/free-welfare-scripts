@@ -1,0 +1,35 @@
+{
+  "key": "tastien",
+  "name": "塔斯汀",
+  "appId": "wx557473f23153a429",
+  "pointsName": "积分",
+  "description": "塔斯汀点餐小程序每日签到，签到得积分和优惠券。",
+  "rootUrls": [
+    "https://sss-web.tastientech.com"
+  ],
+  "scripts": [
+    {
+      "name": "签到",
+      "filePath": "sign-in.js",
+      "cron": "10 8 * * *",
+      "capabilities": [
+        "sign_in",
+        "points"
+      ],
+      "description": "登录 → 读取会员 → 解析签到活动 → 签到 → 同步积分。",
+      "enabled": true
+    },
+    {
+      "name": "注册",
+      "filePath": "register.js",
+      "cron": "",
+      "capabilities": [
+        "register"
+      ],
+      "description": "一键登录 + YYB 手机号授权注册塔斯汀会员；已注册时直接返回。",
+      "enabled": true
+    }
+  ],
+  "registrationMode": "one_click",
+  "registrationNote": "注册独立为「注册」脚本，使用 YYB 手机号授权 encryptedData/iv 完成绑定"
+}

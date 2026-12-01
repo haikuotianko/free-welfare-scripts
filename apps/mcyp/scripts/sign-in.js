@@ -149,7 +149,7 @@ class McypTask {
     await this.a.cacheDelete(CACHE_KEY);
   }
 
-  async login() {
+  async loginRaw() {
     const code = await this.a.getCode({ appId: MINI_APP_ID });
     const time = Date.now().toString();
     const nonce = genNonce(LOGIN_NONCE_CHARS);
@@ -193,7 +193,11 @@ class McypTask {
       throw new ApiError('登录请求失败：' + (error.message || error));
     }
 
-    const body = response.data && typeof response.data === 'object' ? response.data : {};
+    return response.data && typeof response.data === 'object' ? response.data : {};
+  }
+
+  async login() {
+    const body = await this.loginRaw();
     if (Number(body.code) === 200 && body.data && body.data.skey) {
       const data = body.data;
       this.skey = String(data.skey);
@@ -206,11 +210,11 @@ class McypTask {
       return;
     }
 
-    const message = body.message || body.msg || short(response.data);
+    const message = body.message || body.msg || short(body);
     if (Number(body.code) !== 200 && /注册|未激活|会员|绑定|授权/.test(String(message))) {
       throw new RegistrationError(message, { action: 'register', step: 'login', code: body.code });
     }
-    throw new ApiError('登录失败：' + message, body.code, response.status);
+    throw new ApiError('登录失败：' + message, body.code, 200);
   }
 
   bizHeaders() {
@@ -437,5 +441,8 @@ module.exports = {
     };
   },
   McypTask,
+  RegistrationError,
+  SessionExpiredError,
+  ApiError,
   __test: { aesEncryptHex, genNonce, md5Upper, numeric },
 };

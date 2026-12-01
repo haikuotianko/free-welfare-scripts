@@ -336,5 +336,7 @@ module.exports = {
     };
   },
   FafaTask,
+  SessionExpiredError,
+  ApiError,
   __test: { normalizeAuthorization, formatDate, isTokenError },
 };

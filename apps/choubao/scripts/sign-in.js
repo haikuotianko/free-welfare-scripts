@@ -6,8 +6,8 @@
  * 迁移自青龙脚本 choubao.js，并对照解包 pages/signIn/signIn.js：
  *   - code 换 apiToken，Authorization 头按小程序写法为 "Bearer" + token（无空格）
  *   - getMemberUser / checkSignNum / daySign 接口与请求体保持不变
- *   - 签到前按小程序逻辑检查 agreeOn + 手机号；未注册时提示一键注册
- *   - 注册 = POST bindPhoneNumber（手机号授权 code）+ POST agreeOn（未同意时）
+ *   - 签到前按小程序逻辑检查 agreeOn + 手机号；未注册时提示运行「注册」脚本
+ *   - 注册逻辑已独立到 register.js
  *   - 签到成功 data 为本次获得的嗦粉币
  */
 
@@ -95,29 +95,6 @@ function shanghaiDateString(value) {
 function isSignedToday(lastSignTime) {
   const signed = shanghaiDateString(lastSignTime);
   return Boolean(signed) && signed === shanghaiDateString(new Date());
-}
-
-/** 从 YYB 手机号授权结果里取手机号 code（不要拿手机号当 code）。 */
-function phoneCodeOf(auth) {
-  if (!auth) return '';
-  let source = auth;
-  if (typeof auth.data === 'string') {
-    try {
-      const parsed = JSON.parse(auth.data);
-      if (parsed && typeof parsed === 'object') source = { ...auth, ...parsed };
-    } catch (error) {
-      // 忽略，继续用顶层字段。
-    }
-  } else if (auth.data && typeof auth.data === 'object') {
-    source = { ...auth, ...auth.data };
-  }
-  return firstString(
-    source.code,
-    source.authCode,
-    source.phoneCode,
-    source.result && source.result.code,
-    source.result && source.result.authCode,
-  );
 }
 
 class ChoubaoTask {
@@ -247,94 +224,12 @@ class ChoubaoTask {
     }
   }
 
-  async register() {
-    const ctx = this.a.ctx;
-    let user = await this.getUser();
-
-    // 小程序点击“同意并签到”时会调用 agreeOn，返回新的 apiToken。
-    if (!user.agreeOn) {
-      let data;
-      try {
-        data = await this.request('/wnuser/v1/memberUser/agreeOn');
-      } catch (error) {
-        if (error instanceof SessionExpiredError) throw error;
-        throw ctx.manualRequired('臭宝乐园隐私协议提交失败：' + (error.message || error), {
-          details: { action: 'register' },
-        });
-      }
-      const token = normalizeToken(
-        typeof data === 'string' ? data : data && (data.tokenValue || data.token),
-      );
-      if (token) {
-        this.token = token;
-        await this.saveCache();
-      }
-      user = await this.getUser();
-    }
-
-    if (user.mobile && !user.mobileLogoffStatus) return;
-    if (!user.agreeOn) {
-      throw ctx.manualRequired('臭宝乐园隐私协议未生效，请在小程序内手动同意后重试', {
-        details: { action: 'register' },
-      });
-    }
-
-    let auth = null;
-    try {
-      auth = await ctx.yyb.getPhoneAuth({ appId: MINI_APP_ID });
-    } catch (error) {
-      throw ctx.manualRequired('获取手机号授权失败：' + (error.message || error), {
-        details: { action: 'register' },
-      });
-    }
-    const phoneCode = phoneCodeOf(auth);
-    if (!phoneCode) {
-      throw ctx.manualRequired('未取到手机号授权 code，无法完成臭宝乐园注册', {
-        details: { action: 'register' },
-      });
-    }
-
-    let data;
-    try {
-      data = await this.request('/wnuser/v1/memberUser/bindPhoneNumber', {
-        body: { phoneCode },
-      });
-    } catch (error) {
-      if (error instanceof SessionExpiredError) throw error;
-      throw ctx.manualRequired('臭宝乐园手机号绑定失败：' + (error.message || error), {
-        details: { action: 'register' },
-      });
-    }
-    const token = normalizeToken(data && (data.tokenValue || data.token));
-    if (token) {
-      this.token = token;
-      await this.saveCache();
-    }
-
-    user = await this.getUser();
-    if (!isRegistered(user)) {
-      throw ctx.manualRequired('手机号绑定后仍未完成注册，请先在小程序内手动登录一次', {
-        details: { action: 'register' },
-      });
-    }
-    ctx.log.info('注册/手机号绑定成功');
-  }
-
   async ensureRegistered(user) {
     const current = user || (await this.getUser());
     if (isRegistered(current)) return current;
 
-    const action = this.a.ctx.input && typeof this.a.ctx.input.action === 'string'
-      ? this.a.ctx.input.action
-      : '';
-    if (action === 'register') {
-      await this.register();
-      const latest = await this.getUser();
-      if (isRegistered(latest)) return latest;
-    }
-
     throw this.a.ctx.manualRequired(
-      '账号未完成臭宝乐园注册（需要同意协议并授权手机号），请点击一键注册',
+      '账号未完成臭宝乐园注册（需要同意协议并授权手机号），请运行「注册」脚本',
       { details: { action: 'register' } },
     );
   }
@@ -465,7 +360,6 @@ module.exports = {
     isRegistered,
     isSignedToday,
     parseServerTime,
-    phoneCodeOf,
     normalizeToken,
   },
 };

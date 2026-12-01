@@ -18,8 +18,18 @@
       ],
       "description": "登录、查询签到活动、签到并同步积分（sha1 签名）",
       "enabled": true
+    },
+    {
+      "name": "注册",
+      "filePath": "register.js",
+      "cron": "",
+      "capabilities": [
+        "register"
+      ],
+      "description": "解包接口：手机号授权后调用 wxAppBindPhone 完成入会，再查会员积分确认。",
+      "enabled": false
     }
   ],
   "registrationMode": "manual",
-  "registrationNote": "需手动注册：注册时勾选注册协议；当前微信账号已注册并签到验证成功"
+  "registrationNote": "手机号入会接口返回授权失败，待排查；注册脚本已保留但暂不启用"
 }

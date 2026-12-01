@@ -3,7 +3,7 @@
   "name": "stokke",
   "appId": "wxe232c36aaca3dc1a",
   "pointsName": "积分",
-  "description": "stokke 小程序每周签到",
+  "description": "stokke 小程序每日签到",
   "rootUrls": [
     "https://www.stokkeshop.cn"
   ],
@@ -11,13 +11,24 @@
     {
       "name": "签到",
       "filePath": "sign-in.js",
-      "cron": "30 9 * * 1",
+      "cron": "30 9 * * *",
       "capabilities": [
         "sign_in",
         "points"
       ],
-      "description": "code 登录、会员积分、每周签到；当前暂停，待注册/授权/接口修复",
-      "enabled": false
+      "description": "code 登录、会员积分、每日签到；未绑定手机号时提示一键注册，已用 l 实测 +10",
+      "enabled": true
+    },
+    {
+      "name": "注册",
+      "filePath": "register.js",
+      "capabilities": [
+        "register"
+      ],
+      "description": "手机号解密 + user/init 创建会员；已用 l 实测成功",
+      "enabled": true
     }
-  ]
+  ],
+  "registrationMode": "one_click",
+  "registrationNote": "注册=微信手机号授权 + 昵称/头像创建会员；已实测成功"
 }

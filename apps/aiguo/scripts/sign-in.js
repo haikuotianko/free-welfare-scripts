@@ -17,7 +17,6 @@ const MINI_APP_ID = 'wx4ff260333d3c5ddd';
 const BASE_URL = 'https://alipay.haliaeetus.cn';
 const TIME_PATH = '/fuli/currentTime';
 const LOGIN_PATH = '/recy/api/user/identityIdByAuthCode';
-const REGISTER_PATH = '/recy/api/user/registerCellphoneAuthCode';
 const STATUS_PATH = '/fuli/api/fuli/signedInfo';
 const SIGN_PATH = '/fuli/api/fuli/signed';
 const ACCOUNT_PATH = '/fuli/api/jf/account';
@@ -109,14 +108,6 @@ class NotRegisteredError extends Error {
   }
 }
 
-/** 自动注册失败，保留可展示的详情。 */
-class RegistrationError extends Error {
-  constructor(message, details) {
-    super(message);
-    this.details = details;
-  }
-}
-
 class AiguoTask {
   constructor(adapter) {
     this.a = adapter;
@@ -201,71 +192,6 @@ class AiguoTask {
     this.a.ctx.log.info('登录成功');
   }
 
-  /** 用微信手机号授权 code 自动注册并换取 token。 */
-  async register(loginData) {
-    let phoneAuth;
-    try {
-      phoneAuth = await this.a.ctx.yyb.getPhoneAuth({ appId: MINI_APP_ID });
-    } catch (error) {
-      throw new RegistrationError(
-        '获取手机号授权失败：' + (error && error.message ? error.message : String(error)),
-        { step: 'getPhoneAuth', message: error && error.message ? error.message : String(error) },
-      );
-    }
-
-    const authCode = String(
-      (phoneAuth && (phoneAuth.code || phoneAuth.authCode)) || '',
-    ).trim();
-    if (!authCode) {
-      throw new RegistrationError('YYB 未返回手机号授权 code，无法自动注册', {
-        step: 'getPhoneAuth',
-        resultKeys: phoneAuth && typeof phoneAuth === 'object' ? Object.keys(phoneAuth) : [],
-      });
-    }
-
-    const timestamp = await this.request(TIME_PATH, { raw: true });
-    if (!/^\d{10,}$/.test(String(timestamp))) {
-      throw new RegistrationError('注册时间戳无效', {
-        step: 'currentTime',
-        value: String(timestamp).slice(0, 80),
-      });
-    }
-
-    const data = {
-      authCode,
-      wxOpenId: loginData.identityId,
-      viteIds: '',
-      scence: '',
-      unionId: loginData.unionId || '',
-    };
-    const body = { data, m: timestamp, s: signPayload(timestamp, data) };
-    const result = await this.request(REGISTER_PATH, { method: 'POST', body });
-
-    if (!isOk(result)) {
-      throw new RegistrationError('自动注册失败：' + messageOf(result), {
-        step: 'register',
-        status: result && result.status,
-        message: messageOf(result),
-      });
-    }
-
-    const token = String((result.data && result.data.token) || '').trim();
-    if (!token) {
-      throw new RegistrationError('注册接口未返回 token', {
-        step: 'register',
-        status: result && result.status,
-      });
-    }
-
-    this.token = token;
-    await this.a.cacheSet(
-      'auth',
-      { token, updatedAt: new Date().toISOString() },
-      7 * 86400,
-    );
-    this.a.ctx.log.info('自动注册成功，已获取 token');
-  }
-
   /** 读取签到状态；没有权限时返回 null。 */
   async queryStatus(verbose) {
     const result = await this.request(STATUS_PATH, { token: this.token });
@@ -320,7 +246,7 @@ class AiguoTask {
   }
 
   /** 优先用缓存 token；失效时重新登录。 */
-  async run(action) {
+  async run() {
     const cache = await this.a.cacheGet('auth', {});
     if (cache && cache.token) {
       this.token = String(cache.token);
@@ -332,21 +258,6 @@ class AiguoTask {
       }
     }
 
-    if (action === 'register') {
-      if (!this.token) {
-        try {
-          await this.login();
-        } catch (error) {
-          if (!(error instanceof NotRegisteredError)) throw error;
-          this.a.ctx.log.info('用户点击一键注册，开始手机号授权注册');
-          await this.register(error.loginData);
-        }
-      } else {
-        return { ok: true, message: '账号已注册，无需重复注册' };
-      }
-      return this.sign();
-    }
-
     if (!this.token) await this.login();
     return this.sign();
   }
@@ -356,15 +267,14 @@ module.exports = {
   async run(ctx) {
     const adapter = createLegacyAdapter(ctx);
     const task = new AiguoTask(adapter);
-    const action = ctx.input && typeof ctx.input.action === 'string' ? ctx.input.action : '';
 
     let result;
     try {
-      result = await task.run(action);
+      result = await task.run();
     } catch (error) {
       if (error instanceof NotRegisteredError) {
         throw ctx.manualRequired(
-          '登录成功但服务端没发 token，该微信号还没在爱裹注册，可点击“一键注册”',
+          '登录成功但服务端没发 token，该微信号还没在爱裹注册，请运行「注册」脚本',
           {
             details: {
               action: 'register',
@@ -372,12 +282,6 @@ module.exports = {
               hasAccessToken: Boolean(error.loginData && error.loginData.hasAccessToken),
             },
           },
-        );
-      }
-      if (error instanceof RegistrationError) {
-        throw ctx.manualRequired(
-          '一键注册失败：' + error.message,
-          { details: { action: 'register', ...error.details } },
         );
       }
       throw error;

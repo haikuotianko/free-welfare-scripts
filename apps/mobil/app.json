@@ -17,8 +17,18 @@
       ],
       "description": "静默登录、校验会员状态、每日签到；需先在小程序完善会员资料，当前暂停",
       "enabled": false
+    },
+    {
+      "name": "注册",
+      "filePath": "register.js",
+      "cron": "",
+      "capabilities": [
+        "register"
+      ],
+      "description": "解包接口：商城登录后调用 api/phone/binding 绑定手机号，再提交 update-info 完善 ULP 会员资料。",
+      "enabled": false
     }
   ],
   "registrationMode": "manual",
-  "registrationNote": "需在小程序完善会员资料（need_improve_user_info=1）；当前账号资料未完成，脚本停用"
+  "registrationNote": "手机号绑定返回成功但 ULP 仍未入会，update-info 返回 ulp:请先登录；脚本保留待排查"
 }

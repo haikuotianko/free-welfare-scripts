@@ -132,8 +132,9 @@ class HlzjTask {
     return 'https://servicewechat.com/' + MINI_APP_ID + '/' + PAGE_VERSION + '/page-frame.html';
   }
 
-  /** 用新鲜 code 走厂商服务端 code->session 换取 unionId。 */
-  async convertCodeToUnion(code) {
+  /** 用新鲜 code 换取 EZR 登录会话（UnionId/SessionId/VipId/Fields）。 */
+  async fetchLoginSession() {
+    const code = await this.a.getCode({ appId: MINI_APP_ID });
     const headers = {
       'Content-Type': 'application/json',
       'ezr-sp': '2',
@@ -185,6 +186,12 @@ class HlzjTask {
     if (!result.UnionId) {
       throw new ApiError('code 换 unionId 未返回 UnionId：' + short(data));
     }
+    return result;
+  }
+
+  /** 用新鲜 code 走厂商服务端 code->session 换取 unionId。 */
+  async convertCodeToUnion() {
+    const result = await this.fetchLoginSession();
     return String(result.UnionId);
   }
 
@@ -269,8 +276,7 @@ class HlzjTask {
   }
 
   async login() {
-    const code = await this.a.getCode({ appId: MINI_APP_ID });
-    this.unionId = await this.convertCodeToUnion(code);
+    this.unionId = await this.convertCodeToUnion();
     this.a.ctx.log.info('换取 unionId 成功');
 
     // 登录请求以空 userId 签名。

@@ -314,6 +314,12 @@ class GujiaTask {
         iv,
         source: '顾家小程序',
         contentName: '',
+        // 小程序注册接口会附带风控数据；平台侧没有设备指纹，传空值尝试兼容。
+        shuMeiDeviceId: '',
+        bangShengDeviceId: '',
+        blackBox: '',
+        os: 'weapp',
+        appVersion: '1.0.0',
       },
       withAuth: false,
     });
@@ -546,5 +552,8 @@ module.exports = {
     };
   },
   GujiaTask,
+  STATUS_LOGGED_IN,
+  RegisterRequiredError,
+  isSessionError,
   __test: { buildParameterBase, buildParameterSign, pointsOf, isSessionError },
 };

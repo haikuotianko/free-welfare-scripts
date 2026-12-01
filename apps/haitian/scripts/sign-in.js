@@ -154,7 +154,13 @@ class HaitianTask {
         response.status,
       );
     }
-    if (result && typeof result === 'object' && result.code && !['200', '0'].includes(String(result.code))) {
+    const acceptedCodes = ['200', '0', ...(options.acceptedCodes || []).map(String)];
+    if (
+      result &&
+      typeof result === 'object' &&
+      result.code &&
+      !acceptedCodes.includes(String(result.code))
+    ) {
       throw new ApiError(
         String(result.code) + ' ' + (result.message || result.msg || JSON.stringify(result)).slice(0, 300),
         result.code,
@@ -262,6 +268,7 @@ class HaitianTask {
       result = await this.request('/wechat/mini/phoneNew/login', {
         method: 'POST',
         auth: false,
+        acceptedCodes: ['160'],
         params: {
           edata,
           iv,
@@ -535,5 +542,8 @@ module.exports = {
     };
   },
   HaitianTask,
+  PhoneAuthRequiredError,
+  LoginRejectedError,
+  SessionExpiredError,
   __test: { numeric, isTokenError, isAlreadySigned, maskPhone, formBody },
 };

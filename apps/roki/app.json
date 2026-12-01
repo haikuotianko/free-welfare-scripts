@@ -18,6 +18,18 @@
       ],
       "description": "code 登录、校验 token、每日签到并同步会员积分；未绑定手机号时可用 register 动作走手机号授权绑定。",
       "enabled": true
+    },
+    {
+      "name": "注册",
+      "filePath": "register.js",
+      "cron": "",
+      "capabilities": [
+        "register"
+      ],
+      "description": "已绑定手机号直接返回；未绑定时用 YYB 手机号授权 code 调用 wx-bind-phone 注册会员。",
+      "enabled": true
     }
-  ]
+  ],
+  "registrationMode": "auto",
+  "registrationNote": "使用 YYB 手机号授权自动注册"
 }

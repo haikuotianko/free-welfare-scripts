@@ -17,8 +17,18 @@
       ],
       "description": "code 登录、查询会员、每月签到",
       "enabled": true
+    },
+    {
+      "name": "注册",
+      "filePath": "register.js",
+      "cron": "",
+      "capabilities": [
+        "register"
+      ],
+      "description": "解包接口：手机号授权 code 调用 getWxPhone 绑定手机号；21025 时重新 wxLogin 后重试。",
+      "enabled": true
     }
   ],
-  "registrationMode": "manual",
-  "registrationNote": "需手动注册：注册时勾选注册协议并绑定手机号；当前微信账号已注册并签到验证成功"
+  "registrationMode": "auto",
+  "registrationNote": "使用 YYB 手机号授权自动绑定手机号"
 }

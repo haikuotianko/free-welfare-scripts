@@ -18,6 +18,16 @@
       ],
       "description": "code 登录、AES 加密请求、查询签到状态与积分、每日签到并同步积分；未绑定时用 YYB 手机号授权自动注册",
       "enabled": true
+    },
+    {
+      "name": "注册",
+      "filePath": "register.js",
+      "cron": "",
+      "capabilities": [
+        "register"
+      ],
+      "description": "已注册直接返回；未注册时使用 YYB 手机号授权注册纳爱斯会员（默认昵称「微信用户」、性别未知）。",
+      "enabled": true
     }
   ],
   "registrationMode": "auto",

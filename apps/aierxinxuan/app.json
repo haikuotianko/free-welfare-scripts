@@ -17,6 +17,17 @@
       ],
       "description": "微信 code 登录，查询每日签到状态并签到；只接入签到接口",
       "enabled": true
+    },
+    {
+      "name": "注册",
+      "filePath": "register.js",
+      "capabilities": [
+        "register"
+      ],
+      "description": "手机号授权 code + registerKey 注册；已用 l 实测成功",
+      "enabled": true
     }
-  ]
+  ],
+  "registrationMode": "one_click",
+  "registrationNote": "注册需要微信手机号授权；一键注册使用 YYB getPhoneAuth，已实测成功"
 }

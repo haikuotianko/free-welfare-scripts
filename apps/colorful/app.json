@@ -13,6 +13,16 @@
       "capabilities": ["sign_in", "points"],
       "description": "固定头签名请求，code 换 OpenId，手机号授权换业务 Token，查询签到状态并签到，同步积分。",
       "enabled": true
+    },
+    {
+      "name": "注册",
+      "filePath": "register.js",
+      "cron": "",
+      "capabilities": ["register"],
+      "description": "已注册直接返回；未注册时用 YYB 手机号授权 code 完成七彩虹注册。",
+      "enabled": true
     }
-  ]
+  ],
+  "registrationMode": "auto",
+  "registrationNote": "首次手机号授权登录时自动注册"
 }

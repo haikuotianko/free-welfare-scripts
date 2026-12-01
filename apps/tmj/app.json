@@ -18,6 +18,18 @@
       ],
       "description": "code 登录、查询积分体系与签到活动、每日签到并同步积分；未入会时可用 register 动作走手机号授权入会。",
       "enabled": true
+    },
+    {
+      "name": "注册",
+      "filePath": "register.js",
+      "cron": "",
+      "capabilities": [
+        "register"
+      ],
+      "description": "已入会直接返回；未入会时用 YYB 手机号授权调用 /wxAppBindPhone 入会。",
+      "enabled": true
     }
-  ]
+  ],
+  "registrationMode": "auto",
+  "registrationNote": "使用 YYB 手机号授权自动入会"
 }

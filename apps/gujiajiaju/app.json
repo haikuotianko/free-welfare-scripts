@@ -18,6 +18,16 @@
       ],
       "description": "微信取码静默登录、查询签到日历、每日签到并同步积分",
       "enabled": true
+    },
+    {
+      "name": "注册",
+      "filePath": "register.js",
+      "cron": "",
+      "capabilities": [
+        "register"
+      ],
+      "description": "顾家注册接口需要设备风控数据（数美/同盾/邦盛），平台侧无法生成，暂不可用。",
+      "enabled": false
     }
   ],
   "registrationMode": "auto",

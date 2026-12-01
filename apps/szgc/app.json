@@ -1,19 +1,39 @@
 {
   "key": "szgc",
-  "name": "深圳春茧未来荟",
-  "appId": "wx6b10d95e92283e1c",
+  "name": "未来荟",
+  "appId": "wx020209beec4251e0",
   "pointsName": "积分",
-  "description": "深圳春茧未来荟（深圳体育湾春茧）ABP 会员小程序每日签到",
-  "rootUrls": ["https://program.springcocoon.com"],
-  "networkNotes": "目标服务器要求旧版 TLS 重协商（SSL_OP_LEGACY_SERVER_CONNECT + SECLEVEL=1），平台 fetch 目前会握手失败，脚本保持停用。",
+  "description": "未来荟（华润文体）会员每日签到；当前商户签到任务系统下线，脚本保留新包接口并明确上报关闭状态。",
+  "rootUrls": [
+    "https://program.springcocoon.com",
+    "https://wlhmobile.crland.com.cn",
+    "https://uba-data.crland.com.cn",
+    "https://fdsaas-img.hulasports.com"
+  ],
+  "networkNotes": "新包 wx020209beec4251e0（未来荟，crland/hulasports）；签到接口当前返回“签到任务系统下线优化升级中，签到功能暂时关闭”。",
   "scripts": [
+    {
+      "name": "注册",
+      "filePath": "register.js",
+      "cron": "",
+      "capabilities": [
+        "register"
+      ],
+      "description": "手机号授权 code 登录并校验会员手机号；实测返回手机号不一致，已停用",
+      "enabled": false
+    },
     {
       "name": "签到",
       "filePath": "sign-in.js",
       "cron": "40 8 * * *",
-      "capabilities": ["sign_in"],
-      "description": "Cookie 会话微信登录、获取 XSRF、每日签到",
+      "capabilities": [
+        "sign_in",
+        "points"
+      ],
+      "description": "微信访客登录、查询会员/签到任务；商户当前关闭签到，脚本会明确上报关闭状态",
       "enabled": false
     }
-  ]
+  ],
+  "registrationMode": "unknown",
+  "registrationNote": "手机号 code 登录接口会返回其他手机号会员，已加手机号一致性校验；未通过前不启用注册。"
 }

@@ -87,6 +87,14 @@ class SessionExpiredError extends Error {
   }
 }
 
+/** 需要先绑定手机号/注册会员。 */
+class RegisterRequiredError extends Error {
+  constructor(message) {
+    super(message);
+    this.name = 'RegisterRequiredError';
+  }
+}
+
 class BabycareTask {
   constructor(adapter) {
     this.a = adapter;
@@ -143,8 +151,13 @@ class BabycareTask {
       error.details = { response: result };
       throw error;
     }
+    const loginStatus = Number(body.loginStatus);
+    if (loginStatus === 2) {
+      throw new RegisterRequiredError('该微信账号尚未绑定手机号/注册会员');
+    }
 
     this.token = token;
+    this.loginStatus = loginStatus;
     await this.a.cacheSet(
       'auth',
       { token, updatedAt: new Date().toISOString() },
@@ -238,7 +251,16 @@ module.exports = {
   async run(ctx) {
     const adapter = createLegacyAdapter(ctx);
     const task = new BabycareTask(adapter);
-    const result = await task.run();
+
+    let result;
+    try {
+      result = await task.run();
+    } catch (error) {
+      if (error instanceof RegisterRequiredError) {
+        throw ctx.manualRequired(error.message, { details: { action: 'register' } });
+      }
+      throw error;
+    }
 
     return {
       ok: result.ok,
@@ -248,5 +270,8 @@ module.exports = {
       details: result.details,
     };
   },
+  BabycareTask,
+  SessionExpiredError,
+  RegisterRequiredError,
   __test: { interpretSignInfo, interpretSignResult },
 };

@@ -84,8 +84,10 @@ function isTokenError(error) {
 
 /** 是否为“需要注册”的提示。 */
 function isRegisterError(error) {
+  const code = String((error && error.code) || '');
+  if (code === 'U1204') return true;
   const message = String((error && error.message) || '');
-  return /未注册|请先注册|注册会员|绑定手机|手机号.*(未|授权|注册)/.test(message);
+  return /未注册|请先注册|会员注册|注册会员|未找到用户|绑定手机|手机号.*(未|授权|注册)/.test(message);
 }
 
 /** 取数字，失败返回 null。 */
@@ -265,6 +267,18 @@ class FsdlbTask {
 
     this.applyAuth(data);
     if (!this.token) {
+      // 该接口在部分账号上只创建会员、不下发 token，重新登录一次即可。
+      this.a.ctx.log.info('注册响应未返回 token，重新登录获取');
+      try {
+        await this.login();
+      } catch (error) {
+        throw new RegisterRequiredError(
+          '注册后重新登录失败：' + (error && error.message ? error.message : String(error)),
+          { step: 'relogin', code: error && error.code },
+        );
+      }
+    }
+    if (!this.token) {
       throw new RegisterRequiredError('注册接口未返回 token', { step: 'register' });
     }
     await this.saveCache();
@@ -408,5 +422,7 @@ module.exports = {
     };
   },
   FsdlbTask,
+  RegisterRequiredError,
+  SessionExpiredError,
   __test: { pickToken, isSuccess, isTokenError, isRegisterError, numeric },
 };

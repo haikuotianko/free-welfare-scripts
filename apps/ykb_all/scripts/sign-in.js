@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * 盈客宝电玩（青龙 ykb_all 的 wxf133aa0a4f191ffc / 爱游乐东方门店）。
+ * 盈客宝电玩（青龙 ykb_all 的 wx973abe16617bcb41 / 爱游乐东方门店）。
  *
  * 迁移自青龙脚本 ykb_all.js：
  *   - 微信 code 登录：/ykb_huiyuan/api/v3/MembeGameLogin/appletLogin，失败回退 /ykbmini/api/v1/HomeAny/appletLogin
@@ -13,7 +13,7 @@
 const { createLegacyAdapter } = require('@free-welfare/sdk');
 
 const DEFAULT_APP = {
-  appId: 'wxf133aa0a4f191ffc',
+  appId: 'wx973abe16617bcb41',
   name: '爱游乐东方',
   apiBase: 'https://pw.gzych.vip',
   templateVersion: 'game_2.32.0',

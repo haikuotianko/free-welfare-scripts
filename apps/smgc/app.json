@@ -16,7 +16,16 @@
         "sign_in",
         "points"
       ],
-      "description": "新版上美广场：code 登录、查询本月签到、每日签到；当前账号已签到",
+      "description": "新版上美广场：code 登录、查询本月签到、每日签到；已用 l 实测签到成功",
+      "enabled": true
+    },
+    {
+      "name": "注册",
+      "filePath": "register.js",
+      "capabilities": [
+        "register"
+      ],
+      "description": "getBaseInfo + getPhoneInfo 绑定手机号完成注册；已用 l 实测成功",
       "enabled": true
     }
   ],
@@ -27,6 +36,6 @@
       "description": "可选，只跑指定城市（逗号分隔，如“成都,厦门”或用 MallID），不填=全部 5 城"
     }
   ],
-  "registrationMode": "manual",
-  "registrationNote": "新版上美广场（wxd63e2335d44317ea）已接入；当前账号已签到"
+  "registrationMode": "one_click",
+  "registrationNote": "注册=微信手机号绑定；一键注册使用 YYB getPhoneAuth 的 encryptedData/iv，已实测成功"
 }

@@ -213,5 +213,7 @@ module.exports = {
     };
   },
   AjierTask,
+  SessionExpiredError,
+  ApiError,
   __test: { isOk, isAlreadyDone, monthRange },
 };

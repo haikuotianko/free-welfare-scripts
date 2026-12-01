@@ -160,8 +160,8 @@ class GuyuTask {
     await this.a.cacheDelete('auth');
   }
 
-  async login() {
-    const code = await this.a.getCode({ appId: MINI_APP_ID });
+  async login(codeOverride = '') {
+    const code = codeOverride || (await this.a.getCode({ appId: MINI_APP_ID }));
     const result = await this.request({
       method: 'POST',
       path: '/wxAppLogin',
@@ -326,5 +326,7 @@ module.exports = {
     };
   },
   GuyuTask,
+  SessionExpiredError,
+  ApiError,
   __test: { isTokenError, today, monthRange },
 };

@@ -178,7 +178,9 @@ module.exports = {
         throw ctx.authExpired('登录态失效：' + (error.message || 'token 已过期'));
       }
       if (isNotRegistered(error.message)) {
-        throw ctx.manualRequired(error.message + '，请先在白马智选小程序注册会员');
+        throw ctx.manualRequired(error.message + '，请先在白马智选小程序注册会员', {
+          details: { action: 'register' },
+        });
       }
       throw error;
     }
@@ -189,5 +191,7 @@ module.exports = {
     };
   },
   BaimaTask,
+  SessionExpiredError,
+  ApiError,
   __test: { isOk, isAlreadyDone, form },
 };

@@ -83,6 +83,7 @@ class TsljTask {
     this.openid = '';
     this.integral = null;
     this.isSigned = false;
+    this.registeredNow = false;
   }
 
   headers(auth = false) {
@@ -214,6 +215,7 @@ class TsljTask {
     if (!data.member_id) {
       throw new RegistrationError('手机号授权注册未返回 member_id', { action: 'register' });
     }
+    this.registeredNow = true;
     this.a.ctx.log.info(
       '手机号授权注册成功：' +
         String(data.mobile || '').replace(/^(\d{3})\d{4}(\d{4})$/, '$1****$2') +
@@ -333,5 +335,7 @@ module.exports = {
     };
   },
   TsljTask,
+  RegistrationError,
+  SessionExpiredError,
   __test: { isSuccess, isTokenError, formBody },
 };

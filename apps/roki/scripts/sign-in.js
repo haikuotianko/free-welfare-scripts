@@ -445,5 +445,7 @@ module.exports = {
     };
   },
   RokiTask,
+  RegistrationError,
+  SessionExpiredError,
   __test: { getSignString, signRequest, isTokenError, numeric, pointsOf },
 };

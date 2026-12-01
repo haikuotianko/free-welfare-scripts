@@ -139,6 +139,7 @@ class NiceTask {
     this.todaySigned = false;
     this.showDay = 0;
     this.coins = null;
+    this.registeredNow = false;
   }
 
   headers() {
@@ -309,7 +310,7 @@ class NiceTask {
       });
     }
     const code = await this.a.getCode({ appId: MINI_APP_ID });
-    return this.request(
+    const result = await this.request(
       '/v2/user_login',
       {
         token: '',
@@ -325,6 +326,8 @@ class NiceTask {
       },
       { skipToken: true },
     );
+    this.registeredNow = true;
+    return result;
   }
 
   async getUser() {
@@ -467,5 +470,7 @@ module.exports = {
     };
   },
   NiceTask,
+  RegistrationError,
+  SessionExpiredError,
   __test: { numeric, isTokenError, beijingDateTime, zeroPad, encryptPayload, messageOf },
 };

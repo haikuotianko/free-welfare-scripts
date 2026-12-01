@@ -18,8 +18,18 @@
       ],
       "description": "登录、会员信息、积分、签到状态和每日签到；待手机号注册",
       "enabled": true
+    },
+    {
+      "name": "注册",
+      "filePath": "register.js",
+      "cron": "",
+      "capabilities": [
+        "register"
+      ],
+      "description": "已有注册接口：手机号授权后 PUT /user/registerOrBindUser 完成注册。",
+      "enabled": false
     }
   ],
   "registrationMode": "manual",
-  "registrationNote": "需真实客户端注册；当前微信账号已注册并签到验证成功"
+  "registrationNote": "注册接口返回 HTTP 400，手机号授权密文未被服务端接受；脚本保留待排查"
 }

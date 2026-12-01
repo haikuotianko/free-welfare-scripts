@@ -486,6 +486,11 @@ module.exports = {
     };
   },
   MobilTask,
+  RegisterRequiredError,
+  SessionExpiredError,
+  ApiError,
+  extractToken,
+  isUlpUnregistered,
   __test: {
     toObj,
     getByPath,

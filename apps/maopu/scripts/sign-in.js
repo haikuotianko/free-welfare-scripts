@@ -14,7 +14,8 @@
  *   - isource = md5(code + SALT_LOGIN)[0:16] + md5(code + itime + SALT_LOGIN)[-16:]
  *   - appsign = md5(apptime + 白名单参数拼接 + SALT_SIGN + token)[-10:]
  *
- * 原脚本没有注册/补资料接口：签到返回 -1000 时按“需注册/完善资料”转人工。
+ * 注册/补资料已拆到 register.js：解包确认手机号授权走
+ * /api/FlanUser/mobileUpdateByCode，资料完善走 /api/FlanUser/drakCheck3UserinfoCreate。
  */
 
 const { createLegacyAdapter } = require('@free-welfare/sdk');
@@ -404,5 +405,7 @@ module.exports = {
     };
   },
   MaopuTask,
+  ProfileRequiredError,
+  SessionExpiredError,
   __test: { today, numeric, isOk, isAuthError, isAlreadyDone, short },
 };

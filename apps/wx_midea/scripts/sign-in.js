@@ -1,59 +1,57 @@
 'use strict';
 
 /**
- * 美的会员 Cookie 签到。
+ * 美的会员（wx49a622805968d156）每日签到。
  *
- * 迁移自青龙脚本 wx_midea.js：
- *   - 变量格式：Cookie#ucAccessToken（多账号用 & 或换行）
- *   - 用户信息：GET /next/mucuserinfo/getmucuserinfo
- *   - 每日积分签到：GET /my/score/create_daily_score
- *   - 互动营销签到：POST /mscp_mscp/api/cms_api/activity-center-im-service/im-svr/im/game/page/sign
- *   - 成功判断：errcode=0（签到2沿用青龙脚本，只要求 HTTP 成功并记录响应）
+ * 新包接口：
+ *   - POST https://mcsp.midea.com/api/cms_bff/mcsp-uc-mvip-bff/app/login/wx/mini/getLoginInfo.do
+ *       loginMode=1 用 wx.login code 静默登录；未注册返回 990019。
+ *       loginMode=2 用手机号 code + encryptedData/iv 注册/登录。
+ *   - POST .../app/login/getMallLoginInfo.do { ucAccessToken } -> uid / sukey
+ *   - GET  https://mvip.midea.cn/next/mucuserinfo/getmucuserinfo -> VipScore / VipGrow
+ *   - GET  https://mvip.midea.cn/my/score/create_daily_score
  *
- * 这是纯 Cookie 流程，没有微信登录/刷新接口；Cookie 由用户在环境变量中提供。
- * 平台一个 Run 只处理一个账号：优先从 WX_MIDEA_ACCOUNTS 按账号 ID/备注名/yybRef 取，
- * 单账号也可直接用 WX_MIDEA_COOKIE + WX_MIDEA_UC_ACCESS_TOKEN。
+ * 实测：`l` 手机号授权注册成功；但每日签到接口返回 D7010，未产生积分。
+ * 脚本会原样上报 D7010，不把未知状态伪装成签到成功；当前保持停用。
  */
 
 const { createLegacyAdapter } = require('@free-welfare/sdk');
 
-const MINI_APP_ID = 'wx03925a39ca94b161';
-const BASE_URL = 'https://mvip.midea.cn';
+const MINI_APP_ID = 'wx49a622805968d156';
+const MCSP_BASE = 'https://mcsp.midea.com';
+const MVIP_BASE = 'https://mvip.midea.cn';
+const API_KEY = 'b6db9d5cf2d449538d3a0dd5d77b2e35';
+const APP_ID = 'ee07f27990db48109efcccd322d3a873';
+const APP_SECRET = '2646746f07bb46199aff49002e6dce81';
+const PLATFORM_TYPE = 'WX_MEIDIDAOJIA_MINI';
+const CHANNEL_CODE = '1.1.1.6.2.78.1.1';
 const USER_AGENT =
   'Mozilla/5.0 (Linux; Android 10; MI 8 Lite Build/QKQ1.190910.002; wv) AppleWebKit/537.36 ' +
-  '(KHTML, like Gecko) Version/4.0 Chrome/111.0.5563.116 Mobile Safari/537.36 ' +
-  'XWEB/1110005 MMWEBSDK/20230405 MMWEBID/2585 MicroMessenger/8.0.35.2360(0x2800235D) ' +
-  'WeChat/arm64 Weixin NetType/WIFI Language/zh_CN ABI/arm64 MiniProgramEnv/android';
-const SIGN_USER_AGENT =
-  'Mozilla/5.0 (Linux; Android 10; MI 8 Lite Build/QKQ1.190910.002; wv) AppleWebKit/537.36 ' +
   '(KHTML, like Gecko) Version/4.0 Chrome/130.0.6723.103 Mobile Safari/537.36 ' +
-  'XWEB/1300333 MMWEBSDK/20240404 MMWEBID/2585 MicroMessenger/8.0.49.2600(0x2800315A) ' +
-  'WeChat/arm64 Weixin NetType/WIFI Language/zh_CN ABI/arm64 miniProgram/wx03925a39ca94b161';
+  'MicroMessenger/8.0.49.2600(0x2800315A) WeChat/arm64 Weixin NetType/WIFI Language/zh_CN ' +
+  'ABI/arm64 miniProgram/' + MINI_APP_ID;
 
-/** 业务或网络错误。 */
+const EP_LOGIN = '/api/cms_bff/mcsp-uc-mvip-bff/app/login/wx/mini/getLoginInfo.do';
+const EP_MALL_LOGIN = '/api/cms_bff/mcsp-uc-mvip-bff/app/login/getMallLoginInfo.do';
+
 class MideaError extends Error {
-  constructor(message, code, status) {
+  constructor(message, details) {
     super(message);
     this.name = 'MideaError';
-    this.code = code;
-    this.status = status;
+    this.details = details || {};
   }
 }
 
-/** Cookie 失效，需要用户更新 Cookie。 */
-class SessionExpiredError extends Error {
+class NotRegisteredError extends Error {
   constructor(message) {
     super(message);
-    this.name = 'SessionExpiredError';
+    this.name = 'NotRegisteredError';
   }
 }
 
-function isAuthMessage(message) {
-  return /登录|未登录|失效|过期|token|cookie|401|403|sso|session/i.test(String(message || ''));
-}
-
-function isAlreadySigned(message) {
-  return /已签|重复|今日|already|signed/i.test(String(message || ''));
+function short(value, max = 300) {
+  const text = typeof value === 'string' ? value : JSON.stringify(value || {});
+  return text.length > max ? text.slice(0, max) + '...' : text;
 }
 
 function numeric(value) {
@@ -62,359 +60,337 @@ function numeric(value) {
   return Number.isFinite(number) ? number : null;
 }
 
-function maskMobile(value) {
+function maskPhone(value) {
   const text = String(value || '');
-  if (!text) return '';
-  return /^\d{11}$/.test(text) ? text.replace(/^(\d{3})\d{4}(\d{4})$/, '$1****$2') : '***';
+  return /^\d{11}$/.test(text) ? text.replace(/^(\d{3})\d{4}(\d{4})$/, '$1****$2') : text;
 }
 
-function parseCredential(value) {
-  if (value === undefined || value === null) return null;
-  if (typeof value === 'string') {
-    const text = value.trim();
-    if (!text) return null;
-    const index = text.indexOf('#');
-    const cookie = (index === -1 ? text : text.slice(0, index)).trim();
-    const accessToken = index === -1 ? '' : text.slice(index + 1).trim();
-    return cookie ? { cookie, accessToken } : null;
-  }
-  if (typeof value === 'object') {
-    const cookie = String(value.cookie || value.ck || '').trim();
-    const accessToken = String(
-      value.accessToken || value.ucAccessToken || value.at || '',
-    ).trim();
-    return cookie ? { cookie, accessToken } : null;
-  }
-  return null;
-}
-
-function loadCredential(adapter) {
-  const env = adapter.ctx.env;
-  const account = adapter.ctx.account || {};
-  const raw = env.get('WX_MIDEA_ACCOUNTS');
-
-  if (raw && raw.trim()) {
-    let map;
-    try {
-      map = JSON.parse(raw);
-    } catch (error) {
-      throw adapter.ctx.manualRequired(
-        'WX_MIDEA_ACCOUNTS 不是合法 JSON，请填写 {"账号ID":"uid=...;sukey=...#ucAccessToken"}',
-        { details: { action: 'configure' } },
-      );
-    }
-    if (!map || typeof map !== 'object' || Array.isArray(map)) {
-      throw adapter.ctx.manualRequired(
-        'WX_MIDEA_ACCOUNTS 必须是 JSON 对象，key 为账号 ID/备注名/yybRef',
-        { details: { action: 'configure' } },
-      );
-    }
-
-    const keys = [account.id, account.yybRef, account.displayName]
-      .filter(Boolean)
-      .map((item) => String(item));
-    for (const key of keys) {
-      if (Object.prototype.hasOwnProperty.call(map, key)) {
-        const credential = parseCredential(map[key]);
-        if (!credential) {
-          throw adapter.ctx.manualRequired(
-            `WX_MIDEA_ACCOUNTS 中账号「${account.displayName || key}」的 Cookie 为空`,
-            { details: { action: 'configure' } },
-          );
-        }
-        return credential;
-      }
-    }
-    if (map.default) {
-      const credential = parseCredential(map.default);
-      if (credential) return credential;
-    }
-
-    throw adapter.ctx.manualRequired(
-      `WX_MIDEA_ACCOUNTS 中未找到当前账号「${account.displayName || account.id || ''}」，` +
-        '请用账号 ID、备注名或 yybRef 作为 key',
-      { details: { action: 'configure' } },
-    );
-  }
-
-  const cookie = String(env.get('WX_MIDEA_COOKIE') || '').trim();
-  if (cookie) {
-    return {
-      cookie,
-      accessToken: String(env.get('WX_MIDEA_UC_ACCESS_TOKEN') || '').trim(),
-    };
-  }
-
-  throw adapter.ctx.manualRequired(
-    '美的会员是 Cookie 流程，请先在环境变量配置 WX_MIDEA_ACCOUNTS 或 WX_MIDEA_COOKIE',
-    { details: { action: 'configure' } },
-  );
-}
-
-async function requestJson(adapter, options) {
-  let response;
-  try {
-    response = await adapter.request({
-      method: options.method || 'GET',
-      url: BASE_URL + options.path,
-      headers: options.headers,
-      query: options.query,
-      body: options.method === 'GET' ? undefined : options.body,
-      timeoutMs: 20000,
-      responseType: 'json',
-    });
-  } catch (error) {
-    throw new MideaError(`${options.label}请求失败：${error.message || error}`, error.code, error.status);
-  }
-
-  let data = response.data;
-  if (data === undefined && response.text) {
-    try {
-      data = JSON.parse(response.text);
-    } catch {
-      data = response.text;
-    }
-  }
-
-  if (response.status === 401 || response.status === 403) {
-    throw new SessionExpiredError(`${options.label} HTTP ${response.status}，Cookie 可能已失效`);
-  }
-  if (response.status !== 200) {
-    throw new MideaError(
-      `${options.label} HTTP ${response.status}：${JSON.stringify(data).slice(0, 200)}`,
-      data && data.errcode,
-      response.status,
-    );
-  }
-  return data;
+function isNotRegistered(payload) {
+  const code = String((payload && payload.code) || '');
+  const msg = String((payload && (payload.msg || payload.msgTemp)) || '');
+  return code === '990019' || /未注册用户/.test(msg);
 }
 
 class MideaTask {
   constructor(adapter) {
     this.a = adapter;
-    this.credential = loadCredential(adapter);
-    if (!this.credential.accessToken) {
-      adapter.ctx.log.warn('未配置 ucAccessToken，互动营销签到可能失败');
-    }
+    this.ucAccessToken = '';
+    this.openId = '';
+    this.c4aUid = '';
+    this.uid = '';
+    this.sukey = '';
+    this.mobile = '';
   }
 
-  userHeaders() {
+  loginHeaders() {
     return {
-      cookie: this.credential.cookie,
-      'User-Agent': USER_AGENT,
       'Content-Type': 'application/json',
-      Referer: `https://servicewechat.com/${MINI_APP_ID}/409/page-frame.html`,
-      charset: 'utf-8',
-    };
-  }
-
-  signHeaders() {
-    return {
-      'User-Agent': SIGN_USER_AGENT,
       Accept: 'application/json, text/plain, */*',
-      'Content-Type': 'application/json',
-      'sec-ch-ua-platform': '"Android"',
-      'sec-ch-ua': '"Chromium";v="130", "Android WebView";v="130", "Not?A_Brand";v="99"',
-      ucAccessToken: this.credential.accessToken || '',
-      'sec-ch-ua-mobile': '?1',
-      intercept: '1',
-      apiKey: '3660663068894a0d9fea574c2673f3c0',
-      Origin: BASE_URL,
-      'X-Requested-With': 'com.tencent.mm',
-      'Sec-Fetch-Site': 'same-origin',
-      'Sec-Fetch-Mode': 'cors',
-      'Sec-Fetch-Dest': 'empty',
-      Referer: `${BASE_URL}/mscp_weixin/apps/h5-pro-wx-interaction-marketing/`,
-      'Accept-Language': 'zh-CN,zh;q=0.9,en-US;q=0.8,en;q=0.7',
+      'User-Agent': USER_AGENT,
+      appId: APP_ID,
+      appsecret: APP_SECRET,
+      apikey: API_KEY,
+      miniAppVersion: '8.0.0',
     };
   }
 
-  async getUserInfo() {
-    const result = await requestJson(this.a, {
-      label: '信息查询',
-      method: 'GET',
-      path: '/next/mucuserinfo/getmucuserinfo',
-      headers: this.userHeaders(),
-    });
-    if (!result || typeof result !== 'object') {
-      throw new MideaError('信息查询未返回 JSON');
-    }
-    const errcode = Number(result.errcode);
-    if (errcode !== 0) {
-      const message = result.errmsg || result.message || JSON.stringify(result).slice(0, 200);
-      if (errcode === 401 || errcode === 403 || isAuthMessage(message)) {
-        throw new SessionExpiredError('信息查询失败：' + message);
-      }
-      throw new MideaError('信息查询失败：' + message, result.errcode, 200);
-    }
-    const info = (result.data && result.data.userinfo) || {};
+  sessionHeaders() {
     return {
-      balance: numeric(info.VipGrow),
-      mobile: info.Mobile || '',
+      'Content-Type': 'application/json',
+      Accept: 'application/json, text/plain, */*',
+      'User-Agent': USER_AGENT,
+      ucAccessToken: this.ucAccessToken,
+      ...(this.uid && this.sukey ? { cookie: `uid=${this.uid}; sukey=${this.sukey}` } : {}),
+    };
+  }
+
+  async post(base, apiPath, body, headers) {
+    let response;
+    try {
+      response = await this.a.request({
+        method: 'POST',
+        url: base + apiPath,
+        headers: headers || this.loginHeaders(),
+        body: body || {},
+        timeoutMs: 20000,
+      });
+    } catch (error) {
+      throw new MideaError(`${apiPath} 请求失败：${error.message || error}`, {
+        path: apiPath,
+        cause: String(error && error.code),
+      });
+    }
+
+    let data = response.data;
+    if (typeof data === 'string') {
+      try {
+        data = JSON.parse(data);
+      } catch {
+        throw new MideaError(`${apiPath} 返回非 JSON：${short(data)}`, {
+          path: apiPath,
+          status: response.status,
+        });
+      }
+    }
+    if (!data || typeof data !== 'object') {
+      throw new MideaError(`${apiPath} 返回空结果`, {
+        path: apiPath,
+        status: response.status,
+      });
+    }
+    return data;
+  }
+
+  async get(base, apiPath, headers) {
+    let response;
+    try {
+      response = await this.a.request({
+        method: 'GET',
+        url: base + apiPath,
+        headers: headers || this.sessionHeaders(),
+        timeoutMs: 20000,
+      });
+    } catch (error) {
+      throw new MideaError(`${apiPath} 请求失败：${error.message || error}`, {
+        path: apiPath,
+        cause: String(error && error.code),
+      });
+    }
+
+    let data = response.data;
+    if (typeof data === 'string') {
+      try {
+        data = JSON.parse(data);
+      } catch {
+        throw new MideaError(`${apiPath} 返回非 JSON：${short(data)}`, {
+          path: apiPath,
+          status: response.status,
+        });
+      }
+    }
+    if (!data || typeof data !== 'object') {
+      throw new MideaError(`${apiPath} 返回空结果`, {
+        path: apiPath,
+        status: response.status,
+      });
+    }
+    return data;
+  }
+
+  async wxLogin(mode) {
+    const jsCode = await this.a.getCode({ appId: MINI_APP_ID });
+    const body = {
+      jsCode,
+      loginMode: mode,
+      platformType: PLATFORM_TYPE,
+      _timeStamp: Date.now(),
+    };
+
+    if (mode === 2) {
+      let auth;
+      try {
+        auth = await this.a.ctx.yyb.getPhoneAuth({ appId: MINI_APP_ID });
+      } catch (error) {
+        throw new MideaError('获取手机号授权失败：' + (error.message || error), {
+          step: 'getPhoneAuth',
+        });
+      }
+      const phone = phoneAuthOf(auth);
+      if (!phone.encryptedData || !phone.iv) {
+        throw new MideaError('YYB 未返回手机号 encryptedData/iv', {
+          step: 'getPhoneAuth',
+          resultKeys: auth && typeof auth === 'object' ? Object.keys(auth) : [],
+        });
+      }
+      body.channelCode = CHANNEL_CODE;
+      body.encryptedData = phone.encryptedData;
+      body.ivStr = phone.iv;
+    }
+
+    const res = await this.post(MCSP_BASE, EP_LOGIN, body);
+    if (String(res.code) !== '000000') {
+      if (isNotRegistered(res)) {
+        throw new NotRegisteredError(res.msg || res.msgTemp || '美的会员未注册');
+      }
+      throw new MideaError('美的登录失败：' + short(res), {
+        step: 'getLoginInfo',
+        code: res.code,
+        message: res.msg || res.msgTemp,
+      });
+    }
+    const data = res.data && typeof res.data === 'object' ? res.data : {};
+    this.ucAccessToken = String(data.ucAccessToken || '');
+    this.openId = String(data.openId || '');
+    this.c4aUid = String(data.c4aUid || '');
+    if (!this.ucAccessToken) {
+      throw new MideaError('美的登录未返回 ucAccessToken', {
+        step: 'getLoginInfo',
+        result: short(data),
+      });
+    }
+    return data;
+  }
+
+  async mallLogin() {
+    if (this.uid && this.sukey) return { uid: this.uid, sukey: this.sukey };
+    const res = await this.post(
+      MCSP_BASE,
+      EP_MALL_LOGIN,
+      { ucAccessToken: this.ucAccessToken },
+      this.loginHeaders(),
+    );
+    if (String(res.code) !== '000000' || !res.data) {
+      throw new MideaError('换取商城登录态失败：' + short(res), {
+        step: 'getMallLoginInfo',
+        code: res.code,
+        message: res.msg || res.msgTemp,
+      });
+    }
+    this.uid = String(res.data.uid || '');
+    this.sukey = String(res.data.sukey || '');
+    if (!this.uid || !this.sukey) {
+      throw new MideaError('商城登录态缺少 uid/sukey', {
+        step: 'getMallLoginInfo',
+        result: short(res.data),
+      });
+    }
+    return { uid: this.uid, sukey: this.sukey };
+  }
+
+  async userInfo() {
+    const res = await this.get(MVIP_BASE, '/next/mucuserinfo/getmucuserinfo');
+    if (Number(res.errcode) !== 0 || !res.data || !res.data.userinfo) {
+      throw new MideaError('查询美的会员信息失败：' + short(res), {
+        step: 'getmucuserinfo',
+        errcode: res.errcode,
+        message: res.errmsg,
+      });
+    }
+    const info = res.data.userinfo;
+    this.mobile = String(info.Mobile || '');
+    return {
+      mobile: this.mobile,
+      nickname: info.NickName || '',
+      points: numeric(info.VipScore),
+      growth: numeric(info.VipGrow),
+      level: info.LevelName || '',
     };
   }
 
   async signDaily() {
-    let result;
-    try {
-      result = await requestJson(this.a, {
-        label: '签到',
-        method: 'GET',
-        path: '/my/score/create_daily_score',
-        headers: {
-          'content-type': 'application/x-www-form-urlencoded; charset=UTF-8',
-          cookie: this.credential.cookie,
-          'User-Agent': USER_AGENT,
-        },
-      });
-    } catch (error) {
-      if (error instanceof SessionExpiredError) throw error;
-      this.a.ctx.log.warn('签到失败：' + (error.message || error));
-      return { ok: false, alreadyDone: false, message: error.message || String(error) };
-    }
-
-    if (!result || typeof result !== 'object') {
-      return { ok: false, alreadyDone: false, message: '签到未返回 JSON' };
-    }
-    const errcode = Number(result.errcode);
-    const message = result.errmsg || result.message || JSON.stringify(result).slice(0, 200);
-    if (errcode === 0) {
-      this.a.ctx.log.info('签到成功');
+    const res = await this.get(MVIP_BASE, '/my/score/create_daily_score');
+    const errcode = String(res.errcode ?? '');
+    const code = String(res.code || '');
+    if (errcode === '0') {
       return { ok: true, alreadyDone: false, message: '签到成功' };
     }
-    if (errcode === 401 || errcode === 403 || isAuthMessage(message)) {
-      throw new SessionExpiredError('签到失败：' + message);
+    if (code === 'D7010') {
+      return {
+        ok: false,
+        alreadyDone: false,
+        message: '签到接口返回 D7010，未能确认签到状态',
+        details: {
+          action: 'merchant_sign_unavailable',
+          code: 'D7010',
+          errcode: res.errcode,
+        },
+      };
     }
-    if (isAlreadySigned(message)) {
-      this.a.ctx.log.info('今日已签到');
-      return { ok: true, alreadyDone: true, message: '今日已签到' };
-    }
-    this.a.ctx.log.warn('签到失败：' + message);
-    return { ok: false, alreadyDone: false, message };
-  }
-
-  async signActivity() {
-    const body = {
-      headParams: {
-        language: 'CN',
-        originSystem: 'MCSP',
-        timeZone: '',
-        userCode: '',
-        tenantCode: '',
-        userKey: 'TEST_',
-        transactionId: '',
-      },
-      pagination: null,
-      restParams: {
-        gameId: 22,
-        actvId: '401671388248692763',
-        rootCode: 'MDHY',
-        appCode: 'MDHY_XCX',
-        imUserId: '',
-        uid: '',
-        openId: '',
-        unionId: '',
-      },
+    return {
+      ok: false,
+      alreadyDone: false,
+      message: '签到失败：' + (res.errmsg || short(res)),
+      details: { errcode: res.errcode, code, message: res.errmsg },
     };
-
-    try {
-      const result = await requestJson(this.a, {
-        label: '签到2',
-        method: 'POST',
-        path: '/mscp_mscp/api/cms_api/activity-center-im-service/im-svr/im/game/page/sign',
-        headers: this.signHeaders(),
-        body,
-      });
-      let warning = '';
-      if (result && typeof result === 'object' && result.errcode !== undefined) {
-        if (Number(result.errcode) !== 0) {
-          warning = result.errmsg || result.message || JSON.stringify(result).slice(0, 200);
-          this.a.ctx.log.warn('签到2返回：' + warning);
-        }
-      }
-      this.a.ctx.log.info('签到2成功');
-      return { ok: true, alreadyDone: false, message: '签到2成功', warning };
-    } catch (error) {
-      this.a.ctx.log.warn('签到2失败：' + (error.message || error));
-      return { ok: false, alreadyDone: false, message: error.message || String(error) };
-    }
   }
 
   async run() {
-    let before = { balance: null, mobile: '' };
-    try {
-      before = await this.getUserInfo();
-    } catch (error) {
-      if (error instanceof SessionExpiredError) throw error;
-      this.a.ctx.log.warn('签到前查询用户失败，继续签到：' + (error.message || error));
-    }
+    await this.wxLogin(1);
+    await this.mallLogin();
+    const before = await this.userInfo();
+    const sign = await this.signDaily();
+    const after = await this.userInfo().catch(() => before);
 
-    const sign1 = await this.signDaily();
-    const sign2 = await this.signActivity();
-
-    let after = before;
-    try {
-      after = await this.getUserInfo();
-    } catch (error) {
-      if (error instanceof SessionExpiredError) {
-        this.a.ctx.log.warn('签到后 Cookie 失效，使用签到前积分：' + error.message);
-      } else {
-        this.a.ctx.log.warn('签到后查询用户失败：' + (error.message || error));
-      }
-    }
-
-    const ok = sign1.ok || sign2.ok;
-    const alreadyDone = !!sign1.alreadyDone && !sign2.ok;
-    const parts = [];
-    if (sign1.ok) {
-      parts.push(sign1.message);
-    } else {
-      parts.push('签到失败：' + sign1.message);
-    }
-    if (sign2.ok) {
-      parts.push(sign2.message + (sign2.warning ? '（' + sign2.warning + '）' : ''));
-    } else {
-      parts.push('签到2失败：' + sign2.message);
-    }
+    const balance = after.points === null ? before.points : after.points;
+    const earned =
+      before.points !== null && after.points !== null && after.points > before.points
+        ? after.points - before.points
+        : undefined;
 
     return {
-      ok,
-      alreadyDone,
-      message: parts.join('；'),
-      data: {
-        balance: after.balance,
-        mobile: maskMobile(after.mobile || before.mobile),
-        sign1,
-        sign2,
-      },
+      ...sign,
+      balance,
+      earned,
+      mobile: after.mobile || before.mobile,
+      level: after.level,
     };
   }
+}
+
+function phoneAuthOf(auth) {
+  if (!auth || typeof auth !== 'object') return {};
+  const raw = auth.raw && typeof auth.raw === 'object' ? auth.raw : {};
+  let nested = auth.data;
+  if (typeof nested === 'string') {
+    try {
+      nested = JSON.parse(nested);
+    } catch {
+      nested = null;
+    }
+  }
+  const data = nested && typeof nested === 'object' ? nested : {};
+  const nestedRaw = data.raw && typeof data.raw === 'object' ? data.raw : {};
+  return {
+    encryptedData: firstString(
+      auth.encryptedData,
+      raw.encryptedData,
+      data.encryptedData,
+      nestedRaw.encryptedData,
+    ),
+    iv: firstString(auth.iv, raw.iv, data.iv, nestedRaw.iv),
+    phone: firstString(
+      auth.phone,
+      auth.purePhoneNumber,
+      raw.phone,
+      data.mobile,
+      data.phone,
+      data.purePhoneNumber,
+      nestedRaw.phone,
+    ),
+  };
+}
+
+function firstString(...values) {
+  for (const value of values) {
+    if (value === undefined || value === null) continue;
+    const text = String(value).trim();
+    if (text) return text;
+  }
+  return '';
 }
 
 module.exports = {
   async run(ctx) {
     const adapter = createLegacyAdapter(ctx);
     const task = new MideaTask(adapter);
+
     let result;
     try {
       result = await task.run();
     } catch (error) {
-      if (error instanceof SessionExpiredError) {
-        throw ctx.authExpired(
-          '美的会员 Cookie 已失效，请更新 WX_MIDEA_ACCOUNTS / WX_MIDEA_COOKIE：' +
-            (error.message || ''),
-        );
+      if (error instanceof NotRegisteredError) {
+        throw ctx.manualRequired('美的会员还未注册，请先执行注册脚本：' + error.message, {
+          details: { action: 'register' },
+        });
       }
       throw error;
     }
 
-    const balance =
-      result.data && typeof result.data.balance === 'number' ? result.data.balance : null;
-    if (balance !== null) {
+    if (typeof result.balance === 'number') {
       await ctx.points.sync({
-        balance,
+        balance: result.balance,
         estimated: false,
-        rulesText: '美的会员每日签到和互动营销签到积分，具体以小程序页面为准',
+        rulesText: '美的会员 VipScore 积分，具体以小程序页面为准',
       });
     }
 
@@ -422,10 +398,19 @@ module.exports = {
       ok: result.ok,
       message: result.message,
       alreadyDone: result.alreadyDone,
-      metrics: balance === null ? undefined : { pointsAfter: balance },
-      data: result.data,
+      metrics:
+        typeof result.balance === 'number'
+          ? { pointsAfter: result.balance, earned: result.earned }
+          : undefined,
+      details: result.details,
+      data: {
+        balance: typeof result.balance === 'number' ? result.balance : null,
+        mobile: maskPhone(result.mobile),
+        level: result.level || null,
+      },
     };
   },
   MideaTask,
-  __test: { parseCredential, numeric, maskMobile, isAuthMessage, isAlreadySigned },
+  phoneAuthOf,
+  __test: { numeric, maskPhone, isNotRegistered, phoneAuthOf },
 };

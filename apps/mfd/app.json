@@ -20,6 +20,16 @@
       "enabled": true
     },
     {
+      "name": "注册",
+      "filePath": "register.js",
+      "cron": "",
+      "capabilities": [
+        "register"
+      ],
+      "description": "解包接口：authorizeV2 登录后调用 mobilePhoneV4 绑定手机号并校验会员。",
+      "enabled": false
+    },
+    {
       "name": "积分商品",
       "filePath": "products.js",
       "cron": "20 9 * * *",
@@ -31,5 +41,5 @@
     }
   ],
   "registrationMode": "manual",
-  "registrationNote": "需在小程序完成手机号+短信验证码注册；当前账号已注册，最新接口已对齐并签到成功"
+  "registrationNote": "mobilePhoneV4 返回风控错误，需小程序内短信/设备验证；脚本保留待排查"
 }

@@ -29,6 +29,16 @@
       ],
       "description": "只读同步积分商城商品/库存（/mall/spu/search，公开接口）。",
       "enabled": true
+    },
+    {
+      "name": "注册",
+      "filePath": "register.js",
+      "cron": "",
+      "capabilities": [
+        "register"
+      ],
+      "description": "已注册直接返回；未注册时用 YYB 手机号授权更新 upms 账号并注册洽洽会员。",
+      "enabled": true
     }
   ],
   "registrationMode": "auto",

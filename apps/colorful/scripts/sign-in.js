@@ -509,6 +509,8 @@ module.exports = {
     };
   },
   ColorfulTask,
+  SessionExpiredError,
+  ApiError,
   __test: {
     isSuccess,
     isTokenMessage,

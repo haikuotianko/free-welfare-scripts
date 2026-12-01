@@ -13,6 +13,16 @@
       "capabilities": ["sign_in", "points"],
       "description": "微信 code 登录、查询积分、每日签到并同步积分",
       "enabled": true
+    },
+    {
+      "name": "注册",
+      "filePath": "register.js",
+      "cron": "",
+      "capabilities": ["register"],
+      "description": "已注册直接返回；未注册时用 YYB 手机号授权调用 register-by-phone 注册会员。",
+      "enabled": true
     }
-  ]
+  ],
+  "registrationMode": "auto",
+  "registrationNote": "使用 YYB 手机号授权自动注册"
 }

@@ -28,6 +28,18 @@
       ],
       "description": "只读同步积分商城商品与库存（custom/getgoodlists，公开接口）",
       "enabled": true
+    },
+    {
+      "name": "注册",
+      "filePath": "register.js",
+      "cron": "",
+      "capabilities": [
+        "register"
+      ],
+      "description": "已完善资料直接返回；未完善时用 YYB 手机号授权登录并保存资料，默认生日 2000-01-01、性别男。",
+      "enabled": true
     }
-  ]
+  ],
+  "registrationMode": "one_click",
+  "registrationNote": "注册独立为「注册」脚本；默认生日 2000-01-01、性别男，手机号由当前微信账号提供"
 }

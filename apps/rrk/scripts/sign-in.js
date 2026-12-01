@@ -1,129 +1,47 @@
 'use strict';
 
 /**
- * 红人库（微盟 OneCRM 签到）每日签到。
+ * 红人通告（wxf906d2ade27aaf00）每日签到。
  *
- * 迁移自青龙脚本 rrk.js，保留原接口、微盟网关头和业务包结构：
- *   - POST /fe/mapi/user/loginX                          code 换 X-WX-Token / wid
- *   - POST /api3/onecrm/mactivity/sign/misc/sign/activity/c/signMainInfo
- *                                                        查询今日是否已签
- *   - POST /api3/onecrm/mactivity/sign/misc/sign/activity/core/c/sign
- *                                                        签到
- *   - POST /api3/onecrm/point/myPoint/getSimpleAccountInfo
- *                                                        查询可用积分
+ * 新包接口（https://api.hongren.cc/api/）：
+ *   - POST login/wxminiapp/get_tmp_token   { code } -> token
+ *   - POST login/wxminiapp/login_by_token  { token, ... } -> is_reg / reg_id / s_id
+ *   - POST sign                            {} -> 签到 +1 金币
+ *   - POST coin/index/wxminiapp            {} -> coin 金币余额
+ *   - POST user/user_index                 {} -> issign / user_info
  *
- * 业务成功码 errcode=0；重复签到 errcode=60070013000332 视为已签到。
- * 未注册会员时抛 ctx.manualRequired(..., { details: { action: 'register' } })。
- * 一个 Run 只处理 ctx.account。
+ * 请求体统一带 s_id、version、platform、timestamp；登录返回的 s_id 就是会话。
+ * 未注册时 login_by_token 返回 is_reg=0 和 reg_id，需要先跑 register.js。
  */
 
 const { createLegacyAdapter } = require('@free-welfare/sdk');
 
-const MINI_APP_ID = 'wx44356198837c0121';
-const API_BASE = 'https://xapi.weimob.com';
-const PAGE_VERSION = '93';
-const CACHE_TTL_SECONDS = 7 * 86400;
+const MINI_APP_ID = 'wxf906d2ade27aaf00';
+const API_BASE = 'https://api.hongren.cc/api';
+const VERSION = '3.7.1';
+const PLATFORM = 'hrtg_wxminapp_windows';
 const USER_AGENT =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) ' +
   'Chrome/132.0.0.0 Safari/537.36 MicroMessenger/7.0.20.1781(0x6700143B) ' +
   'NetType/WIFI MiniProgramEnv/Windows WindowsWechat/WMPF';
 
-const EP_LOGIN = '/fe/mapi/user/loginX';
-const EP_SIGN_STATUS = '/api3/onecrm/mactivity/sign/misc/sign/activity/c/signMainInfo';
-const EP_SIGN = '/api3/onecrm/mactivity/sign/misc/sign/activity/core/c/sign';
-const EP_POINT = '/api3/onecrm/point/myPoint/getSimpleAccountInfo';
+const EP_TMP_TOKEN = '/login/wxminiapp/get_tmp_token';
+const EP_LOGIN = '/login/wxminiapp/login_by_token';
+const EP_BIND_PHONE = '/login/wxminiapp/bind_phone';
+const EP_USER_INDEX = '/user/user_index';
+const EP_USER_INFO_GET = '/user/user_info/get';
+const EP_USER_INFO_SET = '/user/user_info/set';
+const EP_SIGN = '/sign';
+const EP_COIN = '/coin/index/wxminiapp';
 
-// 这家小程序绑定的固定商户配置（原脚本硬编码常量，非个人凭证）。
-const WEIMOB = {
-  bosId: '4020386662105',
-  cid: '114397105',
-  vid: 6015049204105,
-  vidType: 2,
-  productId: 146,
-  productInstanceId: 1021082105,
-  productVersionId: '10003',
-  merchantId: 2000027614105,
-  tcode: 'weimob',
-};
-
-const SIGN_BASIC_INFO = {
-  vid: WEIMOB.vid,
-  vidType: WEIMOB.vidType,
-  bosId: Number(WEIMOB.bosId),
-  productId: WEIMOB.productId,
-  productInstanceId: WEIMOB.productInstanceId,
-  productVersionId: WEIMOB.productVersionId,
-  merchantId: WEIMOB.merchantId,
-  tcode: WEIMOB.tcode,
-  cid: Number(WEIMOB.cid),
-};
-
-// 积分接口使用 productId=1 / usercenter 实例。
-const POINT_BASIC_INFO = {
-  vid: WEIMOB.vid,
-  vidType: WEIMOB.vidType,
-  bosId: Number(WEIMOB.bosId),
-  productId: 1,
-  productInstanceId: 1021218105,
-  productVersionId: '36000',
-  merchantId: WEIMOB.merchantId,
-  tcode: WEIMOB.tcode,
-  cid: Number(WEIMOB.cid),
-};
-
-const SIGN_EXTEND_INFO = {
-  wxTemplateId: 7912,
-  analysis: [],
-  bosTemplateId: 1000001980,
-  childTemplateIds: [
-    { customId: 90004, version: 'crm@0.1.62' },
-    { customId: 90002, version: 'ec@67.1' },
-    { customId: 90006, version: 'hudong@0.0.227' },
-    { customId: 90008, version: 'cms@0.0.503' },
-  ],
-  quickdeliver: { enable: 'false' },
-  youshu: { enable: 'false' },
-  source: 1,
-  channelsource: 5,
-  refer: 'onecrm-signgift',
-  mpScene: 1302,
-};
-
-// 业务请求需要这组微盟网关路由头，否则网关无法定位 vid 对应的 OneCRM 签到实例。
-const MERCHANT_HEADERS = {
-  'x-wmsdk-vid': String(WEIMOB.vid),
-  'x-biz-id': String(WEIMOB.productId),
-  'x-component-is': 'onecrm/signgift',
-  'cloud-bosid': WEIMOB.bosId,
-  'weimob-bosId': WEIMOB.bosId,
-  'weimob-cid': WEIMOB.cid,
-};
-
-// 登录只需要商户 bos/cid 头。
-const LOGIN_HEADERS = {
-  'weimob-bosId': WEIMOB.bosId,
-  'weimob-cid': WEIMOB.cid,
-};
-
-/** 业务或网络错误。 */
 class ApiError extends Error {
-  constructor(message, code, status) {
+  constructor(message, details) {
     super(message);
     this.name = 'ApiError';
-    this.code = code;
-    this.status = status;
+    this.details = details || {};
   }
 }
 
-/** 登录态失效，需要重新取 code 登录。 */
-class SessionExpiredError extends Error {
-  constructor(message) {
-    super(message);
-    this.name = 'SessionExpiredError';
-  }
-}
-
-/** 微信号还没在红人库注册会员。 */
 class NotRegisteredError extends Error {
   constructor(message) {
     super(message);
@@ -131,15 +49,23 @@ class NotRegisteredError extends Error {
   }
 }
 
-function short(value, max = 200) {
-  if (value === undefined || value === null) return '';
-  const text = typeof value === 'string' ? value : JSON.stringify(value);
-  if (!text) return '';
-  const safe = text.replace(
-    /"(token|accessToken|access_token|jwt|code|wid|mobile|phone)"\s*:\s*"[^"]*"/gi,
-    '"$1":"***"',
-  );
-  return safe.length > max ? `${safe.slice(0, max)}...` : safe;
+class ProfileIncompleteError extends Error {
+  constructor(message) {
+    super(message);
+    this.name = 'ProfileIncompleteError';
+  }
+}
+
+class SessionExpiredError extends Error {
+  constructor(message) {
+    super(message);
+    this.name = 'SessionExpiredError';
+  }
+}
+
+function short(value, max = 300) {
+  const text = typeof value === 'string' ? value : JSON.stringify(value || {});
+  return text.length > max ? text.slice(0, max) + '...' : text;
 }
 
 function numeric(value) {
@@ -148,302 +74,277 @@ function numeric(value) {
   return Number.isFinite(number) ? number : null;
 }
 
-function extractToken(data) {
-  if (!data || typeof data !== 'object') return '';
-  const inner = data.data && typeof data.data === 'object' ? data.data : {};
-  for (const key of ['token', 'accessToken', 'access_token', 'jwt']) {
-    const value = data[key] || inner[key];
-    if (value && String(value) !== 'null') return String(value);
-  }
-  return '';
+function maskPhone(value) {
+  const text = String(value || '');
+  return /^\d{11}$/.test(text) ? text.replace(/^(\d{3})\d{4}(\d{4})$/, '$1****$2') : text;
 }
 
-const isOk = (res) => Number(res && res.errcode) === 0;
-const messageOf = (res) => {
-  if (!res) return '';
-  return String(res.errmsg || res.msg || short(res));
-};
-const isAlreadyDone = (text) =>
-  /已签|已经签|签到过|重复|已完成|60070013000332|already/i.test(String(text || ''));
-const isAuthError = (text) =>
-  /登录|token|未授权|失效|过期|未登录|1041|401|403/i.test(String(text || ''));
-const isRegisterMessage = (text) => /注册|未激活|会员|绑定|授权/.test(String(text || ''));
-// 活动时间窗口/实例下线，签到活动轮换时命中。
-const isActivityClosed = (text) =>
-  /活动未开始|活动已结束|活动不存在|活动已下线|活动未开启|活动已过期|活动结束|在用的OneCRM实例|OneCRM实例为空|60070012100039/.test(
-    String(text || ''),
-  );
+function isAlreadySigned(message) {
+  return /已签|已经签|重复|今日.*签|今天.*签|签过/.test(String(message || ''));
+}
 
-/** 拼出签到奖励文本，字段与青龙脚本一致。 */
-function rewardText(data) {
-  const source = data && typeof data === 'object' ? data : {};
-  const fixed = source.fixedReward || {};
-  const extra = source.extraReward || {};
-  const rewards = [];
-  if (Number(fixed.points) > 0) rewards.push(`${fixed.points}${source.pointName || '积分'}`);
-  if (Number(fixed.growth) > 0) rewards.push(`${fixed.growth}${source.growthName || '成长值'}`);
-  if (Number(fixed.amount) > 0) rewards.push(`${fixed.amount}元`);
-  if (Number(extra.points) > 0) rewards.push(`额外${extra.points}${source.pointName || '积分'}`);
-  return rewards.join('、');
+function isSessionExpired(status, message) {
+  return (
+    Number(status) === -998 ||
+    Number(status) === -999 ||
+    /登录状态已过期|请重新登录|token.*(?:失效|过期)/i.test(String(message || ''))
+  );
+}
+
+function isProfileIncomplete(status, message) {
+  return Number(status) === -995 || /信息不完善|完善资料|待完善资料/.test(String(message || ''));
 }
 
 class RrkTask {
   constructor(adapter) {
     this.a = adapter;
-    this.token = '';
-    this.wid = '';
+    this.tmpToken = '';
+    this.regId = '';
+    this.sId = '';
+    this.isReg = false;
   }
 
-  headers(extra = {}) {
-    const headers = {
-      'User-Agent': USER_AGENT,
-      'Content-Type': 'application/json',
-      Accept: '*/*',
-      Referer: `https://servicewechat.com/${MINI_APP_ID}/${PAGE_VERSION}/page-frame.html`,
-      'Accept-Language': 'zh-CN,zh;q=0.9',
-      ...extra,
-    };
-    if (this.token) headers['X-WX-Token'] = this.token;
-    return headers;
-  }
-
-  async post(apiPath, body, extraHeaders = {}) {
+  async post(apiPath, body) {
     let response;
     try {
       response = await this.a.request({
         method: 'POST',
         url: API_BASE + apiPath,
-        headers: this.headers(extraHeaders),
-        body: body || {},
+        headers: {
+          'User-Agent': USER_AGENT,
+          'Content-Type': 'application/json',
+          Accept: '*/*',
+          Referer: `https://servicewechat.com/${MINI_APP_ID}/${VERSION}/page-frame.html`,
+        },
+        body: {
+          s_id: this.sId,
+          version: VERSION,
+          platform: PLATFORM,
+          timestamp: Date.now(),
+          ...(body || {}),
+        },
         timeoutMs: 20000,
       });
     } catch (error) {
-      throw new ApiError('请求失败：' + (error.message || error), error.code, error.status);
+      throw new ApiError(`${apiPath} 请求失败：${error.message || error}`, {
+        path: apiPath,
+        cause: String(error && error.code),
+      });
     }
 
-    if (response.status !== 200) {
-      // 原脚本在非 200 但返回 JSON 对象时继续按业务码判断。
-      if (response.data && typeof response.data === 'object') return response.data;
-      throw new ApiError(
-        `${apiPath} HTTP ${response.status}: ${short(response.data || response.text)}`,
-        undefined,
-        response.status,
-      );
+    const data = response.data !== undefined ? response.data : response.text;
+    let payload = data;
+    if (typeof payload === 'string') {
+      try {
+        payload = JSON.parse(payload);
+      } catch {
+        throw new ApiError(`${apiPath} 返回非 JSON：${short(payload)}`, {
+          path: apiPath,
+          status: response.status,
+        });
+      }
     }
-    return response.data;
-  }
-
-  loginBody(code) {
-    return {
-      appid: MINI_APP_ID,
-      basicInfo: {
-        bosId: WEIMOB.bosId,
-        cid: WEIMOB.cid,
-        tcode: 'weimob',
-        vid: String(WEIMOB.vid),
-      },
-      env: 'production',
-      extendInfo: { source: 1 },
-      is_pre_fetch_open: true,
-      parentVid: 0,
-      pid: WEIMOB.bosId,
-      storeId: '0',
-      code,
-      queryAuthConfig: true,
-    };
-  }
-
-  bizBody() {
-    return {
-      appid: MINI_APP_ID,
-      basicInfo: { ...SIGN_BASIC_INFO },
-      extendInfo: { ...SIGN_EXTEND_INFO },
-      queryParameter: 'null',
-      i18n: { language: 'zh', timezone: '8' },
-      pid: '',
-      storeId: '',
-      customInfo: { source: 0, wid: this.wid },
-    };
-  }
-
-  pointBody() {
-    return {
-      appid: MINI_APP_ID,
-      basicInfo: { ...POINT_BASIC_INFO },
-      extendInfo: { ...SIGN_EXTEND_INFO, refer: 'cms-usercenter' },
-      queryParameter: 'null',
-      i18n: { language: 'zh', timezone: '8' },
-      pid: '',
-      storeId: '',
-      targetBasicInfo: { productInstanceId: WEIMOB.productInstanceId },
-      request: {},
-    };
-  }
-
-  async loadAuth() {
-    const cached = await this.a.cacheGet('auth', null);
-    if (cached && cached.token) {
-      this.token = String(cached.token);
-      this.wid = String(cached.wid || '');
-      return true;
+    if (!payload || typeof payload !== 'object') {
+      throw new ApiError(`${apiPath} 返回空结果`, {
+        path: apiPath,
+        status: response.status,
+      });
     }
-    return false;
-  }
-
-  async saveAuth() {
-    if (!this.token) return;
-    await this.a.cacheSet(
-      'auth',
-      { token: this.token, wid: this.wid, updatedAt: new Date().toISOString() },
-      CACHE_TTL_SECONDS,
-    );
-  }
-
-  async clearAuth() {
-    this.token = '';
-    this.wid = '';
-    await this.a.cacheDelete('auth');
+    const outerCode = String(payload.code ?? '');
+    if (outerCode !== '200' && outerCode !== '0') {
+      throw new ApiError(`${apiPath} 外层错误：${short(payload)}`, {
+        path: apiPath,
+        status: response.status,
+        code: payload.code,
+      });
+    }
+    const result = payload.result && typeof payload.result === 'object' ? payload.result : payload;
+    return { ...result, __outer: payload };
   }
 
   async login() {
     const code = await this.a.getCode({ appId: MINI_APP_ID });
-    const res = await this.post(EP_LOGIN, this.loginBody(code), LOGIN_HEADERS);
-    this.token = extractToken(res);
-    this.wid = String((res && res.data && res.data.wid) || '');
-    if (!isOk(res) || !this.token) {
-      throw new NotRegisteredError(messageOf(res) || '登录未返回 token');
+    const tmp = await this.post(EP_TMP_TOKEN, { code, s_id: '' });
+    const tmpToken = tmp && tmp.data && tmp.data.token;
+    if (Number(tmp.status) !== 1 || !tmpToken) {
+      throw new ApiError('获取登录临时 token 失败：' + short(tmp), { step: 'getTmpToken' });
     }
-    await this.saveAuth();
-    this.a.ctx.log.info('登录成功');
+    this.tmpToken = String(tmpToken);
+
+    const login = await this.post(EP_LOGIN, {
+      token: this.tmpToken,
+      avatarUrl: '',
+      nickName: '',
+      brand: 'microsoft',
+      model: 'PC',
+      system: 'Windows',
+      s_id: '',
+    });
+    const data = login && login.data && typeof login.data === 'object' ? login.data : {};
+    if (data.s_id) {
+      this.sId = String(data.s_id);
+      this.isReg = Number(data.is_reg) === 1;
+      this.a.ctx.log.info('登录成功');
+      return { ...data, status: login.status, message: login.message };
+    }
+    if (isSessionExpired(login.status, login.message)) {
+      throw new SessionExpiredError(login.message || '登录态失效');
+    }
+    if (Number(login.status) === 1 && Number(data.is_reg) === 0) {
+      this.regId = String(data.reg_id || '');
+      throw new NotRegisteredError(login.message || '微信账号还未注册红人通告');
+    }
+    throw new ApiError('登录失败：' + short(login), { step: 'loginByToken' });
   }
 
-  async checkSignStatus() {
-    const res = await this.post(EP_SIGN_STATUS, this.bizBody(), MERCHANT_HEADERS);
-    if (isOk(res)) {
-      const data = (res && res.data) || {};
-      return {
-        ok: true,
-        signed: data.hasSign === true || data.isSign === true,
-        days:
-          data.activityCumulativeSignDays ??
-          data.monthCumulativeSignDays ??
-          data.signedDate,
-      };
+  async userIndex() {
+    const res = await this.post(EP_USER_INDEX, {});
+    if (Number(res.status) === 1 && res.data) return res.data;
+    if (isProfileIncomplete(res.status, res.message)) {
+      throw new ProfileIncompleteError(res.message || '资料未完善');
     }
-    return { ok: false, res };
+    if (isSessionExpired(res.status, res.message)) {
+      throw new SessionExpiredError(res.message || '登录态失效');
+    }
+    throw new ApiError('获取用户信息失败：' + short(res), { step: 'userIndex' });
   }
 
-  async queryPoints() {
-    try {
-      const res = await this.post(EP_POINT, this.pointBody(), MERCHANT_HEADERS);
-      if (isOk(res) && res.data) {
-        const balance = numeric(res.data.availablePoint);
-        if (balance !== null) this.a.ctx.log.info('积分：可用 ' + balance);
-        return balance;
+  async getProfile() {
+    const res = await this.post(EP_USER_INFO_GET, {});
+    if (Number(res.status) === 1 && res.data) return res.data;
+    if (isSessionExpired(res.status, res.message)) {
+      throw new SessionExpiredError(res.message || '登录态失效');
+    }
+    throw new ApiError('获取资料失败：' + short(res), { step: 'getProfile' });
+  }
+
+  defaultProfile() {
+    const nickname = String(this.a.account.remark || '微信用户').trim().slice(0, 5) || '微信用户';
+    return {
+      nickname,
+      sex: 1,
+      birthday: '1990-01-01',
+      identity: '1',
+      province: '110000',
+      city: '110100',
+      area: '110101',
+      province_name: '北京市',
+      city_name: '北京市',
+      area_name: '东城区',
+      avatar: '',
+    };
+  }
+
+  profileMissing(profile) {
+    return (
+      !profile ||
+      !String(profile.nickname || '').trim() ||
+      !Number(profile.sex) ||
+      !profile.birthday ||
+      !profile.identity ||
+      !Number(profile.province) ||
+      !Number(profile.city) ||
+      !Number(profile.area)
+    );
+  }
+
+  async setProfile() {
+    const body = this.defaultProfile();
+    const res = await this.post(EP_USER_INFO_SET, body);
+    if (Number(res.status) !== 1) {
+      if (isSessionExpired(res.status, res.message)) {
+        throw new SessionExpiredError(res.message || '登录态失效');
       }
-      this.a.ctx.log.warn('查询积分失败：' + (messageOf(res) || '未知错误'));
+      throw new ApiError('保存资料失败：' + short(res), { step: 'setProfile' });
+    }
+    this.a.ctx.log.info('已补齐必填资料');
+    return body;
+  }
+
+  async ensureProfile() {
+    let profile = null;
+    try {
+      profile = await this.getProfile();
     } catch (error) {
-      // 积分只是附带信息，失败不影响签到结论。
-      this.a.ctx.log.warn('查询积分失败：' + (error.message || error));
+      if (!(error instanceof ApiError)) throw error;
+      // 没有资料时按空资料处理，继续尝试保存。
+      this.a.ctx.log.warn('读取资料失败，按未完善资料处理：' + error.message);
+    }
+    if (this.profileMissing(profile)) {
+      await this.setProfile();
+      profile = await this.getProfile();
+    }
+    if (this.profileMissing(profile)) {
+      throw new ProfileIncompleteError('必填资料保存后仍未生效');
+    }
+    return profile;
+  }
+
+  async bindPhone(auth) {
+    const res = await this.post(EP_BIND_PHONE, {
+      invite_user_id: '',
+      share_user_id: '',
+      share_path: '',
+      token: this.tmpToken,
+      reg_id: this.regId,
+      encryptedData: auth.encryptedData,
+      iv: auth.iv,
+      brand: 'microsoft',
+      model: 'PC',
+      system: 'Windows',
+      s_id: '',
+    });
+    const data = res && res.data && typeof res.data === 'object' ? res.data : {};
+    if ((Number(res.status) === 1 || Number(res.status) === 2) && data.s_id) {
+      this.sId = String(data.s_id);
+      this.isReg = Number(data.is_reg) === 1 || Number(res.status) === 2;
+      return res;
+    }
+    if (isSessionExpired(res.status, res.message)) {
+      throw new SessionExpiredError(res.message || '登录态失效');
+    }
+    throw new ApiError('绑定手机号失败：' + short(res), { step: 'bindPhone' });
+  }
+
+  async points() {
+    try {
+      const res = await this.post(EP_COIN, {});
+      if (Number(res.status) === 1 && res.data) {
+        const balance = numeric(res.data.coin);
+        if (balance !== null) return balance;
+      }
+      this.a.ctx.log.warn('查询金币失败：' + short(res));
+    } catch (error) {
+      this.a.ctx.log.warn('查询金币失败：' + (error.message || error));
     }
     return null;
   }
 
-  async relogin() {
-    this.a.ctx.log.info('会话失效，重新登录后重试');
-    await this.clearAuth();
-    await this.login();
-  }
-
-  async sign(retry = true) {
-    const status = await this.checkSignStatus();
-    if (status.ok && status.signed) {
-      return {
-        ok: true,
-        alreadyDone: true,
-        message:
-          '今日已签到' + (status.days ? `，累计 ${status.days} 天` : ''),
-        days: status.days,
-      };
+  async sign() {
+    const info = await this.userIndex();
+    if (info.issign === true || Number(info.issign) === 1) {
+      return { ok: true, alreadyDone: true, message: '今天已经签到过了' };
     }
 
-    if (!status.ok) {
-      const message = messageOf(status.res);
-      if (isActivityClosed(message) || isActivityClosed(status.res && status.res.errcode)) {
-        return {
-          ok: false,
-          message:
-            '该商户当前无在用的 OneCRM 签到实例/活动已下线：' +
-            (message || '签到活动不可用'),
-          details: {
-            errcode: status.res && status.res.errcode,
-            errmsg: message,
-            action: 'merchant_activity_closed',
-          },
-        };
-      }
-
-      if (retry && isAuthError(message)) {
-        await this.relogin();
-        return this.sign(false);
-      }
-      if (isAuthError(message)) throw new SessionExpiredError(message);
-      if (isRegisterMessage(message)) throw new NotRegisteredError(message);
-
-      // 查询状态失败但非鉴权/会员问题：继续直接尝试签到。
-      this.a.ctx.log.warn(`查询签到状态失败（${message}），直接尝试签到`);
+    const res = await this.post(EP_SIGN, {});
+    if (Number(res.status) === 1) {
+      return { ok: true, alreadyDone: false, message: '签到成功' };
     }
-
-    const res = await this.post(EP_SIGN, this.bizBody(), MERCHANT_HEADERS);
-    if (isOk(res)) {
-      const data = (res && res.data) || {};
-      const rewards = rewardText(data);
-      return {
-        ok: true,
-        alreadyDone: false,
-        message: '签到成功' + (rewards ? `：${rewards}` : ''),
-        days: data.activityCumulativeSignDays ?? data.monthCumulativeSignDays,
-        earnedPoints: numeric(data.fixedReward && data.fixedReward.points) || 0,
-      };
+    if (isAlreadySigned(res.message)) {
+      return { ok: true, alreadyDone: true, message: '今天已经签到过了' };
     }
-
-    const message = messageOf(res);
-    if (isAlreadyDone(message) || isAlreadyDone(res && res.errcode)) {
-      return { ok: true, alreadyDone: true, message: `今日已签到（${message}）` };
+    if (isProfileIncomplete(res.status, res.message)) {
+      throw new ProfileIncompleteError(res.message || '资料未完善');
     }
-    if (isActivityClosed(message)) {
-      return {
-        ok: false,
-        message: '签到活动当前未开启/已结束：' + (message || '签到活动不可用'),
-        details: {
-          errcode: res && res.errcode,
-          errmsg: message,
-          action: 'merchant_activity_closed',
-        },
-      };
+    if (isSessionExpired(res.status, res.message)) {
+      throw new SessionExpiredError(res.message || '登录态失效');
     }
-    if (retry && isAuthError(message)) {
-      await this.relogin();
-      return this.sign(false);
-    }
-    if (isAuthError(message)) throw new SessionExpiredError(message);
-    if (isRegisterMessage(message)) throw new NotRegisteredError(message);
-
     return {
       ok: false,
-      message: '签到失败：' + (message || '未知错误'),
-      details: { errcode: res && res.errcode, errmsg: message },
+      alreadyDone: false,
+      message: '签到失败：' + (res.message || short(res)),
+      details: { status: res.status, message: res.message || short(res) },
     };
-  }
-
-  async run() {
-    const cached = await this.loadAuth();
-    if (cached) this.a.ctx.log.info('使用缓存 token');
-    if (!this.token) await this.login();
-
-    const result = await this.sign();
-    const points = await this.queryPoints();
-    return { ...result, points };
   }
 }
 
@@ -452,28 +353,41 @@ module.exports = {
     const adapter = createLegacyAdapter(ctx);
     const task = new RrkTask(adapter);
 
+    let before = null;
     let result;
     try {
-      result = await task.run();
+      await task.login();
+      before = await task.points();
+      result = await task.sign();
     } catch (error) {
       if (error instanceof NotRegisteredError) {
         throw ctx.manualRequired(
-          '该微信号还没在红人库注册会员，请先在小程序里注册一次：' + error.message,
+          '微信账号还未注册红人通告，请先执行注册脚本：' + (error.message || ''),
+          { details: { action: 'register' } },
+        );
+      }
+      if (error instanceof ProfileIncompleteError) {
+        throw ctx.manualRequired(
+          '红人通告资料未完善，请先执行注册脚本补齐必填资料：' + (error.message || ''),
           { details: { action: 'register' } },
         );
       }
       if (error instanceof SessionExpiredError) {
-        throw ctx.authExpired('登录态失效：' + (error.message || 'token 已过期'));
+        throw ctx.authExpired('登录态失效：' + (error.message || ''));
       }
       throw error;
     }
 
-    const balance = typeof result.points === 'number' ? result.points : null;
+    const after = await task.points();
+    const balance = after === null ? before : after;
+    const earned =
+      before !== null && after !== null && after > before ? after - before : undefined;
+
     if (balance !== null) {
       await ctx.points.sync({
         balance,
         estimated: false,
-        rulesText: '红人库每日签到积分，具体以小程序页面为准',
+        rulesText: '红人通告每日签到奖励金币，具体以小程序页面为准',
       });
     }
 
@@ -482,28 +396,20 @@ module.exports = {
       message: result.message,
       alreadyDone: result.alreadyDone,
       metrics:
-        balance === null && !result.earnedPoints
+        balance === null
           ? undefined
           : {
-              pointsAfter: balance === null ? undefined : balance,
-              earned: result.earnedPoints || undefined,
+              pointsAfter: balance,
+              earned,
             },
       details: result.details,
       data: {
         balance,
-        days: result.days === undefined ? null : result.days,
+        coinBefore: before,
+        coinAfter: after,
       },
     };
   },
   RrkTask,
-  __test: {
-    extractToken,
-    rewardText,
-    numeric,
-    isOk,
-    isAlreadyDone,
-    isAuthError,
-    isRegisterMessage,
-    isActivityClosed,
-  },
+  __test: { numeric, maskPhone, isAlreadySigned, isSessionExpired, isProfileIncomplete },
 };

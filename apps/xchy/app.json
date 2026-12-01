@@ -11,8 +11,19 @@
       "filePath": "sign-in.js",
       "cron": "24 7,19 * * *",
       "capabilities": ["sign_in", "points"],
-      "description": "微信 code 经 PASSPORT gateway 换 cticket，查询签到状态并签到；携程运行态校验可能拦截写接口",
+      "description": "微信 code 经 PASSPORT gateway 换 cticket，查询签到状态并签到；未注册时提示一键注册。",
+      "enabled": true
+    },
+    {
+      "name": "注册",
+      "filePath": "register.js",
+      "capabilities": [
+        "register"
+      ],
+      "description": "mobileAuthenticate + userRegisterByToken 注册携程会员；已用 l 实测成功",
       "enabled": true
     }
-  ]
+  ],
+  "registrationMode": "one_click",
+  "registrationNote": "注册=微信手机号授权 + 携程 userRegisterByToken；已实测成功"
 }

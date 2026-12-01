@@ -18,8 +18,18 @@
       ],
       "description": "取服务端时间戳签名登录 → 查签到状态 → 签到 → 查询积分账户。",
       "enabled": false
+    },
+    {
+      "name": "注册",
+      "filePath": "register.js",
+      "cron": "",
+      "capabilities": [
+        "register"
+      ],
+      "description": "使用 YYB 手机号授权注册爱裹账号；已注册时直接返回，可在应用脚本里直接运行测试。",
+      "enabled": true
     }
   ],
   "registrationMode": "one_click",
-  "registrationNote": "未注册时运行结果提供一键注册操作，使用 YYB 手机号授权注册"
+  "registrationNote": "注册独立为「注册」脚本，可直接在应用脚本里运行测试；使用 YYB 手机号授权注册"
 }

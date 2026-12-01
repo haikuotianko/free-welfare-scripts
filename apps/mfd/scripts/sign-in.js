@@ -409,5 +409,8 @@ module.exports = {
     };
   },
   MfdTask,
+  RegistrationRequiredError,
+  SessionExpiredError,
+  ApiError,
   __test: { isTokenError, numeric },
 };

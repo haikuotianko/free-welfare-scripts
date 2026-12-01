@@ -17,6 +17,18 @@
       ],
       "description": "双 code 登录（unique_identity + apitoken）、会员状态检查、手机号授权注册、查询签到活动并签到。",
       "enabled": true
+    },
+    {
+      "name": "注册",
+      "filePath": "register.js",
+      "cron": "",
+      "capabilities": [
+        "register"
+      ],
+      "description": "已注册会员直接返回；未注册时用 YYB 手机号授权 code 换 check_id 并注册加多宝Club 会员。",
+      "enabled": true
     }
-  ]
+  ],
+  "registrationMode": "auto",
+  "registrationNote": "使用 YYB 手机号授权自动注册"
 }

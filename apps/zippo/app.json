@@ -15,8 +15,19 @@
       "capabilities": [
         "sign_in"
       ],
-      "description": "微信 code 静默登录、读取会员资料并每日签到，缓存 token 失效自动重登。",
+      "description": "微信 code 静默登录、读取会员资料并每日签到，缓存 token 失效自动重登；未绑定手机号时提示一键注册。",
+      "enabled": true
+    },
+    {
+      "name": "注册",
+      "filePath": "register.js",
+      "capabilities": [
+        "register"
+      ],
+      "description": "手机号授权 + register_member 注册会员；已用 l 实测成功",
       "enabled": true
     }
-  ]
+  ],
+  "registrationMode": "one_click",
+  "registrationNote": "注册=微信手机号授权 + register_member；已实测成功"
 }

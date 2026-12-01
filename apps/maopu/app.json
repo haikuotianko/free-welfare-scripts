@@ -16,10 +16,20 @@
         "sign_in",
         "points"
       ],
-      "description": "静默登录、查询签到状态、每日签到并同步积分；服务端要求先完善个人信息，当前暂停",
+      "description": "静默登录、查询签到状态、每日签到并同步积分；未完善资料时走手机号授权注册",
+      "enabled": true
+    },
+    {
+      "name": "注册",
+      "filePath": "register.js",
+      "cron": "",
+      "capabilities": [
+        "register"
+      ],
+      "description": "解包接口：手机号授权 code 调用 mobileUpdateByCode 绑定手机号；仍提示 -1000 时补默认资料（生日 2000-01-01、性别男）。",
       "enabled": true
     }
   ],
-  "registrationMode": "manual",
-  "registrationNote": "需手动注册；当前微信账号已注册并签到验证成功"
+  "registrationMode": "auto",
+  "registrationNote": "使用 YYB 手机号授权自动绑定手机号并补默认资料"
 }

@@ -11,8 +11,17 @@
       "filePath": "sign-in.js",
       "cron": "48 8 * * *",
       "capabilities": ["sign_in", "points"],
-      "description": "登录、查询积分、每日签到并同步积分",
+      "description": "登录、查询积分、每日签到并同步积分；已用 l 实测签到 +10",
+      "enabled": true
+    },
+    {
+      "name": "注册",
+      "filePath": "register.js",
+      "capabilities": ["register"],
+      "description": "registerKey + 手机号授权注册；已用 l 实测成功",
       "enabled": true
     }
-  ]
+  ],
+  "registrationMode": "one_click",
+  "registrationNote": "注册需要微信手机号授权；一键注册使用 YYB getPhoneAuth，已实测成功"
 }

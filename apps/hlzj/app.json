@@ -13,6 +13,21 @@
       "key": "HLZJ_INVITE_ID",
       "description": "authorized-login 的 invite_user_id（邀请人），可留空",
       "secret": false
+    },
+    {
+      "key": "name",
+      "description": "注册会员姓名，默认微信用户",
+      "secret": false
+    },
+    {
+      "key": "sex",
+      "description": "性别，1 男 / 2 女，默认 1",
+      "secret": false
+    },
+    {
+      "key": "birthday",
+      "description": "生日，YYYY-MM-DD，默认 2000-01-01",
+      "secret": false
     }
   ],
   "scripts": [
@@ -23,10 +38,19 @@
       "capabilities": [
         "sign_in"
       ],
-      "description": "code 换 unionId、授权登录、查询签到状态、每日签到并领取今日电力；未注册会员时提示人工注册，当前暂停启用",
-      "enabled": false
+      "description": "code 换 unionId、授权登录、查询签到状态、每日签到并领取今日电力；未注册会员时提示一键注册",
+      "enabled": true
+    },
+    {
+      "name": "注册",
+      "filePath": "register.js",
+      "capabilities": [
+        "register"
+      ],
+      "description": "GetDecryptMobile + WxaRegister 注册会员；已用 l 实测成功",
+      "enabled": true
     }
   ],
-  "registrationMode": "manual",
-  "registrationNote": "当前微信账号仍被识别为游客；需在海澜之家小程序绑定手机号并激活会员（已尝试注册）"
+  "registrationMode": "one_click",
+  "registrationNote": "注册=手机号解密后调用 WxaRegister；姓名默认微信用户，性别/生日读取 sex/birthday 环境变量，已实测成功"
 }

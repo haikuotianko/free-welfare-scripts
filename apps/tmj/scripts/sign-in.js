@@ -612,5 +612,8 @@ module.exports = {
     };
   },
   TmjTask,
+  RegisterRequiredError,
+  RegistrationError,
+  SessionExpiredError,
   __test: { signPayload, sha1Hex, todayInfo, normalizeDate, isTokenError, isAlreadyDone, getRows },
 };

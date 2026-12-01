@@ -17,8 +17,10 @@
         "sign_in",
         "points"
       ],
-      "description": "登录、查询会员资料、每日签到并同步积分；登录接口返回请求参数错误，当前暂停",
-      "enabled": false
+      "description": "登录、查询会员资料、每日签到并同步积分；登录即自动注册，已用 l 实测签到 +10 分",
+      "enabled": true
     }
-  ]
+  ],
+  "registrationMode": "auto",
+  "registrationNote": "微信 code 登录时自动创建会员，无需额外注册；登录需带 platform=mp-weixin 和非空昵称/头像"
 }

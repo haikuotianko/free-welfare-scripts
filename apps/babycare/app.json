@@ -15,8 +15,19 @@
       "capabilities": [
         "sign_in"
       ],
-      "description": "微信 code 登录 → 查询签到状态 → 签到；会话失效时重登重试一次。",
-      "enabled": false
+      "description": "微信 code 登录 → 查询签到状态 → 签到；未绑定手机号时提示一键注册，会话失效时重登重试一次。",
+      "enabled": true
+    },
+    {
+      "name": "注册",
+      "filePath": "register.js",
+      "capabilities": [
+        "register"
+      ],
+      "description": "wxMinaBind 绑定手机号完成注册；已用 l 实测成功",
+      "enabled": true
     }
-  ]
+  ],
+  "registrationMode": "one_click",
+  "registrationNote": "注册=微信手机号绑定；一键注册使用 YYB getPhoneAuth 的 encryptedData/iv，已实测成功"
 }

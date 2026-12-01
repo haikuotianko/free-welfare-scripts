@@ -1,18 +1,37 @@
 {
   "key": "rrk",
-  "name": "红人库",
-  "appId": "wx44356198837c0121",
-  "pointsName": "积分",
-  "description": "红人库（微盟 OneCRM）小程序每日签到",
-  "rootUrls": ["https://xapi.weimob.com"],
+  "name": "红人通告",
+  "appId": "wxf906d2ade27aaf00",
+  "pointsName": "金币",
+  "description": "红人通告（微信小程序）每日签到，签到得金币；支持手机号授权注册并补齐必填资料。",
+  "rootUrls": [
+    "https://api.hongren.cc",
+    "https://imgs.hongren.cc"
+  ],
   "scripts": [
+    {
+      "name": "注册",
+      "filePath": "register.js",
+      "cron": "",
+      "capabilities": [
+        "register"
+      ],
+      "description": "手机号授权绑定手机号，补齐必填资料完成红人通告注册；已用 l 实测成功",
+      "enabled": true
+    },
     {
       "name": "签到",
       "filePath": "sign-in.js",
       "cron": "34 10 * * *",
-      "capabilities": ["sign_in", "points"],
-      "description": "code 登录微盟 OneCRM，查询签到状态、每日签到并同步可用积分；商户当前无在用的签到实例，当前暂停",
-      "enabled": false
+      "capabilities": [
+        "sign_in",
+        "points"
+      ],
+      "description": "code 登录红人通告，查询签到状态并每日签到，同步金币余额",
+      "enabled": true
     }
-  ]
+  ],
+  "networkNotes": "新包 wxf906d2ade27aaf00（红人通告），接口 api.hongren.cc；手机号授权注册 + 每日签到已实测。",
+  "registrationMode": "auto",
+  "registrationNote": "手机号授权 + 补齐昵称/性别/生日/身份/地区必填资料；已用 l 实测成功。"
 }

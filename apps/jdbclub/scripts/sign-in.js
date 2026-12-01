@@ -118,6 +118,7 @@ class JdbClubTask {
     this.token = '';
     this.apitoken = '';
     this.unregistered = false;
+    this.registeredNow = false;
   }
 
   headers(withToken) {
@@ -333,6 +334,7 @@ class JdbClubTask {
           ? registerResult.data.register_member_result.member_id
           : '') || '';
       this.a.ctx.log.info('注册会员成功' + (memberId ? '（ID: ' + memberId + '）' : ''));
+      this.registeredNow = true;
       return true;
     }
 
@@ -516,5 +518,7 @@ module.exports = {
     };
   },
   JdbClubTask,
+  RegistrationError,
+  SessionExpiredError,
   __test: { chinaDateStr, formEncode, isAuthError, numeric },
 };

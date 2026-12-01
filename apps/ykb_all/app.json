@@ -1,11 +1,13 @@
 {
   "key": "ykb_all",
   "name": "盈客宝电玩",
-  "appId": "wxf133aa0a4f191ffc",
+  "appId": "wx973abe16617bcb41",
   "pointsName": "积分",
   "description": "盈客宝电玩（青龙 ykb_all 中的爱游乐东方门店）会员签到、积分与签到任务",
   "rootUrls": [
-    "https://pw.gzych.vip"
+    "https://pw.gzych.vip",
+    "https://res.gzych.net",
+    "https://ych-yingkebao.obs.cn-east-3.myhuaweicloud.com"
   ],
   "scripts": [
     {

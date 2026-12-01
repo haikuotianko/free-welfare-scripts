@@ -104,11 +104,14 @@ class QutaokaTask {
   headers(extra = {}) {
     const headers = {
       'Content-Type': 'application/x-www-form-urlencoded',
+      platform: 'mp-weixin',
+      adid: '',
+      clickid: '',
       'User-Agent': USER_AGENT,
       Referer: 'https://servicewechat.com/' + MINI_APP_ID + '/0/page-frame.html',
+      token: this.token || '',
       ...extra,
     };
-    if (this.token) headers.token = this.token;
     return headers;
   }
 
@@ -159,12 +162,50 @@ class QutaokaTask {
     await this.a.cacheDelete('auth');
   }
 
+  /** 登录接口要求非空昵称/头像；优先用 YYB 微信资料。 */
+  async yybProfile() {
+    try {
+      const response = await this.a.ctx.yyb.operateWxData({
+        app_id: MINI_APP_ID,
+        payload: {
+          api_name: 'webapi_getuserinfo',
+          data: {},
+          env: 1,
+          with_credentials: true,
+        },
+      });
+      const result =
+        response && typeof response === 'object'
+          ? response.data?.result ?? response.result ?? response.data ?? null
+          : null;
+      let profile = result && result.data ? result.data : {};
+      if (typeof profile === 'string') {
+        try {
+          profile = JSON.parse(profile);
+        } catch (error) {
+          profile = {};
+        }
+      }
+      if (!profile || typeof profile !== 'object') return {};
+      return {
+        nickName: String(profile.nickName || profile.nickname || '').trim(),
+        avatarUrl: String(profile.avatarUrl || profile.avatar_url || '').trim(),
+      };
+    } catch (error) {
+      this.a.ctx.log.warn('获取 YYB 微信资料失败：' + (error.message || error));
+      return {};
+    }
+  }
+
   async login() {
     const code = await this.a.getCode({ appId: MINI_APP_ID });
+    const profile = await this.yybProfile();
     const result = await this.request(EP_LOGIN, {
       code,
-      nickname: '',
-      headimg: '',
+      nickname: profile.nickName || '微信用户',
+      headimg:
+        profile.avatarUrl ||
+        'https://thirdwx.qlogo.cn/mmopen/vi_32/POgEwh4mIHO4nibH0KlMECNjjGxQUq24ZEaGT4poC6icRiccVGKSyXwibcPq4BWmiaIGuG1icwxaQX6grC9VemZoJ8rg/132',
       pid: '',
     });
     if (!isOk(result)) {

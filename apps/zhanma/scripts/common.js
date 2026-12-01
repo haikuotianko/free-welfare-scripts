@@ -386,22 +386,25 @@ class ZhanmaClient {
   }
 
   /** 完善资料：用服务端已绑定的手机号，不再申请新的手机号授权。 */
-  async completeProfile(user) {
+  async completeProfile(user, options = {}) {
     const tel = await this.getTel();
     if (!tel) {
       this.a.ctx.log.warn('未获取到已绑定手机号，跳过完善个人资料');
       return '跳过（未获取到已绑定手机号）';
     }
     const now = new Date();
-    const birthday = now.getFullYear() + '-' + (now.getMonth() + 1) + '-' + now.getDate();
-    const nickname = user.nickname && user.nickname !== 'null' ? String(user.nickname) : '';
+    const birthday =
+      options.birthday ||
+      now.getFullYear() + '-' + (now.getMonth() + 1) + '-' + now.getDate();
+    const nickname =
+      user.nickname && user.nickname !== 'null' ? String(user.nickname) : '微信用户';
     const body = await this.custom('saveuserinfo', {
       query: {
         safe: this.safe,
         avatar: user.headimgurl || '',
         nickname,
         uname: nickname,
-        sex: '0',
+        sex: options.sex !== undefined ? String(options.sex) : '0',
         birthday,
         tel,
       },

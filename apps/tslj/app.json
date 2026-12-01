@@ -18,6 +18,16 @@
       ],
       "description": "code 登录、会员信息、签到状态、每日签到和积分查询；未注册时用 YYB 手机号授权自动注册",
       "enabled": true
+    },
+    {
+      "name": "注册",
+      "filePath": "register.js",
+      "cron": "",
+      "capabilities": [
+        "register"
+      ],
+      "description": "已注册直接返回；未注册时用 YYB 手机号授权调用 /api/user/decryptMobile 注册谢瑞麟会员。",
+      "enabled": true
     }
   ],
   "registrationMode": "auto",
