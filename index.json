@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-01T01:09:35.400Z",
+  "generated_at": "2026-12-10T04:27:30.287Z",
   "scripts": [],
   "apps": [
     {
@@ -1785,7 +1785,7 @@
       "icon_url": "",
       "points_name": "积分",
       "category": "",
-      "version": "local-e3374d34bb3d",
+      "version": "local-f81d881cc532",
       "root_urls": [
         "https://smp-api.iyouke.com"
       ],
@@ -2197,7 +2197,7 @@
       "icon_url": "",
       "points_name": "积分",
       "category": "",
-      "version": "local-2be2370d1fb4",
+      "version": "local-f019e39d41ee",
       "root_urls": [
         "https://atom.musiyoujia.com"
       ],
@@ -2515,7 +2515,7 @@
       "icon_url": "",
       "points_name": "积分",
       "category": "",
-      "version": "local-d6e023946e3c",
+      "version": "local-35501dbcf2ac",
       "root_urls": [
         "https://smp-api.iyouke.com"
       ],
