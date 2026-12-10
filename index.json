@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-10T04:27:30.287Z",
+  "generated_at": "2026-12-10T05:45:43.225Z",
   "scripts": [],
   "apps": [
     {
@@ -99,7 +99,7 @@
       "icon_url": "",
       "points_name": "积分",
       "category": "",
-      "version": "local-d30d94712118",
+      "version": "local-45ed524f0730",
       "root_urls": [
         "scrm.aimatech.com"
       ],
@@ -1882,7 +1882,7 @@
       "icon_url": "",
       "points_name": "积分",
       "category": "",
-      "version": "local-03394ef7a4e2",
+      "version": "local-f05c31be88c5",
       "root_urls": [
         "h5.youzan.com"
       ],
@@ -2197,7 +2197,7 @@
       "icon_url": "",
       "points_name": "积分",
       "category": "",
-      "version": "local-f019e39d41ee",
+      "version": "local-6da5d2ba51d3",
       "root_urls": [
         "https://atom.musiyoujia.com"
       ],
@@ -2579,7 +2579,7 @@
       "icon_url": "",
       "points_name": "积分",
       "category": "",
-      "version": "local-d30559e660b4",
+      "version": "local-741d00f2dc9b",
       "root_urls": [
         "https://vip.qiaqiafood.com",
         "https://qq-tasting-hall.qiaqiafood.com"
@@ -3624,7 +3624,7 @@
       "icon_url": "",
       "points_name": "积分",
       "category": "",
-      "version": "local-6bf7d57c307f",
+      "version": "local-8e2b9ce7fbed",
       "root_urls": [
         "h5.youzan.com"
       ],
@@ -3985,7 +3985,7 @@
       "icon_url": "",
       "points_name": "积分",
       "category": "",
-      "version": "local-4b35663aa2bc",
+      "version": "local-eb14eb74516f",
       "root_urls": [
         "https://pw.gzych.vip",
         "https://res.gzych.net",
@@ -4115,7 +4115,7 @@
       "icon_url": "",
       "points_name": "能量",
       "category": "",
-      "version": "local-ee72a10796a5",
+      "version": "local-b60add4b5878",
       "root_urls": [
         "https://warhorsechina.cojoy.com.cn"
       ],
