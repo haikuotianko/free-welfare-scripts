@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-10T05:45:43.225Z",
+  "generated_at": "2026-12-18T02:21:33.732Z",
   "scripts": [],
   "apps": [
     {
@@ -3715,9 +3715,9 @@
       "icon_url": "",
       "points_name": "芯动值",
       "category": "",
-      "version": "local-aa0027618f6c",
+      "version": "local-08bf53e77e85",
       "root_urls": [
-        "https://qualcomm.boysup.cn"
+        "https://miniprogram-service.qualcomm.cn"
       ],
       "network_notes": "",
       "env": [],

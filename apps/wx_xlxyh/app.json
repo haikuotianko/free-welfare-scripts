@@ -5,7 +5,7 @@
   "pointsName": "芯动值",
   "description": "骁龙骁友会小程序每日签到、转盘抽奖、点赞与阅读任务",
   "rootUrls": [
-    "https://qualcomm.boysup.cn"
+    "https://miniprogram-service.qualcomm.cn"
   ],
   "scripts": [
     {

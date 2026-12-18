@@ -16,7 +16,7 @@ const { createLegacyAdapter } = require('@free-welfare/sdk');
 
 const MINI_APP_ID = 'wx026c06df6adc5d06';
 const PAGE_VERSION = '644';
-const API_BASE = 'https://qualcomm.boysup.cn/qualcomm-app';
+const API_BASE = 'https://miniprogram-service.qualcomm.cn/qualcomm-app';
 const CACHE_TTL_SECONDS = 7 * 86400;
 
 const EP_GET_OPENID = '/api/user/getOpenId';
