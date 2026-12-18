@@ -17,8 +17,20 @@
         "points",
         "activities"
       ],
-      "description": "会话登录、签到、每日免费抽奖、点赞；阅读 5 分钟/VLOG 1 分钟任务在任务超时足够时才执行。",
+      "description": "会话登录、签到、每日免费抽奖、点赞、任务汇总；只包含短任务。",
       "enabled": true
+    },
+    {
+      "name": "阅读任务",
+      "filePath": "read-tasks.js",
+      "cron": "40 10 * * *",
+      "capabilities": [
+        "activities"
+      ],
+      "description": "每日阅读文章 5 分钟、观看 VLOG 1 分钟；需要真实等待，后台允许不阻塞普通队列。",
+      "enabled": true,
+      "background": true,
+      "timeoutMinutes": 8
     }
   ]
 }

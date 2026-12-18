@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-18T02:21:33.732Z",
+  "generated_at": "2026-12-18T02:30:17.813Z",
   "scripts": [],
   "apps": [
     {
@@ -3715,7 +3715,7 @@
       "icon_url": "",
       "points_name": "芯动值",
       "category": "",
-      "version": "local-08bf53e77e85",
+      "version": "local-6d660e59b08a",
       "root_urls": [
         "https://miniprogram-service.qualcomm.cn"
       ],
@@ -3725,7 +3725,7 @@
         {
           "name": "签到",
           "file_path": "sign-in.js",
-          "description": "会话登录、签到、每日免费抽奖、点赞；阅读 5 分钟/VLOG 1 分钟任务在任务超时足够时才执行。",
+          "description": "会话登录、签到、每日免费抽奖、点赞、任务汇总；只包含短任务。",
           "cron": "20 9 * * *",
           "timezone": "Asia/Shanghai",
           "args": "",
@@ -3734,7 +3734,23 @@
             "points",
             "activities"
           ],
-          "enabled": true
+          "enabled": true,
+          "background": false,
+          "timeout_minutes": null
+        },
+        {
+          "name": "阅读任务",
+          "file_path": "read-tasks.js",
+          "description": "每日阅读文章 5 分钟、观看 VLOG 1 分钟；需要真实等待，后台允许不阻塞普通队列。",
+          "cron": "40 10 * * *",
+          "timezone": "Asia/Shanghai",
+          "args": "",
+          "capabilities": [
+            "activities"
+          ],
+          "enabled": true,
+          "background": true,
+          "timeout_minutes": 8
         }
       ],
       "bundle_url": "bundles/wx_xlxyh.json"

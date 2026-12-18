@@ -15,7 +15,7 @@
 
 const { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } = require('node:fs');
 const { createHash } = require('node:crypto');
-const { join, resolve } = require('node:path');
+const { join, relative, resolve } = require('node:path');
 
 const root = resolve(__dirname, '..');
 const args = process.argv.slice(2);
@@ -47,20 +47,39 @@ function readApps() {
   return apps;
 }
 
+const SOURCE_FILE_EXTENSIONS = /\.(js|ts|mjs|cjs|json|md|txt)$/i;
+
+/** 收集 scripts 目录下的所有源码文件，包含 common/youzan 等被 require 的辅助模块。 */
+function collectScriptFiles(dir, base = dir) {
+  const files = {};
+  if (!existsSync(dir)) return files;
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    if (entry.name === 'node_modules' || entry.name.startsWith('.')) continue;
+    const full = join(dir, entry.name);
+    if (entry.isDirectory()) {
+      Object.assign(files, collectScriptFiles(full, base));
+    } else if (entry.isFile() && SOURCE_FILE_EXTENSIONS.test(entry.name)) {
+      files[relative(base, full).replace(/\\/g, '/')] = readFileSync(full, 'utf8');
+    }
+  }
+  return files;
+}
+
 function build() {
   const apps = readApps();
   mkdirSync(join(outDir, 'bundles'), { recursive: true });
 
   const indexApps = [];
   for (const app of apps) {
-    const files = {};
+    const scriptsDir = join(app.dir, 'scripts');
+    const files = collectScriptFiles(scriptsDir);
     for (const script of app.scripts || []) {
       const filePath = String(script.filePath || '').replace(/\\/g, '/');
-      const fullPath = join(app.dir, 'scripts', filePath);
+      const fullPath = join(scriptsDir, filePath);
       if (!existsSync(fullPath)) {
         throw new Error(`${app.key}: 脚本文件不存在 ${fullPath}`);
       }
-      files[filePath] = readFileSync(fullPath, 'utf8');
+      if (!files[filePath]) files[filePath] = readFileSync(fullPath, 'utf8');
     }
 
     const bundleText = JSON.stringify({ files }, null, 2) + '\n';
@@ -95,6 +114,8 @@ function build() {
         args: script.args || '',
         capabilities: script.capabilities || [],
         enabled: script.enabled === true,
+        background: script.background === true,
+        timeout_minutes: script.timeoutMinutes ?? null,
       })),
       bundle_url: `${bundleBase}/${app.key}.json`,
     });
